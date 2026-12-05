@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adaptive Antigen Recognition Lab: B Cells (2.1) &amp; T Cells (2.2)</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET (Zero External Dependencies — Offline & GitHub Ready)
+       ========================================================================= */
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+
+      /* Color coding: B cells (Teal), T cells (Indigo), MHC/Signaling (Amber), Alert/Drug (Rose) */
+      --teal-600: #0d9488;
+      --teal-500: #14b8a6;
+      --teal-100: #ccfbf1;
+      --teal-50: #f0fdfa;
+
+      --indigo-600: #4f46e5;
+      --indigo-500: #6366f1;
+      --indigo-100: #e0e7ff;
+      --indigo-50: #eef2ff;
+
+      --amber-600: #d97706;
+      --amber-500: #f59e0b;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+      --rose-50: #fff1f2;
+
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--slate-100);
+      color: var(--navy-900);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================================
+       HEADER & NAVIGATION
+       ========================================================================= */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      padding: 1.15rem 1.5rem 0.9rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+    }
+
+    .header-top {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal-500), var(--indigo-500));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--slate-300);
+    }
+
+    /* Progress Tracker */
+    .progress-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.82rem;
+    }
+
+    .progress-track {
+      width: 110px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--teal-500), var(--amber-500));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      max-width: 1240px;
+      margin: 0.85rem auto 0;
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.2rem;
+      scrollbar-width: thin;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--slate-200);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+    }
+
+    .nav-btn.active {
+      background: var(--white);
+      color: var(--navy-900);
+      border-color: var(--white);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* =========================================================================
+       MAIN CONTAINER & CARDS
+       ========================================================================= */
+    .main-wrap {
+      max-width: 1240px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    .module-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .module-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .module-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .module-banner h2 {
+      font-size: 1.45rem;
+      color: var(--navy-900);
+      font-weight: 800;
+    }
+
+    .module-banner p {
+      color: var(--slate-600);
+      font-size: 0.92rem;
+      margin-top: 0.2rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-teal { background: var(--teal-100); color: #115e59; }
+    .badge-indigo { background: var(--indigo-100); color: #3730a3; }
+    .badge-amber { background: var(--amber-100); color: #92400e; }
+    .badge-rose { background: var(--rose-100); color: #9f1239; }
+    .badge-slate { background: var(--slate-200); color: var(--slate-700); }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      padding: 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--navy-900);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover { background: var(--slate-100); }
+
+    .btn-primary {
+      background: var(--indigo-600);
+      color: var(--white);
+      border-color: var(--indigo-600);
+    }
+    .btn-primary:hover { background: #4338ca; }
+
+    .btn-teal {
+      background: var(--teal-600);
+      color: var(--white);
+      border-color: var(--teal-600);
+    }
+    .btn-teal:hover { background: #0f766e; }
+
+    .btn-amber {
+      background: var(--amber-600);
+      color: var(--white);
+      border-color: var(--amber-600);
+    }
+
+    .btn-rose {
+      background: var(--rose-600);
+      color: var(--white);
+      border-color: var(--rose-600);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .seg-btn {
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-300);
+      background: var(--slate-50);
+      color: var(--slate-700);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .seg-btn.active {
+      background: var(--navy-900);
+      color: var(--white);
+      border-color: var(--navy-900);
+    }
+
+    /* Info Box */
+    .info-panel {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--teal-600);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+    }
+
+    .info-panel.indigo { border-left-color: var(--indigo-600); background: var(--indigo-50); }
+    .info-panel.amber { border-left-color: var(--amber-600); background: var(--amber-50); }
+    .info-panel.rose { border-left-color: var(--rose-600); background: var(--rose-50); }
+
+    .info-panel h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--navy-900);
+    }
+
+    .info-panel p, .info-panel li {
+      font-size: 0.88rem;
+      color: var(--slate-700);
+    }
+
+    .info-panel ul {
+      padding-left: 1.15rem;
+      margin-top: 0.35rem;
+    }
+
+    /* Interactive SVG styling */
+    .svg-stage {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hotspot {
+      cursor: pointer;
+      transition: filter 0.18s, opacity 0.18s;
+    }
+    .hotspot:hover {
+      filter: brightness(1.08) drop-shadow(0 0 4px rgba(15, 23, 42, 0.25));
+    }
+    .hotspot.selected {
+      stroke: #0f172a !important;
+      stroke-width: 3 !important;
+    }
+
+    /* Size comparison bars */
+    .size-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.82rem;
+    }
+    .size-bar-label { width: 120px; font-weight: 600; color: var(--slate-700); flex-shrink: 0; }
+    .size-bar-track { flex: 1; height: 14px; background: var(--slate-200); border-radius: 999px; overflow: hidden; }
+    .size-bar-fill { height: 100%; border-radius: 999px; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    th, td {
+      padding: 0.6rem 0.65rem;
+      border-bottom: 1px solid var(--slate-200);
+      text-align: center;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-900);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    td:first-child, th:first-child { text-align: left; font-weight: 600; }
+    tr.highlight-row { background: var(--teal-50); }
+
+    /* Tissue buttons */
+    .tissue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.55rem;
+    }
+    .tissue-btn {
+      padding: 0.65rem 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .tissue-btn:hover { border-color: var(--indigo-500); background: var(--indigo-50); }
+    .tissue-btn.active { border-color: var(--indigo-600); background: var(--indigo-100); box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2); }
+    .tissue-name { font-weight: 700; font-size: 0.84rem; color: var(--navy-900); display: block; }
+    .tissue-tag { font-size: 0.72rem; color: var(--slate-600); }
+
+    /* Ligand chips */
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.75rem 0; }
+    .chip {
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--indigo-100);
+      background: var(--indigo-50);
+      color: #3730a3;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .chip.active, .chip:hover { background: var(--indigo-600); color: var(--white); }
+
+    /* Quiz & Flashcards */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.55rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .quiz-option:hover:not(:disabled) { border-color: var(--indigo-500); background: var(--indigo-50); }
+    .quiz-option.correct { border-color: var(--emerald-600); background: var(--emerald-100); color: #065f46; font-weight: 600; }
+    .quiz-option.wrong { border-color: var(--rose-600); background: var(--rose-100); color: #9f1239; }
+
+    /* Flashcard 3D flip */
+    .flashcard-scene {
+      perspective: 1000px;
+      max-width: 640px;
+      margin: 1rem auto;
+      height: 260px;
+      cursor: pointer;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s;
+      transform-style: preserve-3d;
+    }
+    .flashcard-scene.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-md);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .flashcard-front {
+      background: linear-gradient(135deg, var(--white) 0%, var(--slate-50) 100%);
+    }
+    .flashcard-back {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      transform: rotateY(180deg);
+    }
+
+    /* Slider */
+    input[type="range"] {
+      accent-color: var(--teal-600);
+      cursor: pointer;
+    }
+
+    /* Step pills */
+    .step-pill {
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      cursor: pointer;
+    }
+    .step-pill.active {
+      background: var(--amber-600);
+      color: var(--white);
+      border-color: var(--amber-600);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       HEADER & NAVIGATION
+       ======================================================================= -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">Ig</div>
+        <div>
+          <h1>Adaptive Antigen Recognition Lab: B Cells (2.1) &amp; T Cells (2.2)</h1>
+          <p>Interactive College Immunology Study Tool &bull; Lectures 2.1 &amp; 2.2</p>
+        </div>
+      </div>
+      <div class="progress-box" title="Tracks modules explored and quiz/flashcard progress">
+        <span id="progress-label">Progress: 1/5 Modules</span>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav-bar" aria-label="Study Modules">
+      <button class="nav-btn active" data-module="mod1">
+        <span class="nav-dot" style="background: var(--teal-500);"></span>1. Structure &amp; Epitope Lab
+      </button>
+      <button class="nav-btn" data-module="mod2">
+        <span class="nav-dot" style="background: var(--teal-600);"></span>2. Ig Isotypes &amp; Complement
+      </button>
+      <button class="nav-btn" data-module="mod3">
+        <span class="nav-dot" style="background: var(--indigo-500);"></span>3. MHC, Co-Receptors &amp; &gamma;&delta; T Cells
+      </button>
+      <button class="nav-btn" data-module="mod4">
+        <span class="nav-dot" style="background: var(--amber-500);"></span>4. TCR Signaling &amp; Drugs
+      </button>
+      <button class="nav-btn" data-module="mod5">
+        <span class="nav-dot" style="background: var(--emerald-600);"></span>5. Active Recall Quiz &amp; Flashcards
+      </button>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- =====================================================================
+         MODULE 1: STRUCTURE & EPITOPE LAB (2.1 & 2.2)
+         ===================================================================== -->
+    <section id="mod1" class="module-section active">
+      <div class="module-banner">
+        <div>
+          <h2>Module 1: Receptor Structure &amp; Epitope Recognition Lab</h2>
+          <p>Explore Antibody (BCR/Ig) and TCR anatomy, proteolytic cleavage, epitope folding, and vertebrate evolution.</p>
+        </div>
+        <div class="btn-group">
+          <span class="badge badge-teal">2.1 B Cells</span>
+          <span class="badge badge-indigo">2.2 T Cells</span>
+        </div>
+      </div>
+
+      <!-- 1A. Antibody & TCR Anatomy Explorer -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">1. Interactive Antibody (BCR/Ig) &amp; TCR Anatomy Explorer</h3>
+          <div class="btn-group">
+            <button class="seg-btn active" id="btn-show-ab">Antibody (IgG / BCR)</button>
+            <button class="seg-btn" id="btn-show-tcr">T-Cell Receptor (TCR)</button>
+          </div>
+        </div>
+
+        <!-- ANTIBODY VIEW -->
+        <div id="ab-explorer" class="grid-2">
+          <div class="svg-stage">
+            <div style="width:100%; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.6rem;">
+              <div class="btn-group" aria-label="Proteolytic Cut Mode">
+                <button class="seg-btn active" data-cut="intact">Intact IgG</button>
+                <button class="seg-btn" data-cut="fabfc">Proteolytic Cut (2 Fab + Fc)</button>
+                <button class="seg-btn" data-cut="fab2">F(ab')<sub>2</sub></button>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.4rem; font-size:0.8rem; font-weight:600;">
+                <label for="hinge-slider">Hinge Angle:</label>
+                <input type="range" id="hinge-slider" min="60" max="90" value="75" />
+                <span id="hinge-val" style="min-width:28px;">75&deg;</span>
+              </div>
+            </div>
+
+            <svg id="ab-svg" viewBox="0 0 420 340" width="100%" style="max-width:420px; height:auto;">
+              <!-- N-terminus / C-terminus labels -->
+              <text x="210" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">N-terminus (Variable Region / Antigen-Binding Sites)</text>
+              <text x="210" y="332" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">C-terminus (Constant Region)</text>
+
+              <!-- Left Arm Group (rotates around hinge 195,180) -->
+              <g id="ab-left-arm" transform="rotate(-37.5 195 180)">
+                <!-- Heavy chain CH1 & VH -->
+                <rect class="hotspot" data-part="heavy" x="172" y="102" width="22" height="58" rx="6" fill="#0d9488" stroke="#0f766e" stroke-width="1.5"/>
+                <rect class="hotspot" data-part="variable" x="172" y="42" width="22" height="56" rx="6" fill="#e11d48" stroke="#be123c" stroke-width="1.5"/>
+                <!-- Antigen binding notch -->
+                <path d="M172 42 Q183 52 194 42" fill="#f8fafc" stroke="#be123c" stroke-width="1.2"/>
+                <!-- Light chain CL & VL -->
+                <rect class="hotspot" data-part="light" x="144" y="102" width="22" height="58" rx="6" fill="#f59e0b" stroke="#d97706" stroke-width="1.5"/>
+                <rect class="hotspot" data-part="variable" x="144" y="42" width="22" height="56" rx="6" fill="#fb7185" stroke="#e11d48" stroke-width="1.5"/>
+                <path d="M144 42 Q155 52 166 42" fill="#f8fafc" stroke="#e11d48" stroke-width="1.2"/>
+                <!-- Disulfide bond H-L -->
+                <line class="hotspot" data-part="disulfide" x1="166" y1="150" x2="172" y2="150" stroke="#0f172a" stroke-width="3.5"/>
+                <!-- Labels -->
+                <text x="183" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" pointer-events="none">V<tspan dy="2" font-size="7">H</tspan></text>
+                <text x="155" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" pointer-events="none">V<tspan dy="2" font-size="7">L</tspan></text>
+                <text x="183" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" pointer-events="none">C<tspan dy="2" font-size="7">H</tspan>1</text>
+                <text x="155" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" pointer-events="none">C<tspan dy="2" font-size="7">L</tspan></text>
+                <!-- Hinge stalk -->
+                <line class="hotspot" data-part="hinge" x1="183" y1="160" x2="195" y2="180" stroke="#0d9488" stroke-width="5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Right Arm Group (rotates around hinge 225,180) -->
+              <g id="ab-right-arm" transform="rotate(37.5 225 180)">
+                <!-- Heavy chain CH1 & VH -->
+                <rect class="hotspot" data-part="heavy" x="226" y="102" width="22" height="58" rx="6" fill="#0d9488" stroke="#0f766e" stroke-width="1.5"/>
+                <rect class="hotspot" data-part="variable" x="226" y="42" width="22" height="56" rx="6" fill="#e11d48" stroke="#be123c" stroke-width="1.5"/>
+                <path d="M226 42 Q237 52 248 42" fill="#f8fafc" stroke="#be123c" stroke-width="1.2"/>
+                <!-- Light chain CL & VL -->
+                <rect class="hotspot" data-part="light" x="254" y="102" width="22" height="58" rx="6" fill="#f59e0b" stroke="#d97706" stroke-width="1.5"/>
+                <rect class="hotspot" data-part="variable" x="254" y="42" width="22" height="56" rx="6" fill="#fb7185" stroke="#e11d48" stroke-width="1.5"/>
+                <path d="M254 42 Q265 52 276 42" fill="#f8fafc" stroke="#e11d48" stroke-width="1.2"/>
+                <!-- Disulfide bond H-L -->
+                <line class="hotspot" data-part="disulfide" x1="248" y1="150" x2="254" y2="150" stroke="#0f172a" stroke-width="3.5"/>
+                <text x="237" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" pointer-events="none">V<tspan dy="2" font-size="7">H</tspan></text>
+                <text x="265" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" pointer-events="none">V<tspan dy="2" font-size="7">L</tspan></text>
+                <text x="237" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" pointer-events="none">C<tspan dy="2" font-size="7">H</tspan>1</text>
+                <text x="265" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" pointer-events="none">C<tspan dy="2" font-size="7">L</tspan></text>
+                <line class="hotspot" data-part="hinge" x1="237" y1="160" x2="225" y2="180" stroke="#0d9488" stroke-width="5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Hinge Disulfide Bonds -->
+              <g id="ab-hinge-bonds" class="hotspot" data-part="disulfide">
+                <line x1="195" y1="180" x2="225" y2="180" stroke="#0f172a" stroke-width="3"/>
+                <line x1="195" y1="188" x2="225" y2="188" stroke="#0f172a" stroke-width="3"/>
+              </g>
+
+              <!-- Fc Stem (CH2 & CH3) -->
+              <g id="ab-fc-stem">
+                <rect class="hotspot" data-part="constant" x="184" y="196" width="24" height="54" rx="6" fill="#0d9488" stroke="#0f766e" stroke-width="1.5"/>
+                <rect class="hotspot" data-part="constant" x="212" y="196" width="24" height="54" rx="6" fill="#0d9488" stroke="#0f766e" stroke-width="1.5"/>
+                <rect class="hotspot" data-part="constant" x="184" y="254" width="24" height="54" rx="6" fill="#0f766e" stroke="#115e59" stroke-width="1.5"/>
+                <rect class="hotspot" data-part="constant" x="212" y="254" width="24" height="54" rx="6" fill="#0f766e" stroke="#115e59" stroke-width="1.5"/>
+                <text x="196" y="227" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" pointer-events="none">C<tspan dy="2" font-size="7">H</tspan>2</text>
+                <text x="224" y="227" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" pointer-events="none">C<tspan dy="2" font-size="7">H</tspan>2</text>
+                <text x="196" y="285" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" pointer-events="none">C<tspan dy="2" font-size="7">H</tspan>3</text>
+                <text x="224" y="285" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" pointer-events="none">C<tspan dy="2" font-size="7">H</tspan>3</text>
+              </g>
+
+              <!-- Cut labels (shown dynamically) -->
+              <text id="cut-label-left" x="78" y="180" text-anchor="middle" font-size="13" font-weight="800" fill="#0d9488" opacity="0">Fab</text>
+              <text id="cut-label-right" x="342" y="180" text-anchor="middle" font-size="13" font-weight="800" fill="#0d9488" opacity="0">Fab</text>
+              <text id="cut-label-fc" x="285" y="265" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e" opacity="0">Fc</text>
+              <text id="cut-label-fab2" x="210" y="230" text-anchor="middle" font-size="14" font-weight="800" fill="#0d9488" opacity="0">F(ab')2 (2 Fab still linked)</text>
+            </svg>
+            <p style="font-size:0.78rem; color:var(--slate-500); margin-top:0.35rem;">Click any colored domain or disulfide bond on the antibody to inspect it.</p>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div id="ab-info" class="info-panel">
+              <h4>Antibody (Immunoglobulin / Secreted BCR)</h4>
+              <p>Roughly Y-shaped large proteins (<strong>150 kDa</strong>). Antibodies are the secreted form of the B-cell receptor (BCR). Each antibody can <strong>ONLY recognize a specific antigen</strong>, and <strong>both arms recognize the same antigen</strong>.</p>
+              <ul>
+                <li>Click <strong>VH/VL</strong>, <strong>CH/CL</strong>, <strong>Light/Heavy chains</strong>, <strong>Disulfide bonds</strong>, or <strong>Hinge</strong> to explore details.</li>
+                <li>Use the <strong>Proteolytic Cut</strong> buttons to see Fab, Fc, and F(ab')<sub>2</sub> fragments.</li>
+              </ul>
+            </div>
+
+            <!-- Molecular Weight Comparison -->
+            <div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:var(--radius-md); padding:0.9rem;">
+              <h4 style="font-size:0.88rem; margin-bottom:0.6rem; color:var(--navy-900);">Relative Protein Size Comparison (kDa)</h4>
+              <div class="size-bar-row">
+                <span class="size-bar-label">Defensins (3 kDa)</span>
+                <div class="size-bar-track"><div class="size-bar-fill" style="width:2%; background:#94a3b8;"></div></div>
+              </div>
+              <div class="size-bar-row">
+                <span class="size-bar-label">TNF-&alpha; (17 kDa)</span>
+                <div class="size-bar-track"><div class="size-bar-fill" style="width:11.3%; background:#64748b;"></div></div>
+              </div>
+              <div class="size-bar-row">
+                <span class="size-bar-label">TLR4 (100 kDa)</span>
+                <div class="size-bar-track"><div class="size-bar-fill" style="width:66.6%; background:#4f46e5;"></div></div>
+              </div>
+              <div class="size-bar-row" style="margin-bottom:0;">
+                <span class="size-bar-label">Antibody (150 kDa)</span>
+                <div class="size-bar-track"><div class="size-bar-fill" style="width:100%; background:#0d9488;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TCR VIEW -->
+        <div id="tcr-explorer" class="grid-2" style="display:none;">
+          <div class="svg-stage">
+            <svg viewBox="0 0 380 340" width="100%" style="max-width:380px; height:auto;">
+              <text x="190" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">Single Antigen-Binding Site (Folds like Ig Fab)</text>
+              <!-- Plasma Membrane -->
+              <rect x="20" y="235" width="340" height="44" rx="8" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="350" y="261" text-anchor="end" font-size="10" font-weight="700" fill="#334155">T-Cell Plasma Membrane</text>
+
+              <!-- Alpha Chain -->
+              <rect class="hotspot" data-tcr="vregion" x="135" y="42" width="46" height="68" rx="8" fill="#eab308" stroke="#ca8a04" stroke-width="2"/>
+              <path d="M135 42 Q158 55 181 42" fill="#f8fafc" stroke="#ca8a04" stroke-width="1.5"/>
+              <rect class="hotspot" data-tcr="cregion" x="135" y="116" width="46" height="68" rx="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+              <text x="158" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="#422006" pointer-events="none">V&alpha;</text>
+              <text x="158" y="155" text-anchor="middle" font-size="13" font-weight="800" fill="#422006" pointer-events="none">C&alpha;</text>
+
+              <!-- Beta Chain -->
+              <rect class="hotspot" data-tcr="vregion" x="199" y="42" width="46" height="68" rx="8" fill="#16a34a" stroke="#15803d" stroke-width="2"/>
+              <path d="M199 42 Q222 55 245 42" fill="#f8fafc" stroke="#15803d" stroke-width="1.5"/>
+              <rect class="hotspot" data-tcr="cregion" x="199" y="116" width="46" height="68" rx="8" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+              <text x="222" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" pointer-events="none">V&beta;</text>
+              <text x="222" y="155" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" pointer-events="none">C&beta;</text>
+
+              <!-- Carbohydrates -->
+              <polygon class="hotspot" data-tcr="carb" points="116,70 124,62 132,70 124,78" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+              <polygon class="hotspot" data-tcr="carb" points="116,148 124,140 132,148 124,156" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+              <polygon class="hotspot" data-tcr="carb" points="248,70 256,62 264,70 256,78" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+              <polygon class="hotspot" data-tcr="carb" points="248,148 256,140 264,148 256,156" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+
+              <!-- Stalk Segment -->
+              <rect class="hotspot" data-tcr="stalk" x="154" y="184" width="8" height="51" fill="#eab308"/>
+              <rect class="hotspot" data-tcr="stalk" x="218" y="184" width="8" height="51" fill="#16a34a"/>
+
+              <!-- Disulfide Bond -->
+              <line class="hotspot" data-tcr="tcr-disulfide" x1="162" y1="208" x2="218" y2="208" stroke="#0f172a" stroke-width="4"/>
+
+              <!-- Transmembrane Region (+ charges) -->
+              <rect class="hotspot" data-tcr="tm" x="154" y="235" width="8" height="44" fill="#ca8a04"/>
+              <rect class="hotspot" data-tcr="tm" x="218" y="235" width="8" height="44" fill="#15803d"/>
+              <circle cx="140" cy="249" r="7" fill="#fff" stroke="#0f172a"/><text x="140" y="253" text-anchor="middle" font-size="11" font-weight="700">+</text>
+              <circle cx="140" cy="267" r="7" fill="#fff" stroke="#0f172a"/><text x="140" y="271" text-anchor="middle" font-size="11" font-weight="700">+</text>
+              <circle cx="240" cy="258" r="7" fill="#fff" stroke="#0f172a"/><text x="240" y="262" text-anchor="middle" font-size="11" font-weight="700">+</text>
+
+              <!-- Cytoplasmic Tail -->
+              <rect class="hotspot" data-tcr="tail" x="154" y="279" width="8" height="28" rx="3" fill="#eab308"/>
+              <rect class="hotspot" data-tcr="tail" x="218" y="279" width="8" height="28" rx="3" fill="#16a34a"/>
+              <text x="190" y="325" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Cytoplasm (Short Cytoplasmic Tails)</text>
+            </svg>
+            <p style="font-size:0.78rem; color:var(--slate-500); margin-top:0.35rem;">Click any region of the TCR (&alpha;/&beta; V, C, carbohydrates, stalk, disulfide, transmembrane, tail).</p>
+          </div>
+
+          <div id="tcr-info" class="info-panel indigo">
+            <h4>T-Cell Receptor (TCR &alpha;&beta; Heterodimer)</h4>
+            <p>Located strictly on the <strong>plasma membrane of T cells</strong> and is <strong>NOT released into the extracellular space</strong> like immunoglobulins (note: IgD corresponds to the B-cell receptor).</p>
+            <ul>
+              <li>Composed of two polypeptide chains: <strong>&alpha; and &beta;</strong> (TCR-&alpha; and TCR-&beta;). Most T cells use this &alpha;&beta; heterodimer; a subpopulation uses <strong>&gamma; and &delta;</strong> chains (&gamma;&delta; T cells).</li>
+              <li>Differently from the BCR, a TCR can <strong>only bind ONE antigen at a time</strong>.</li>
+              <li>&alpha; and &beta; chains fold the same way as a <strong>Fab fragment</strong> of an antibody.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B. Epitope & Recognition Simulator -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">2. Epitope &amp; Recognition Simulator (B Cells vs. T Cells)</h3>
+          <div class="btn-group">
+            <button class="seg-btn active" data-fold="native">Native Folded Protein (B Cell)</button>
+            <button class="seg-btn" data-fold="misfolded">Misfolded / Denatured Protein</button>
+            <button class="seg-btn" data-fold="mhc">Degraded Peptide on MHC (T Cell)</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="svg-stage">
+            <svg id="epitope-svg" viewBox="0 0 420 230" width="100%" style="max-width:420px; height:auto;">
+              <!-- Native Folded State -->
+              <g id="state-native">
+                <!-- Folded protein loops -->
+                <path d="M140 120 C140 60, 280 60, 280 120 C280 175, 160 175, 175 115 C190 70, 245 145, 220 160" fill="none" stroke="#f97316" stroke-width="14" stroke-linecap="round"/>
+                <!-- Linear epitope highlight -->
+                <path d="M180 73 Q210 66 240 73" fill="none" stroke="#db2777" stroke-width="16" stroke-linecap="round"/>
+                <text x="210" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#be185d">Linear Epitope (Continuous)</text>
+                <!-- Conformational epitope (two distant spots close together) -->
+                <circle cx="176" cy="156" r="10" fill="#db2777"/>
+                <circle cx="222" cy="158" r="10" fill="#db2777"/>
+                <text x="210" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#be185d">Conformational Epitope (Close only when folded)</text>
+                <!-- Antibody binding linear -->
+                <rect x="192" y="12" width="36" height="30" rx="5" fill="#0d9488"/>
+                <text x="210" y="31" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Ab 1</text>
+                <!-- Antibody binding conformational -->
+                <rect x="172" y="170" width="54" height="30" rx="5" fill="#4f46e5"/>
+                <text x="199" y="189" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Ab 2 Bound</text>
+              </g>
+
+              <!-- Misfolded / Denatured State -->
+              <g id="state-misfolded" style="display:none;">
+                <path d="M40 115 Q130 85, 210 115 T380 115" fill="none" stroke="#f97316" stroke-width="14" stroke-linecap="round"/>
+                <!-- Linear epitope still intact -->
+                <path d="M175 108 Q205 113 235 120" fill="none" stroke="#db2777" stroke-width="16" stroke-linecap="round"/>
+                <rect x="187" y="64" width="40" height="28" rx="5" fill="#0d9488"/>
+                <text x="207" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Ab 1</text>
+                <!-- Conformational epitope separated -->
+                <circle cx="85" cy="105" r="10" fill="#db2777"/>
+                <circle cx="335" cy="122" r="10" fill="#db2777"/>
+                <!-- Ab 2 detached -->
+                <rect x="178" y="172" width="66" height="30" rx="5" fill="#e11d48" stroke="#9f1239" stroke-dasharray="4 2"/>
+                <text x="211" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Ab 2 Detached!</text>
+                <text x="210" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">Misfolding separates conformational epitope regions</text>
+              </g>
+
+              <!-- T-Cell MHC Peptide State -->
+              <g id="state-mhc" style="display:none;">
+                <!-- 4-step visual -->
+                <rect x="14" y="25" width="84" height="150" rx="8" fill="#fff" stroke="#cbd5e1"/>
+                <text x="56" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">1. Buried</text>
+                <circle cx="56" cy="105" r="24" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+                <rect x="52" y="90" width="8" height="30" rx="3" fill="#e11d48"/>
+
+                <text x="108" y="108" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">&rarr;</text>
+
+                <rect x="118" y="25" width="84" height="150" rx="8" fill="#fff" stroke="#cbd5e1"/>
+                <text x="160" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">2. Degraded</text>
+                <line x1="135" y1="80" x2="155" y2="95" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+                <line x1="175" y1="85" x2="188" y2="105" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+                <rect x="155" y="100" width="10" height="28" rx="3" fill="#e11d48"/>
+                <line x1="136" y1="138" x2="160" y2="145" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+
+                <text x="212" y="108" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">&rarr;</text>
+
+                <rect x="222" y="25" width="84" height="150" rx="8" fill="#fff" stroke="#cbd5e1"/>
+                <text x="264" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">3. Self MHC</text>
+                <path d="M242 150 L242 105 L254 105 Q264 125 274 105 L286 105 L286 150 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+                <circle cx="264" cy="108" r="7" fill="#e11d48"/>
+
+                <text x="316" y="108" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">&rarr;</text>
+
+                <rect x="326" y="25" width="84" height="150" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+                <text x="368" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="#3730a3">4. TCR Binds</text>
+                <rect x="348" y="60" width="18" height="36" rx="4" fill="#4f46e5"/>
+                <rect x="370" y="60" width="18" height="36" rx="4" fill="#4f46e5"/>
+                <circle cx="368" cy="106" r="7" fill="#e11d48"/>
+                <path d="M346 155 L346 112 L358 112 Q368 128 378 112 L390 112 L390 155 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+                <text x="210" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="#3730a3">TCR binds complex of MHC molecule + epitope peptide</text>
+              </g>
+            </svg>
+          </div>
+
+          <div id="epitope-info" class="info-panel">
+            <h4>Native Folded Protein: Direct B-Cell / Antibody Recognition</h4>
+            <p>B cells (and antibodies) can <strong>directly recognize intact antigens</strong>, usually 3D structures of folded proteins. An antibody recognizes a specific portion of an antigen called an <strong>epitope</strong> (antigens can have multiple epitopes).</p>
+            <ul>
+              <li><strong>Conformational epitopes</strong> are composed of different portions of a protein that, once folded, sit in close proximity.</li>
+              <li>Both B and T cells arise from the <strong>common lymphoid progenitor</strong> (differentiating into <strong>plasma cells</strong> and <strong>activated T cells</strong>) and still express <strong>PRRs</strong> in addition to antigen receptors.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1C. Vertebrate Evolution & Nanobodies -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">3. Vertebrate Evolution &amp; Nanobodies</h3>
+          <span class="badge badge-slate">Adaptive immunity evolved with vertebrates</span>
+        </div>
+        <div class="grid-3">
+          <div class="info-panel">
+            <h4>Human IgG (Most Mammals)</h4>
+            <p>Standard Y-shaped structure with 2 heavy chains (<strong>V<sub>H</sub>, C<sub>H</sub>1, C<sub>H</sub>2, C<sub>H</sub>3</strong>) and 2 light chains (<strong>V<sub>L</sub>, C<sub>L</sub></strong>). Most mammals share similarly shaped antibodies.</p>
+          </div>
+          <div class="info-panel amber">
+            <h4>Camelid IgG (Nanobodies)</h4>
+            <p>Camelids (<strong>camel, dromedary, llama, alpaca</strong>) are <strong>missing the light chains</strong> (only V<sub>H</sub>, C<sub>H</sub>2, C<sub>H</sub>3). Because their V region is still functional and smaller than human/mouse antibodies, they are widely used in research as <strong>nanobodies</strong>.</p>
+          </div>
+          <div class="info-panel indigo">
+            <h4>Shark IgNAR (Cartilaginous Fish)</h4>
+            <p>Function of antibodies is similar throughout vertebrates, including cartilaginous fish. Shark IgNAR lacks light chains and features <strong>V<sub>H</sub> + C<sub>H</sub>1 through C<sub>H</sub>5</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODULE 2: IG ISOTYPES & COMPLEMENT EXPLORER (2.1)
+         ===================================================================== -->
+    <section id="mod2" class="module-section">
+      <div class="module-banner">
+        <div>
+          <h2>Module 2: Ig Isotypes (Classes) &amp; Complement Explorer</h2>
+          <p>Class (isotype) is defined by the heavy-chain constant (C) region. Half-life ranges from 2 days (IgE) to 21 days (IgG1).</p>
+        </div>
+        <span class="badge badge-teal">2.1 B Cells</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Interactive Isotype Selector (Human Classes: IgG1–4, IgM, IgA1–2, IgD, IgE)</h3>
+          <div class="btn-group" id="iso-btn-group">
+            <button class="seg-btn active" data-iso="IgM">IgM (C&mu;)</button>
+            <button class="seg-btn" data-iso="IgD">IgD (C&delta;)</button>
+            <button class="seg-btn" data-iso="IgG">IgG (C&gamma;)</button>
+            <button class="seg-btn" data-iso="IgA">IgA (C&alpha;)</button>
+            <button class="seg-btn" data-iso="IgE">IgE (C&epsilon;)</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="svg-stage">
+            <svg id="iso-svg" viewBox="0 0 360 240" width="100%" style="max-width:360px; height:auto;"></svg>
+            <p id="iso-svg-caption" style="font-size:0.8rem; font-weight:600; color:var(--slate-600); margin-top:0.4rem;"></p>
+          </div>
+          <div id="iso-details" class="info-panel"></div>
+        </div>
+      </div>
+
+      <!-- Filterable Comparison Table -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Isotype Functional Activity &amp; Distribution Table</h3>
+          <div class="btn-group">
+            <button class="seg-btn active" data-tfilter="all">All Rows</button>
+            <button class="seg-btn" data-tfilter="func">Functional Activity</button>
+            <button class="seg-btn" data-tfilter="dist">Distribution &amp; Serum</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="iso-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>IgM</th>
+                <th>IgD</th>
+                <th>IgG1</th>
+                <th>IgG2</th>
+                <th>IgG3</th>
+                <th>IgG4</th>
+                <th>IgA</th>
+                <th>IgE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-cat="func"><td>Neutralization</td><td>+</td><td>&ndash;</td><td>++</td><td>++</td><td>++</td><td>++</td><td>++</td><td>&ndash;</td></tr>
+              <tr data-cat="func"><td>Opsonization</td><td>+</td><td>&ndash;</td><td>++</td><td>*</td><td>++</td><td>&ndash;</td><td>+</td><td>&ndash;</td></tr>
+              <tr data-cat="func"><td>Sensitization for killing by NK cells</td><td>&ndash;</td><td>&ndash;</td><td>++</td><td>&ndash;</td><td>++</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+              <tr data-cat="func"><td>Sensitization of mast cells</td><td>&ndash;</td><td>&ndash;</td><td>+</td><td>&ndash;</td><td>+</td><td>+</td><td>&ndash;</td><td>+++</td></tr>
+              <tr data-cat="func"><td>Activates complement system</td><td>+++</td><td>&ndash;</td><td>++</td><td>+</td><td>+++</td><td>&ndash;</td><td>+</td><td>&ndash;</td></tr>
+              <tr data-cat="dist"><td>Transport across epithelium</td><td>+</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>+++ (dimer)</td><td>&ndash;</td></tr>
+              <tr data-cat="dist"><td>Transport across placenta</td><td>&ndash;</td><td>&ndash;</td><td>+++</td><td>+</td><td>++</td><td>+/-</td><td>&ndash;</td><td>&ndash;</td></tr>
+              <tr data-cat="dist"><td>Diffusion into extravascular sites</td><td>+/-</td><td>&ndash;</td><td>+++</td><td>+++</td><td>+++</td><td>+++</td><td>++ (monomer)</td><td>+</td></tr>
+              <tr data-cat="dist"><td>Mean serum level (mg ml<sup>&minus;1</sup>)</td><td>1.5</td><td>0.04</td><td>9</td><td>3</td><td>1</td><td>0.5</td><td>2.1</td><td>3&times;10<sup>&minus;5</sup></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODULE 3: MHC, CO-RECEPTORS, TISSUE MAP & GAMMA-DELTA T CELLS (2.2)
+         ===================================================================== -->
+    <section id="mod3" class="module-section">
+      <div class="module-banner">
+        <div>
+          <h2>Module 3: MHC, Co-Receptors, Tissue Map &amp; &gamma;&delta; T Cells</h2>
+          <p>MHC (Major Histocompatibility Complex) — encoded by HLA genes (human leukocyte antigens) in humans; identified in transplant rejection.</p>
+        </div>
+        <span class="badge badge-indigo">2.2 T Cells</span>
+      </div>
+
+      <!-- 3A. Interactive MHC & Co-Receptor Builder -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">1. Interactive MHC &amp; Co-Receptor Pairing Builder</h3>
+          <span class="badge badge-amber">Match MHC Class with Co-Receptor</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <p style="font-size:0.86rem; font-weight:700; margin-bottom:0.45rem;">Step 1: Select MHC Class</p>
+            <div class="btn-group" style="margin-bottom:1rem;">
+              <button class="seg-btn active" id="pick-mhc1">MHC Class I (&alpha;1, &alpha;2, &alpha;3 + &beta;2-microglobulin)</button>
+              <button class="seg-btn" id="pick-mhc2">MHC Class II (&alpha;1, &alpha;2 + &beta;1, &beta;2)</button>
+            </div>
+
+            <p style="font-size:0.86rem; font-weight:700; margin-bottom:0.45rem;">Step 2: Select T-Cell Co-Receptor to Stabilize Binding</p>
+            <div class="btn-group" style="margin-bottom:1rem;">
+              <button class="seg-btn" id="pick-cd8">CD8 Co-Receptor (&alpha;&beta;)</button>
+              <button class="seg-btn" id="pick-cd4">CD4 Co-Receptor (D1–D4)</button>
+            </div>
+
+            <div id="mhc-feedback" class="info-panel indigo">
+              <h4>Select a Co-Receptor</h4>
+              <p>Each T cell only interacts with one of the two MHC classes depending on the type of T cell. Choose CD8 or CD4 to test the pairing!</p>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="mhc-svg" viewBox="0 0 360 230" width="100%" style="max-width:360px; height:auto;"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3B. Tissue Expression Explorer -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">2. Interactive MHC Class I &amp; II Tissue Expression Map</h3>
+          <button class="btn btn-amber" id="btn-ifn">Cytokine Toggle: Add IFN-&alpha; / IFN-&beta; (OFF)</button>
+        </div>
+
+        <p style="font-size:0.86rem; color:var(--slate-600); margin-bottom:0.85rem;">
+          Click any cell or tissue below. Every nucleated cell expresses <strong>MHC I</strong> (since viruses can target any nucleated cell). <strong>MHC II</strong> is normally found on <strong>Antigen-Presenting Cells (APCs)</strong>: Dendritic cells, B cells, and Macrophages.
+        </p>
+
+        <div class="tissue-grid" id="tissue-grid"></div>
+
+        <div id="tissue-detail" class="info-panel" style="margin-top:1rem;">
+          <h4>Dendritic Cells (Professional APC)</h4>
+          <p><strong>MHC Class I:</strong> +++ &nbsp;|&nbsp; <strong>MHC Class II:</strong> +++</p>
+          <p style="margin-top:0.25rem;">Dendritic cells are key antigen-presenting cells that express high levels of both MHC I and MHC II.</p>
+        </div>
+      </div>
+
+      <!-- 3C. Gamma-Delta T Cells -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">3. &gamma;&delta; T Cells: Bridge Between Innate &amp; Adaptive Immunity</h3>
+          <span class="badge badge-indigo">Discovered 1984 (vs. conventional T cells in 1960s)</span>
+        </div>
+        <p style="font-size:0.88rem; color:var(--slate-700);">
+          Identified while searching for the gene sequence of the TCR-&alpha; chain. The majority of &gamma;&delta;-TCRs are activated in an <strong>MHC-independent manner</strong> and show characteristics in between the adaptive and innate immune systems. Depending on the stimulus received, &gamma;&delta; T cells can be of key importance in both <strong>pro-inflammatory and anti-inflammatory</strong> situations.
+        </p>
+        <p style="font-size:0.84rem; font-weight:700; margin-top:0.75rem;">Click a ligand category recognized by &gamma;&delta; T cells (self &amp; non-self):</p>
+        <div class="chip-wrap" id="gd-chips">
+          <button class="chip active" data-gd="stress">Stress Molecules (MICA/B, ULBPs)</button>
+          <button class="chip" data-gd="hsp">Heat Shock Proteins</button>
+          <button class="chip" data-gd="microbial">Microbial Components (HMBPP/IPP via BTN2A1/3A1)</button>
+          <button class="chip" data-gd="mhclike">MHC &amp; MHC-like Molecules (CD1d)</button>
+        </div>
+        <div id="gd-info" class="info-panel indigo">
+          <h4>Stress Molecules (e.g., MICA/B, ULBPs)</h4>
+          <p>Recognized via receptors such as NKG2D on &gamma;&delta; T cells, enabling rapid detection of stressed or transformed host cells without classical MHC peptide presentation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODULE 4: TCR SIGNALING & IMMUNOSUPPRESSANT SIMULATOR (2.2)
+         ===================================================================== -->
+    <section id="mod4" class="module-section">
+      <div class="module-banner">
+        <div>
+          <h2>Module 4: TCR Signaling Cascade &amp; Immunosuppressant Simulator</h2>
+          <p>Step through intracellular T-cell activation from CD3 ITAMs to NFAT nuclear translocation, and test calcineurin inhibitors.</p>
+        </div>
+        <span class="badge badge-amber">2.2 TCR Signaling</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="btn-group">
+            <button class="btn" id="sig-prev">&larr; Prev</button>
+            <button class="btn btn-primary" id="sig-next">Next Step &rarr;</button>
+            <button class="btn" id="sig-play">&#9654; Auto-Play</button>
+          </div>
+          <button class="btn btn-rose" id="btn-drug">Administer Cyclosporin A (CsA) / Tacrolimus (FK-506): OFF</button>
+        </div>
+
+        <div class="btn-group" style="margin-bottom:1rem;" id="sig-pills">
+          <button class="step-pill active" data-step="0">1. TCR/CD3 &amp; ITAMs</button>
+          <button class="step-pill" data-step="1">2. ZAP-70, LAT &amp; SLP-76</button>
+          <button class="step-pill" data-step="2">3. PLC-&gamma; &amp; PIP2</button>
+          <button class="step-pill" data-step="3">4. Ca2+ &amp; Calcineurin</button>
+          <button class="step-pill" data-step="4">5. NFAT &amp; Nucleus</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="svg-stage">
+            <svg id="sig-svg" viewBox="0 0 420 340" width="100%" style="max-width:420px; height:auto;">
+              <!-- Membrane -->
+              <rect x="10" y="68" width="400" height="22" rx="6" fill="#cbd5e1" stroke="#94a3b8"/>
+              <text x="398" y="83" text-anchor="end" font-size="9" font-weight="700" fill="#334155">Plasma Membrane</text>
+
+              <!-- Nucleus -->
+              <ellipse cx="210" cy="308" rx="165" ry="34" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+              <text x="210" y="330" text-anchor="middle" font-size="11" font-weight="700" fill="#3730a3">Nucleus (Gene Transcription &amp; T-Cell Regulation)</text>
+
+              <!-- Node 0: TCR + CD3 + 10 ITAMs -->
+              <g class="hotspot sig-node" data-step="0">
+                <rect x="178" y="14" width="16" height="54" rx="4" fill="#4f46e5"/>
+                <rect x="198" y="14" width="16" height="54" rx="4" fill="#4f46e5"/>
+                <text x="196" y="45" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">TCR</text>
+                <!-- CD3 chains -->
+                <rect x="150" y="34" width="10" height="72" rx="3" fill="#0d9488"/>
+                <rect x="163" y="34" width="10" height="72" rx="3" fill="#0d9488"/>
+                <rect x="219" y="34" width="10" height="72" rx="3" fill="#0d9488"/>
+                <rect x="232" y="34" width="10" height="72" rx="3" fill="#0d9488"/>
+                <!-- Zeta chains -->
+                <rect x="184" y="68" width="7" height="62" rx="2" fill="#0f766e"/>
+                <rect x="201" y="68" width="7" height="62" rx="2" fill="#0f766e"/>
+                <!-- ITAMs -->
+                <rect id="itam-glow" x="148" y="95" width="96" height="36" rx="5" fill="#fef3c7" fill-opacity="0.7" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="196" y="117" text-anchor="middle" font-size="9" font-weight="800" fill="#92400e">CD3 &bull; 10 ITAMs (P)</text>
+              </g>
+
+              <!-- Node 1: ZAP-70, LAT, SLP-76 -->
+              <g class="hotspot sig-node" data-step="1">
+                <rect id="node-zap" x="262" y="108" width="128" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="326" y="124" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">ZAP-70</text>
+                <text x="326" y="137" text-anchor="middle" font-size="9" fill="#78350f">&rarr; LAT &amp; SLP-76 (P)</text>
+              </g>
+
+              <!-- Node 2: PLC-gamma & PIP2 -> IP3 + DAG -->
+              <g class="hotspot sig-node" data-step="2">
+                <rect id="node-plc" x="34" y="108" width="104" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+                <text x="86" y="125" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">PLC-&gamma;</text>
+                <text x="86" y="140" text-anchor="middle" font-size="9" fill="#334155">PIP2 &rarr; IP3 + DAG</text>
+              </g>
+
+              <!-- Node 3: Ca2+ & Calmodulin-Calcineurin -->
+              <g class="hotspot sig-node" data-step="3">
+                <rect id="node-calc" x="115" y="172" width="190" height="42" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+                <text x="210" y="190" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">Cytosolic Ca2+ &uarr;</text>
+                <text x="210" y="204" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">Calmodulin-Calcineurin</text>
+                <!-- Drug block X overlay -->
+                <g id="drug-block" style="display:none;">
+                  <rect x="115" y="172" width="190" height="42" rx="10" fill="#ffe4e6" fill-opacity="0.92" stroke="#e11d48" stroke-width="2.5"/>
+                  <text x="210" y="190" text-anchor="middle" font-size="10" font-weight="800" fill="#9f1239">BLOCKED BY CsA / FK-506</text>
+                  <text x="210" y="204" text-anchor="middle" font-size="9" font-weight="700" fill="#be123c">Calcineurin Inhibited</text>
+                </g>
+              </g>
+
+              <!-- Node 4: NFAT -->
+              <g class="hotspot sig-node" data-step="4">
+                <rect id="nfat-box" x="150" y="232" width="120" height="30" rx="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+                <text id="nfat-text" x="210" y="251" text-anchor="middle" font-size="10" font-weight="800" fill="#3730a3">NFAT-P (Cytoplasm)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div id="sig-info" class="info-panel amber"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODULE 5: ACTIVE RECALL QUIZ & FLASHCARDS (2.1 & 2.2)
+         ===================================================================== -->
+    <section id="mod5" class="module-section">
+      <div class="module-banner">
+        <div>
+          <h2>Module 5: Active Recall Quiz &amp; Flashcard Deck</h2>
+          <p>Test your mastery of Lectures 2.1 (B Cells &amp; Antibodies) and 2.2 (T Cells, MHC &amp; TCR Signaling).</p>
+        </div>
+        <div class="btn-group">
+          <button class="seg-btn active" id="mode-quiz-btn">Multiple-Choice Quiz (14 Qs)</button>
+          <button class="seg-btn" id="mode-flash-btn">Flashcards (16 Terms)</button>
+        </div>
+      </div>
+
+      <!-- QUIZ PANEL -->
+      <div id="quiz-panel" class="card">
+        <div class="card-header">
+          <div class="btn-group">
+            <button class="seg-btn active" data-qfilter="all">All Topics (14)</button>
+            <button class="seg-btn" data-qfilter="2.1">2.1 B Cells (7)</button>
+            <button class="seg-btn" data-qfilter="2.2">2.2 T Cells (7)</button>
+          </div>
+          <div style="font-size:0.88rem; font-weight:700; color:var(--navy-900);">
+            Score: <span id="quiz-score">0</span> / <span id="quiz-total">14</span>
+          </div>
+        </div>
+
+        <div id="quiz-body">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+            <span id="q-counter" class="badge badge-slate">Question 1 of 14</span>
+            <span id="q-topic" class="badge badge-teal">2.1 B Cells</span>
+          </div>
+          <h3 id="q-text" style="font-size:1.05rem; margin-bottom:1rem; color:var(--navy-900);"></h3>
+          <div id="q-options"></div>
+          <div id="q-explanation" class="info-panel" style="display:none; margin-top:0.85rem;"></div>
+          <div style="display:flex; justify-content:space-between; margin-top:1.1rem;">
+            <button class="btn" id="q-reset">Restart Quiz</button>
+            <button class="btn btn-primary" id="q-next" disabled>Next Question &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLASHCARDS PANEL -->
+      <div id="flash-panel" class="card" style="display:none;">
+        <div class="card-header">
+          <span style="font-size:0.9rem; font-weight:700;">Mastered: <span id="fc-mastered">0</span> / <span id="fc-total">16</span></span>
+          <div class="btn-group">
+            <button class="btn" id="fc-shuffle">Shuffle Deck</button>
+            <button class="btn btn-teal" id="fc-mark">Mark Mastered</button>
+          </div>
+        </div>
+
+        <div class="flashcard-scene" id="fc-scene" title="Click to flip card">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front">
+              <span id="fc-badge" class="badge badge-teal" style="margin-bottom:0.75rem;">2.1 B Cells</span>
+              <h3 id="fc-front-text" style="font-size:1.3rem; color:var(--navy-900);"></h3>
+              <p style="font-size:0.78rem; color:var(--slate-500); margin-top:1.25rem;">Click card to reveal answer</p>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <p id="fc-back-text" style="font-size:0.98rem; line-height:1.6;"></p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; align-items:center; gap:1rem; margin-top:1rem;">
+          <button class="btn" id="fc-prev">&larr; Previous</button>
+          <span id="fc-index" style="font-size:0.86rem; font-weight:700;">1 / 16</span>
+          <button class="btn btn-primary" id="fc-next">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">Adaptive Antigen Recognition Lab &bull; Self-contained educational tool built strictly from Lectures 2.1 &amp; 2.2.</p>
+  </main>
+
+  <script>
+    /* =========================================================================
+       STATE & NAVIGATION
+       ========================================================================= */
+    const visitedModules = new Set(["mod1"]);
+
+    function updateProgress() {
+      const pct = Math.round((visitedModules.size / 5) * 100);
+      document.getElementById("progress-label").textContent = `Progress: ${visitedModules.size}/5 Modules`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.module;
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".module-section").forEach((s) => s.classList.remove("active"));
+        document.getElementById(target).classList.add("active");
+        visitedModules.add(target);
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    /* =========================================================================
+       MODULE 1: ANTIBODY & TCR ANATOMY + EPITOPE SIMULATOR
+       ========================================================================= */
+    const btnShowAb = document.getElementById("btn-show-ab");
+    const btnShowTcr = document.getElementById("btn-show-tcr");
+    const abExplorer = document.getElementById("ab-explorer");
+    const tcrExplorer = document.getElementById("tcr-explorer");
+
+    btnShowAb.addEventListener("click", () => {
+      btnShowAb.classList.add("active");
+      btnShowTcr.classList.remove("active");
+      abExplorer.style.display = "grid";
+      tcrExplorer.style.display = "none";
+    });
+    btnShowTcr.addEventListener("click", () => {
+      btnShowTcr.classList.add("active");
+      btnShowAb.classList.remove("active");
+      tcrExplorer.style.display = "grid";
+      abExplorer.style.display = "none";
+    });
+
+    // Antibody hotspot descriptions
+    const abPartData = {
+      variable: {
+        title: "Variable Region (VH & VL — N-terminus)",
+        body: "Forms the antigen-binding sites at the ends of the two arms. There is infinite variation of the V region. Within V regions, 6 hypervariable regions (3 on heavy chain + 3 on light chain, called Complementarity-Determining Regions or CDR1–3, separated by framework regions FR1–4) form the unique antigen-binding site."
+      },
+      constant: {
+        title: "Constant Region (CH1, CH2, CH3, CL — C-terminus)",
+        body: "Forms the stem of the Y. Unlike the V region, there are only 5 variations of the heavy-chain C region, which define the 5 classes (isotypes) of immunoglobulins: IgM, IgD, IgG, IgA, and IgE."
+      },
+      heavy: {
+        title: "Heavy Chains (2 Identical Chains)",
+        body: "Each antibody is made of 2 identical heavy chains and 2 identical light chains. The heavy-chain constant region determines the antibody's class (isotype) and effector functions."
+      },
+      light: {
+        title: "Light Chains (2 Identical Chains)",
+        body: "Each antibody contains 2 identical light chains (VL + CL) linked to the heavy chains by disulfide bonds. Both arms of a single antibody recognize the exact same specific antigen."
+      },
+      disulfide: {
+        title: "Disulfide Bonds",
+        body: "Covalent S–S bonds that hold the 4 polypeptide chains (2 heavy + 2 light) together into the functional Y-shaped 150 kDa antibody."
+      },
+      hinge: {
+        title: "Flexible Hinge Region",
+        body: "The hinge region is very flexible, allowing the angle between the two arms to vary (e.g., 60° to 90°) so both arms can bind epitopes spaced at different distances. (Note: IgM and IgE lack a hinge region and instead have an extra heavy-chain domain.)"
+      }
+    };
+
+    document.querySelectorAll("#ab-svg .hotspot").forEach((el) => {
+      el.addEventListener("click", () => {
+        document.querySelectorAll("#ab-svg .hotspot").forEach((h) => h.classList.remove("selected"));
+        el.classList.add("selected");
+        const info = abPartData[el.dataset.part];
+        if (info) {
+          document.getElementById("ab-info").innerHTML = `<h4>${info.title}</h4><p>${info.body}</p>`;
+        }
+      });
+    });
+
+    // Hinge slider (60° to 90°)
+    const hingeSlider = document.getElementById("hinge-slider");
+    const hingeVal = document.getElementById("hinge-val");
+    const leftArm = document.getElementById("ab-left-arm");
+    const rightArm = document.getElementById("ab-right-arm");
+    let currentCut = "intact";
+
+    function updateArms() {
+      const angle = Number(hingeSlider.value);
+      hingeVal.textContent = `${angle}°`;
+      const half = angle / 2;
+      if (currentCut === "fabfc") {
+        leftArm.setAttribute("transform", `translate(-32,-18) rotate(${-half} 195 180)`);
+        rightArm.setAttribute("transform", `translate(32,-18) rotate(${half} 225 180)`);
+      } else {
+        leftArm.setAttribute("transform", `rotate(${-half} 195 180)`);
+        rightArm.setAttribute("transform", `rotate(${half} 225 180)`);
+      }
+    }
+    hingeSlider.addEventListener("input", updateArms);
+
+    // Proteolytic Cut toggles
+    document.querySelectorAll("[data-cut]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-cut]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCut = btn.dataset.cut;
+        const fcStem = document.getElementById("ab-fc-stem");
+        const hingeBonds = document.getElementById("ab-hinge-bonds");
+        const lblL = document.getElementById("cut-label-left");
+        const lblR = document.getElementById("cut-label-right");
+        const lblFc = document.getElementById("cut-label-fc");
+        const lblFab2 = document.getElementById("cut-label-fab2");
+
+        lblL.setAttribute("opacity", "0");
+        lblR.setAttribute("opacity", "0");
+        lblFc.setAttribute("opacity", "0");
+        lblFab2.setAttribute("opacity", "0");
+        fcStem.style.display = "block";
+        hingeBonds.style.display = "block";
+        fcStem.setAttribute("transform", "translate(0,0)");
+
+        if (currentCut === "fabfc") {
+          fcStem.setAttribute("transform", "translate(0,18)");
+          lblL.setAttribute("opacity", "1");
+          lblR.setAttribute("opacity", "1");
+          lblFc.setAttribute("opacity", "1");
+          document.getElementById("ab-info").innerHTML = `
+            <h4>Proteolytic Cut at Hinge: 2 Fab + 1 Fc</h4>
+            <p>Enzymes can cleave antibodies at the hinge region into 3 fragments:</p>
+            <ul>
+              <li><strong>2 Fab (Fragment antigen binding):</strong> Retains antigen binding, but <strong>does not have effector functions</strong>.</li>
+              <li><strong>1 Fc (Fragment crystallizable):</strong> May have effector functions, but <strong>does not have binding capabilities</strong>.</li>
+            </ul>`;
+        } else if (currentCut === "fab2") {
+          fcStem.style.display = "none";
+          lblFab2.setAttribute("opacity", "1");
+          document.getElementById("ab-info").innerHTML = `
+            <h4>F(ab')<sub>2</sub> Fragment</h4>
+            <p>Consists of <strong>2 Fab fragments still linked with one another</strong> via the hinge disulfide bonds (Fc region removed). Both Fab and F(ab')<sub>2</sub> fragments are used in research and therapy by linking them to other compounds.</p>`;
+        } else {
+          document.getElementById("ab-info").innerHTML = `
+            <h4>Intact Antibody (150 kDa)</h4>
+            <p>Full Y-shaped structure combining both antigen-binding arms (Fab) and the effector stem (Fc).</p>`;
+        }
+        updateArms();
+      });
+    });
+
+    // TCR hotspots
+    const tcrPartData = {
+      vregion: { title: "TCR Variable Region (Vα & Vβ)", body: "Forms the single antigen-binding site of the TCR, folding in the same way as a Fab fragment of an antibody." },
+      cregion: { title: "TCR Constant Region (Cα & Cβ)", body: "Provides structural support below the variable domains on both the α and β polypeptide chains." },
+      carb: { title: "Carbohydrate Groups", body: "Glycosylation sites attached to the extracellular domains of the TCR α and β chains." },
+      stalk: { title: "Stalk Segment", body: "Connects the constant domains to the transmembrane region and houses the interchain disulfide bond." },
+      "tcr-disulfide": { title: "Interchain Disulfide Bond", body: "Holds the α and β chains of the TCR heterodimer together." },
+      tm: { title: "Transmembrane Region (+ Charges)", body: "Anchors the TCR in the T-cell plasma membrane. Positively charged residues facilitate association with the CD3 signaling complex." },
+      tail: { title: "Short Cytoplasmic Tail", body: "Because the cytoplasmic tails of TCRαβ are very short, TCRαβ alone cannot trigger an intracellular signal and relies on the CD3 complex." }
+    };
+
+    document.querySelectorAll("#tcr-explorer .hotspot").forEach((el) => {
+      el.addEventListener("click", () => {
+        document.querySelectorAll("#tcr-explorer .hotspot").forEach((h) => h.classList.remove("selected"));
+        el.classList.add("selected");
+        const info = tcrPartData[el.dataset.tcr];
+        if (info) {
+          document.getElementById("tcr-info").innerHTML = `<h4>${info.title}</h4><p>${info.body}</p>`;
+        }
+      });
+    });
+
+    // Epitope folding simulator
+    const foldInfo = {
+      native: `<h4>Native Folded Protein: Direct B-Cell / Antibody Recognition</h4>
+        <p>Antibodies bind directly to intact antigens, usually 3D structures of folded proteins. Both <strong>linear epitopes</strong> and <strong>conformational epitopes</strong> (two distant regions brought close by folding) are recognized.</p>`,
+      misfolded: `<h4>Misfolded / Denatured Protein</h4>
+        <p>When a protein is misfolded, the two regions of a <strong>conformational epitope</strong> are no longer in close proximity, so that antibody detaches and can only recognize native folded proteins. The linear epitope remains continuous.</p>`,
+      mhc: `<h4>Partially Degraded Peptide on MHC: T-Cell Recognition</h4>
+        <p>T cells <strong>cannot</strong> recognize intact pathogens by themselves and require accessory cells (like macrophages and dendritic cells). Steps: (1) Epitopes are often buried &rarr; (2) Antigen broken down into peptide fragments &rarr; (3) Epitope peptide binds a self MHC molecule &rarr; (4) TCR binds the MHC + peptide complex.</p>`
+    };
+
+    document.querySelectorAll("[data-fold]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-fold]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const mode = btn.dataset.fold;
+        document.getElementById("state-native").style.display = mode === "native" ? "block" : "none";
+        document.getElementById("state-misfolded").style.display = mode === "misfolded" ? "block" : "none";
+        document.getElementById("state-mhc").style.display = mode === "mhc" ? "block" : "none";
+        document.getElementById("epitope-info").innerHTML = foldInfo[mode];
+      });
+    });
+
+    /* =========================================================================
+       MODULE 2: IG ISOTYPES & COMPLEMENT
+       ========================================================================= */
+    const isotypeData = {
+      IgM: {
+        caption: "Pentameric IgM (5 units linked at Fc via J chain; lacks hinge, extra CH domain)",
+        html: `<h4>IgM (Heavy chain: C&mu;)</h4>
+          <ul>
+            <li><strong>First to be secreted:</strong> Released early, before somatic hypermutation and affinity maturation, so it often recognizes repetitive structures like bacterial cell-wall polysaccharides.</li>
+            <li><strong>Multimer:</strong> Forms pentamers by connecting Fc portions with a <strong>J chain</strong>. Lacks a hinge region (Fab and Fc fused) and has an additional heavy-chain domain.</li>
+            <li><strong>Classical Complement Pathway (+++):</strong> Being first secreted, IgM interacts with the complement system; <strong>C1q</strong> (with C1r, C1s) interacts with pathogen surface or bound antibodies.</li>
+            <li><strong>Mean serum level:</strong> 1.5 mg ml<sup>&minus;1</sup>.</li>
+          </ul>`,
+        svg: `<circle cx="180" cy="120" r="32" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <rect x="172" y="106" width="16" height="28" rx="7" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+              <text x="180" y="123" text-anchor="middle" font-size="9" font-weight="800" fill="#422006">J</text>
+              ${[0,72,144,216,288].map(a => `
+                <g transform="rotate(${a} 180 120)">
+                  <rect x="174" y="54" width="12" height="34" rx="3" fill="#0284c7"/>
+                  <line x1="180" y1="54" x2="162" y2="28" stroke="#e11d48" stroke-width="8" stroke-linecap="round"/>
+                  <line x1="180" y1="54" x2="198" y2="28" stroke="#e11d48" stroke-width="8" stroke-linecap="round"/>
+                </g>`).join("")}`
+      },
+      IgD: {
+        caption: "Monomeric IgD (Corresponds to the B-cell receptor)",
+        html: `<h4>IgD (Heavy chain: C&delta;)</h4>
+          <ul>
+            <li><strong>Primary Role:</strong> Corresponds to the <strong>B-cell receptor (BCR)</strong> on the B-cell surface.</li>
+            <li><strong>Mean serum level:</strong> 0.04 mg ml<sup>&minus;1</sup>.</li>
+          </ul>`,
+        svg: `<g transform="translate(180,120)">
+                <rect x="-12" y="0" width="24" height="65" rx="5" fill="#6366f1"/>
+                <line x1="-6" y1="0" x2="-42" y2="-52" stroke="#6366f1" stroke-width="12" stroke-linecap="round"/>
+                <line x1="6" y1="0" x2="42" y2="-52" stroke="#6366f1" stroke-width="12" stroke-linecap="round"/>
+                <line x1="-26" y1="-28" x2="-42" y2="-52" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
+                <line x1="26" y1="-28" x2="42" y2="-52" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
+              </g>`
+      },
+      IgG: {
+        caption: "Monomeric IgG (Subclasses: IgG1, IgG2, IgG3, IgG4)",
+        html: `<h4>IgG (Heavy chain: C&gamma; &mdash; IgG1, IgG2, IgG3, IgG4)</h4>
+          <ul>
+            <li><strong>Most abundant</strong> antibody class; found in blood and tissue (extravascular diffusion +++).</li>
+            <li><strong>Crosses the placenta:</strong> IgG1 (+++), IgG3 (++), IgG2 (+), IgG4 (+/-).</li>
+            <li><strong>Half-life:</strong> Up to <strong>21 days</strong> (IgG1).</li>
+            <li><strong>Mean serum levels:</strong> IgG1 (9), IgG2 (3), IgG3 (1), IgG4 (0.5 mg ml<sup>&minus;1</sup>).</li>
+          </ul>`,
+        svg: `<g transform="translate(180,120)">
+                <rect x="-12" y="0" width="24" height="65" rx="5" fill="#eab308"/>
+                <line x1="-6" y1="0" x2="-42" y2="-52" stroke="#eab308" stroke-width="12" stroke-linecap="round"/>
+                <line x1="6" y1="0" x2="42" y2="-52" stroke="#eab308" stroke-width="12" stroke-linecap="round"/>
+                <line x1="-26" y1="-28" x2="-42" y2="-52" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
+                <line x1="26" y1="-28" x2="42" y2="-52" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
+              </g>`
+      },
+      IgA: {
+        caption: "Dimeric IgA (2 units linked at Fc via J chain; present on mucosal surfaces)",
+        html: `<h4>IgA (Heavy chain: C&alpha; &mdash; IgA1, IgA2)</h4>
+          <ul>
+            <li><strong>Location:</strong> Present on <strong>mucosal surfaces</strong>; transported across epithelium (+++ as dimer).</li>
+            <li><strong>Multimer:</strong> Forms dimers by connecting Fc portions with a <strong>J chain</strong>. Monomer diffuses into extravascular sites (++).</li>
+            <li><strong>Mean serum level:</strong> 2.1 mg ml<sup>&minus;1</sup>.</li>
+          </ul>`,
+        svg: `<g transform="translate(180,120)">
+                <rect x="-72" y="-10" width="54" height="20" rx="5" fill="#f97316"/>
+                <line x1="-72" y1="-5" x2="-112" y2="-35" stroke="#e11d48" stroke-width="10" stroke-linecap="round"/>
+                <line x1="-72" y1="5" x2="-112" y2="35" stroke="#e11d48" stroke-width="10" stroke-linecap="round"/>
+                <rect x="18" y="-10" width="54" height="20" rx="5" fill="#f97316"/>
+                <line x1="72" y1="-5" x2="112" y2="-35" stroke="#e11d48" stroke-width="10" stroke-linecap="round"/>
+                <line x1="72" y1="5" x2="112" y2="35" stroke="#e11d48" stroke-width="10" stroke-linecap="round"/>
+                <rect x="-16" y="-14" width="32" height="28" rx="8" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+                <text x="0" y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#422006">J</text>
+              </g>`
+      },
+      IgE: {
+        caption: "Monomeric IgE (Lacks hinge region; has an additional heavy-chain domain)",
+        html: `<h4>IgE (Heavy chain: C&epsilon;)</h4>
+          <ul>
+            <li><strong>Structure:</strong> Lacks a hinge region (Fab and Fc fused) and has an <strong>additional heavy-chain domain</strong>.</li>
+            <li><strong>Function:</strong> Involved in <strong>allergies</strong>; binds receptors on <strong>mast cells, eosinophils, and basophils</strong>, causing release of granules and histamine (sensitization of mast cells +++).</li>
+            <li><strong>Half-life &amp; Serum:</strong> Shortest half-life (<strong>2 days</strong>); lowest mean serum level (<strong>3&times;10<sup>&minus;5</sup> mg ml<sup>&minus;1</sup></strong>).</li>
+          </ul>`,
+        svg: `<g transform="translate(180,125)">
+                <rect x="-13" y="-10" width="26" height="82" rx="5" fill="#10b981"/>
+                <line x1="-7" y1="-10" x2="-40" y2="-56" stroke="#10b981" stroke-width="12" stroke-linecap="round"/>
+                <line x1="7" y1="-10" x2="40" y2="-56" stroke="#10b981" stroke-width="12" stroke-linecap="round"/>
+                <line x1="-25" y1="-35" x2="-40" y2="-56" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
+                <line x1="25" y1="-35" x2="40" y2="-56" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
+              </g>`
+      }
+    };
+
+    function renderIsotype(key) {
+      const d = isotypeData[key];
+      document.getElementById("iso-svg").innerHTML = d.svg;
+      document.getElementById("iso-svg-caption").textContent = d.caption;
+      document.getElementById("iso-details").innerHTML = d.html;
+    }
+
+    document.querySelectorAll("#iso-btn-group .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#iso-btn-group .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderIsotype(btn.dataset.iso);
+      });
+    });
+    renderIsotype("IgM");
+
+    // Table filter
+    document.querySelectorAll("[data-tfilter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-tfilter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.tfilter;
+        document.querySelectorAll("#iso-table tbody tr").forEach((tr) => {
+          tr.style.display = (f === "all" || tr.dataset.cat === f) ? "" : "none";
+        });
+      });
+    });
+
+    /* =========================================================================
+       MODULE 3: MHC, CO-RECEPTORS, TISSUE MAP & GAMMA-DELTA T CELLS
+       ========================================================================= */
+    let selectedMhc = "I";
+    let selectedCorec = null;
+
+    function renderMhcSvg() {
+      const svg = document.getElementById("mhc-svg");
+      const mhcHtml = selectedMhc === "I"
+        ? `<rect x="195" y="130" width="32" height="58" rx="5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+           <text x="211" y="163" text-anchor="middle" font-size="11" font-weight="700">&alpha;3</text>
+           <rect x="232" y="130" width="32" height="58" rx="5" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+           <text x="248" y="163" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">&beta;2m</text>
+           <path d="M195 128 L195 85 L212 85 Q230 108 248 85 L264 85 L264 128 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+           <text x="206" y="116" font-size="10" font-weight="700">&alpha;2</text>
+           <text x="244" y="116" font-size="10" font-weight="700">&alpha;1</text>
+           <circle cx="230" cy="87" r="7" fill="#e11d48"/>
+           <rect x="208" y="188" width="6" height="32" fill="#ca8a04"/>
+           <text x="230" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">MHC Class I</text>`
+        : `<rect x="195" y="130" width="32" height="58" rx="5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+           <text x="211" y="163" text-anchor="middle" font-size="11" font-weight="700">&beta;2</text>
+           <rect x="232" y="130" width="32" height="58" rx="5" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+           <text x="248" y="163" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">&alpha;2</text>
+           <path d="M195 128 L195 85 L212 85 Q230 108 248 85 L264 85 L264 128 Z" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/>
+           <text x="206" y="116" font-size="10" font-weight="700">&beta;1</text>
+           <text x="244" y="116" font-size="10" font-weight="700">&alpha;1</text>
+           <circle cx="230" cy="87" r="7" fill="#e11d48"/>
+           <rect x="208" y="188" width="6" height="32" fill="#ca8a04"/>
+           <rect x="245" y="188" width="6" height="32" fill="#1d4ed8"/>
+           <text x="230" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">MHC Class II</text>`;
+
+      let corecHtml = "";
+      if (selectedCorec === "CD8") {
+        corecHtml = `<rect x="115" y="20" width="6" height="105" fill="#4f46e5"/>
+                     <rect x="135" y="20" width="6" height="105" fill="#818cf8"/>
+                     <rect x="112" y="115" width="38" height="28" rx="6" fill="#4f46e5"/>
+                     <text x="131" y="133" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">CD8</text>`;
+      } else if (selectedCorec === "CD4") {
+        corecHtml = `<rect x="122" y="20" width="26" height="34" rx="5" fill="#f59e0b"/>
+                     <rect x="122" y="58" width="26" height="34" rx="5" fill="#f59e0b"/>
+                     <rect x="122" y="96" width="26" height="34" rx="5" fill="#d97706"/>
+                     <rect x="122" y="134" width="26" height="34" rx="5" fill="#d97706"/>
+                     <text x="135" y="155" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">CD4</text>`;
+      }
+
+      svg.innerHTML = `
+        <rect x="15" y="10" width="330" height="14" rx="4" fill="#cbd5e1"/>
+        <text x="25" y="21" font-size="9" font-weight="700" fill="#334155">T-Cell Membrane</text>
+        <rect x="15" y="202" width="330" height="14" rx="4" fill="#cbd5e1"/>
+        <text x="25" y="213" font-size="9" font-weight="700" fill="#334155">Target / APC Membrane</text>
+        ${corecHtml}
+        ${mhcHtml}`;
+    }
+
+    function evaluateMhcPairing() {
+      const fb = document.getElementById("mhc-feedback");
+      if (!selectedCorec) return;
+      if (selectedMhc === "I" && selectedCorec === "CD8") {
+        fb.className = "info-panel";
+        fb.innerHTML = `<h4>Correct Match: MHC Class I + CD8 T Cell</h4>
+          <p><strong>CD8</strong> binds the side of <strong>MHC Class I</strong> to stabilize TCR-MHC binding. MHC I presents peptides from <strong>intracellular pathogens (commonly viruses)</strong> to CD8 T cells, which specialize in <strong>killing any cell they recognize</strong>.</p>`;
+      } else if (selectedMhc === "II" && selectedCorec === "CD4") {
+        fb.className = "info-panel";
+        fb.innerHTML = `<h4>Correct Match: MHC Class II + CD4 T Cell</h4>
+          <p><strong>CD4</strong> (domains D1–D4) binds the side of <strong>MHC Class II</strong> to stabilize TCR-MHC binding. MHC II presents peptides to CD4 T cells, whose role is to <strong>activate other cells of the immune system</strong>.</p>`;
+      } else {
+        fb.className = "info-panel rose";
+        fb.innerHTML = `<h4>Mismatch! Try the other co-receptor</h4>
+          <p>Remember: <strong>CD8 binds MHC Class I</strong>, and <strong>CD4 binds MHC Class II</strong>.</p>`;
+      }
+    }
+
+    document.getElementById("pick-mhc1").addEventListener("click", function () {
+      selectedMhc = "I";
+      this.classList.add("active");
+      document.getElementById("pick-mhc2").classList.remove("active");
+      renderMhcSvg(); evaluateMhcPairing();
+    });
+    document.getElementById("pick-mhc2").addEventListener("click", function () {
+      selectedMhc = "II";
+      this.classList.add("active");
+      document.getElementById("pick-mhc1").classList.remove("active");
+      renderMhcSvg(); evaluateMhcPairing();
+    });
+    document.getElementById("pick-cd8").addEventListener("click", function () {
+      selectedCorec = "CD8";
+      this.classList.add("active");
+      document.getElementById("pick-cd4").classList.remove("active");
+      renderMhcSvg(); evaluateMhcPairing();
+    });
+    document.getElementById("pick-cd4").addEventListener("click", function () {
+      selectedCorec = "CD4";
+      this.classList.add("active");
+      document.getElementById("pick-cd8").classList.remove("active");
+      renderMhcSvg(); evaluateMhcPairing();
+    });
+    renderMhcSvg();
+
+    // Tissue Expression Explorer
+    const tissues = [
+      { name: "Dendritic cells", tag: "Lymphoid • APC", mhc1: "+++", mhc2: "+++", note: "Professional antigen-presenting cell (APC) expressing high levels of both MHC I and MHC II." },
+      { name: "B cells", tag: "Lymphoid • APC", mhc1: "+++", mhc2: "+++", note: "Professional APC expressing high levels of both MHC I and MHC II." },
+      { name: "Macrophages", tag: "Lymphoid • APC", mhc1: "+++", mhc2: "++", note: "Professional APC expressing high MHC I and moderate/high MHC II." },
+      { name: "T cells", tag: "Lymphoid", mhc1: "+++", mhc2: "+*", note: "Express high MHC I; MHC II is +* (low/inducible)." },
+      { name: "Epithelial cells of thymus", tag: "Lymphoid", mhc1: "+", mhc2: "+++", note: "Express low MHC I (+) and high MHC II (+++)." },
+      { name: "Neutrophils", tag: "Other nucleated", mhc1: "+++", mhc2: "–", note: "Nucleated immune cell expressing high MHC I (+++) and no MHC II." },
+      { name: "Hepatocytes", tag: "Other nucleated", mhc1: "+", mhc2: "–", note: "Nucleated liver cells expressing MHC I (+) and no MHC II." },
+      { name: "Kidney", tag: "Other nucleated", mhc1: "+", mhc2: "–", note: "Nucleated kidney cells expressing MHC I (+) and no MHC II." },
+      { name: "Brain", tag: "Other nucleated", mhc1: "+", mhc2: "–", note: "Nucleated brain cells expressing MHC I (+) and no MHC II." },
+      { name: "Red blood cells", tag: "Nonnucleated", mhc1: "–", mhc2: "–", note: "Nonnucleated cells express neither MHC Class I nor MHC Class II." }
+    ];
+
+    let ifnActive = false;
+    let activeTissueIdx = 0;
+
+    function renderTissueDetail() {
+      const t = tissues[activeTissueIdx];
+      const mhc1Display = (ifnActive && t.mhc1 !== "–")
+        ? `${t.mhc1} <span class="badge badge-amber">&uarr; Increased by IFN-&alpha;/&beta;</span>`
+        : t.mhc1;
+      document.getElementById("tissue-detail").innerHTML = `
+        <h4>${t.name} <span class="badge badge-slate" style="margin-left:0.4rem;">${t.tag}</span></h4>
+        <p style="margin-top:0.3rem;"><strong>MHC Class I:</strong> ${mhc1Display} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>MHC Class II:</strong> ${t.mhc2}</p>
+        <p style="margin-top:0.3rem;">${t.note}</p>`;
+    }
+
+    const tissueGrid = document.getElementById("tissue-grid");
+    tissues.forEach((t, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "tissue-btn" + (idx === 0 ? " active" : "");
+      btn.innerHTML = `<span class="tissue-name">${t.name}</span><span class="tissue-tag">${t.tag}</span>`;
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tissue-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTissueIdx = idx;
+        renderTissueDetail();
+      });
+      tissueGrid.appendChild(btn);
+    });
+
+    document.getElementById("btn-ifn").addEventListener("click", function () {
+      ifnActive = !ifnActive;
+      this.textContent = `Cytokine Toggle: Add IFN-α / IFN-β (${ifnActive ? "ON" : "OFF"})`;
+      renderTissueDetail();
+    });
+    renderTissueDetail();
+
+    // Gamma-delta T cell ligands
+    const gdData = {
+      stress: { title: "Stress Molecules (MICA/B, ULBPs)", body: "Recognized via receptors such as NKG2D on γδ T cells, enabling rapid detection of stressed host cells." },
+      hsp: { title: "Heat Shock Proteins", body: "Self/stress-associated proteins that can stimulate γδ T cells in an MHC-independent manner." },
+      microbial: { title: "Microbial Components (e.g., HMBPP/IPP via BTN2A1/3A1)", body: "Phosphoantigens and microbial components activate γδ-TCRs without classical MHC presentation." },
+      mhclike: { title: "MHC & MHC-like Molecules (e.g., CD1d)", body: "γδ T cells can also recognize MHC and MHC-like molecules such as CD1d, bridging innate and adaptive immunity." }
+    };
+    document.querySelectorAll("#gd-chips .chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        document.querySelectorAll("#gd-chips .chip").forEach((x) => x.classList.remove("active"));
+        c.classList.add("active");
+        const d = gdData[c.dataset.gd];
+        document.getElementById("gd-info").innerHTML = `<h4>${d.title}</h4><p>${d.body}</p>`;
+      });
+    });
+
+    /* =========================================================================
+       MODULE 4: TCR SIGNALING & IMMUNOSUPPRESSANT SIMULATOR
+       ========================================================================= */
+    const sigSteps = [
+      {
+        title: "Step 1: TCRαβ + CD3 Complex & ITAM Phosphorylation",
+        body: "TCRαβ alone cannot trigger an intracellular signal. Each TCR is associated with the <strong>CD3 complex</strong> (εδ, γε, ζζ); together TCR and CD3 have a total of <strong>10 ITAM sequences</strong>. Co-receptors (CD4/CD8) and Lck trigger phosphorylation of these ITAMs."
+      },
+      {
+        title: "Step 2: ZAP-70 Recruitment & Activation",
+        body: "Phosphorylated ITAMs recruit and activate the protein kinase <strong>ZAP-70</strong>. Activated ZAP-70 phosphorylates <strong>LAT</strong> and <strong>SLP-76</strong>, initiating downstream signaling molecules."
+      },
+      {
+        title: "Step 3: PLC-γ & Membrane Lipid Cleavage",
+        body: "TCR activation leads to activation of <strong>Phospholipase C-γ (PLC-γ)</strong>, which breaks down the membrane lipid <strong>PIP2</strong> (phosphatidylinositol 4,5-biphosphate) into <strong>IP3</strong> (inositol 1,4,5-triphosphate) and <strong>DAG</strong> (diacylglycerol)."
+      },
+      {
+        title: "Step 4: Cytosolic Ca2+ Rise & Calmodulin-Calcineurin",
+        body: "Increased cytosolic <strong>Ca2+</strong> activates the <strong>calmodulin-calcineurin</strong> complex. Calcineurin is a <strong>serine phosphatase</strong>."
+      },
+      {
+        title: "Step 5: NFAT Dephosphorylation & Nuclear Translocation",
+        body: "At steady state, <strong>NFAT</strong> (Nuclear Factor of Activated T cells) is phosphorylated on serine and threonine residues, keeping it in the cytoplasm. Calcineurin dephosphorylates NFAT, allowing it to <strong>enter the nucleus</strong> and activate gene transcription and T-cell regulation."
+      }
+    ];
+
+    let sigStep = 0;
+    let drugOn = false;
+    let playTimer = null;
+
+    function renderSignaling() {
+      document.querySelectorAll("#sig-pills .step-pill").forEach((p, i) => {
+        p.classList.toggle("active", i === sigStep);
+      });
+
+      // Highlight SVG nodes
+      document.getElementById("itam-glow").setAttribute("fill", sigStep >= 0 ? "#fde68a" : "#f1f5f9");
+      document.getElementById("node-zap").setAttribute("fill", sigStep >= 1 ? "#fde68a" : "#f1f5f9");
+      document.getElementById("node-plc").setAttribute("fill", sigStep >= 2 ? "#fde68a" : "#f1f5f9");
+      document.getElementById("node-calc").setAttribute("fill", sigStep >= 3 ? "#fde68a" : "#f1f5f9");
+      document.getElementById("drug-block").style.display = drugOn ? "block" : "none";
+
+      const nfatBox = document.getElementById("nfat-box");
+      const nfatText = document.getElementById("nfat-text");
+
+      if (sigStep === 4 && !drugOn) {
+        nfatBox.setAttribute("y", "284");
+        nfatBox.setAttribute("fill", "#059669");
+        nfatBox.setAttribute("stroke", "#047857");
+        nfatText.setAttribute("y", "303");
+        nfatText.setAttribute("fill", "#ffffff");
+        nfatText.textContent = "NFAT (In Nucleus!)";
+      } else {
+        nfatBox.setAttribute("y", "232");
+        nfatBox.setAttribute("fill", drugOn ? "#ffe4e6" : "#e0e7ff");
+        nfatBox.setAttribute("stroke", drugOn ? "#e11d48" : "#4f46e5");
+        nfatText.setAttribute("y", "251");
+        nfatText.setAttribute("fill", drugOn ? "#9f1239" : "#3730a3");
+        nfatText.textContent = drugOn ? "NFAT-P (Trapped!)" : "NFAT-P (Cytoplasm)";
+      }
+
+      const info = document.getElementById("sig-info");
+      if (drugOn && sigStep >= 3) {
+        info.className = "info-panel rose";
+        info.innerHTML = `<h4>Immunosuppressant Active: Cyclosporin A (CsA) / Tacrolimus (FK-506)</h4>
+          <p><strong>CsA</strong> and <strong>tacrolimus (FK-506)</strong> inhibit the activation of <strong>calcineurin</strong>. Because calcineurin cannot dephosphorylate NFAT, NFAT remains phosphorylated and trapped in the cytoplasm, preventing T-cell gene transcription. These drugs are used clinically to <strong>prevent transplant rejection and overactivation of T cells</strong>.</p>`;
+      } else {
+        info.className = "info-panel amber";
+        info.innerHTML = `<h4>${sigSteps[sigStep].title}</h4><p>${sigSteps[sigStep].body}</p>`;
+      }
+    }
+
+    document.getElementById("sig-prev").addEventListener("click", () => { sigStep = Math.max(0, sigStep - 1); renderSignaling(); });
+    document.getElementById("sig-next").addEventListener("click", () => { sigStep = Math.min(4, sigStep + 1); renderSignaling(); });
+    document.querySelectorAll("#sig-pills .step-pill, .sig-node").forEach((el) => {
+      el.addEventListener("click", () => { sigStep = Number(el.dataset.step); renderSignaling(); });
+    });
+    document.getElementById("btn-drug").addEventListener("click", function () {
+      drugOn = !drugOn;
+      this.textContent = `Administer Cyclosporin A (CsA) / Tacrolimus (FK-506): ${drugOn ? "ON" : "OFF"}`;
+      renderSignaling();
+    });
+    document.getElementById("sig-play").addEventListener("click", function () {
+      if (playTimer) {
+        clearInterval(playTimer); playTimer = null; this.textContent = "▶ Auto-Play";
+      } else {
+        this.textContent = "⏸ Pause";
+        playTimer = setInterval(() => {
+          sigStep = (sigStep + 1) % 5;
+          renderSignaling();
+        }, 2200);
+      }
+    });
+    renderSignaling();
+
+    /* =========================================================================
+       MODULE 5: ACTIVE RECALL QUIZ (14 Qs) & FLASHCARDS (16 TERMS)
+       ========================================================================= */
+    const allQuestions = [
+      { topic: "2.1", q: "What is the approximate molecular weight of an antibody (IgG)?", opts: ["3 kDa", "17 kDa", "100 kDa", "150 kDa"], ans: 3, exp: "Antibodies are large proteins of 150 kDa (compared to defensins 3 kDa, TNF-α 17 kDa, and TLR4 100 kDa)." },
+      { topic: "2.1", q: "What defines the class (isotype) of an antibody?", opts: ["The light-chain variable region", "The heavy-chain constant (C) region", "The number of CDRs", "The hinge disulfide bonds"], ans: 1, exp: "There are 5 variations of the heavy-chain constant region (Cμ, Cδ, Cγ, Cα, Cε), which define the 5 Ig classes." },
+      { topic: "2.1", q: "Proteolytic cleavage of an antibody at the hinge region produces:", opts: ["2 Fab fragments and 1 Fc fragment", "2 Fc fragments and 1 Fab fragment", "1 heavy chain and 1 light chain", "Pentameric IgM"], ans: 0, exp: "Proteolytic cut at the hinge yields 2 Fab (antigen binding, no effector function) and 1 Fc (effector function, no binding)." },
+      { topic: "2.1", q: "Which two antibody classes lack a hinge region and have an additional heavy-chain domain?", opts: ["IgG and IgA", "IgD and IgG", "IgM and IgE", "IgA and IgE"], ans: 2, exp: "IgM and IgE lack a hinge region (Fab and Fc are fused) and possess an extra heavy-chain domain." },
+      { topic: "2.1", q: "Which antibody is secreted first, forms pentamers with a J chain, and strongly activates the classical complement pathway?", opts: ["IgA", "IgM", "IgG4", "IgE"], ans: 1, exp: "Pentameric IgM is released early (before somatic hypermutation/affinity maturation) and activates the classical complement pathway via C1q." },
+      { topic: "2.1", q: "Why are camelid antibodies (from camels, llamas, alpacas) often used in research as nanobodies?", opts: ["They have 5 constant domains", "They lack light chains and are smaller while retaining a functional V region", "They cross the placenta at higher rates", "They bind MHC Class I directly"], ans: 1, exp: "Camelid IgG lacks light chains (VH-CH2-CH3), making them smaller while keeping a functional antigen-binding V region." },
+      { topic: "2.1", q: "If a protein antigen is misfolded, what happens to an antibody that recognizes a conformational epitope?", opts: ["It binds more tightly", "It fails to recognize the misfolded protein because the epitope regions are no longer close together", "It converts into a linear epitope", "It recruits ZAP-70"], ans: 1, exp: "Conformational epitopes require native 3D folding to bring distant protein regions into close proximity." },
+      { topic: "2.2", q: "How does a T-cell receptor (TCR) differ from a B-cell receptor (BCR) regarding antigen binding and secretion?", opts: ["TCR is secreted and binds two antigens at once", "TCR is membrane-bound, not secreted, and binds only ONE antigen at a time", "TCR binds intact 3D proteins directly without MHC", "TCR has an Fc stem"], ans: 1, exp: "TCR is strictly membrane-bound, folds like a single Fab fragment, and binds only one MHC-peptide complex at a time." },
+      { topic: "2.2", q: "In humans, MHC molecules are encoded by which genes?", opts: ["CD3 genes", "HLA genes (human leukocyte antigens)", "IgNAR genes", "NFAT genes"], ans: 1, exp: "MHC molecules are encoded by the HLA (human leukocyte antigen) gene cluster in humans." },
+      { topic: "2.2", q: "Which pairing of MHC class, co-receptor, and function is correct?", opts: ["MHC I + CD4 -> kills virus-infected cells", "MHC II + CD8 -> activates other immune cells", "MHC I + CD8 -> presents intracellular pathogen peptides to killer T cells", "MHC II + CD8 -> expressed on red blood cells"], ans: 2, exp: "CD8 binds MHC I (presents intracellular/viral peptides for killing); CD4 binds MHC II (activates other immune cells)." },
+      { topic: "2.2", q: "Which group of cells normally expresses MHC Class II and is known as 'antigen-presenting cells' (APCs)?", opts: ["Red blood cells, hepatocytes, and kidney cells", "Dendritic cells, B cells, and macrophages", "Neutrophils and brain cells", "Only CD8 T cells"], ans: 1, exp: "Dendritic cells, B cells, and macrophages are the classical APCs expressing MHC Class II." },
+      { topic: "2.2", q: "How are the majority of γδ T cells activated?", opts: ["Strictly via MHC Class II and CD4", "In an MHC-independent manner by stress molecules, HSPs, microbial components, or MHC-like molecules", "By pentameric IgM", "Only after calcineurin inhibition"], ans: 1, exp: "Most γδ-TCRs are activated independently of classical MHC, bridging innate and adaptive immunity." },
+      { topic: "2.2", q: "During TCR signaling, what does Phospholipase C-γ (PLC-γ) do?", opts: ["Phosphorylates the 10 ITAMs on CD3", "Breaks down membrane lipid PIP2 into IP3 and DAG", "Dephosphorylates NFAT directly", "Cleaves antibodies at the hinge"], ans: 1, exp: "PLC-γ cleaves PIP2 into IP3 and DAG, leading to increased cytosolic Ca2+." },
+      { topic: "2.2", q: "What is the mechanism of action of the immunosuppressants Cyclosporin A (CsA) and Tacrolimus (FK-506)?", opts: ["They block MHC Class I synthesis", "They inhibit calcineurin, preventing NFAT dephosphorylation and nuclear entry", "They activate ZAP-70", "They degrade the CD3 complex"], ans: 1, exp: "CsA and FK-506 inhibit the serine phosphatase calcineurin, keeping NFAT phosphorylated in the cytoplasm to prevent transplant rejection and T-cell overactivation." }
+    ];
+
+    let filteredQs = [...allQuestions];
+    let qIdx = 0;
+    let qScore = 0;
+    let qAnswered = false;
+
+    function renderQuestion() {
+      const q = filteredQs[qIdx];
+      qAnswered = false;
+      document.getElementById("q-counter").textContent = `Question ${qIdx + 1} of ${filteredQs.length}`;
+      const topicEl = document.getElementById("q-topic");
+      topicEl.textContent = q.topic === "2.1" ? "2.1 B Cells" : "2.2 T Cells";
+      topicEl.className = "badge " + (q.topic === "2.1" ? "badge-teal" : "badge-indigo");
+      document.getElementById("q-text").textContent = q.q;
+      document.getElementById("quiz-total").textContent = filteredQs.length;
+      document.getElementById("quiz-score").textContent = qScore;
+      document.getElementById("q-explanation").style.display = "none";
+      document.getElementById("q-next").disabled = true;
+
+      const optWrap = document.getElementById("q-options");
+      optWrap.innerHTML = "";
+      q.opts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-option";
+        btn.innerHTML = `<strong>${String.fromCharCode(65 + i)}.</strong> <span>${opt}</span>`;
+        btn.addEventListener("click", () => {
+          if (qAnswered) return;
+          qAnswered = true;
+          document.querySelectorAll(".quiz-option").forEach((b, bi) => {
+            b.disabled = true;
+            if (bi === q.ans) b.classList.add("correct");
+          });
+          if (i === q.ans) {
+            qScore++;
+            document.getElementById("quiz-score").textContent = qScore;
+          } else {
+            btn.classList.add("wrong");
+          }
+          const exp = document.getElementById("q-explanation");
+          exp.style.display = "block";
+          exp.innerHTML = `<h4>${i === q.ans ? "Correct!" : "Review Explanation:"}</h4><p>${q.exp}</p>`;
+          document.getElementById("q-next").disabled = false;
+          document.getElementById("q-next").textContent = qIdx === filteredQs.length - 1 ? "Finish & Restart" : "Next Question →";
+        });
+        optWrap.appendChild(btn);
+      });
+    }
+
+    document.getElementById("q-next").addEventListener("click", () => {
+      if (qIdx < filteredQs.length - 1) { qIdx++; renderQuestion(); }
+      else { qIdx = 0; qScore = 0; renderQuestion(); }
+    });
+    document.getElementById("q-reset").addEventListener("click", () => { qIdx = 0; qScore = 0; renderQuestion(); });
+    document.querySelectorAll("[data-qfilter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-qfilter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.qfilter;
+        filteredQs = f === "all" ? [...allQuestions] : allQuestions.filter((x) => x.topic === f);
+        qIdx = 0; qScore = 0;
+        renderQuestion();
+      });
+    });
+    renderQuestion();
+
+    // Flashcards (16 key terms)
+    const flashcards = [
+      { t: "2.1", front: "Antigen", back: "Any molecule or part of a molecule that is specifically recognized by the highly specialized recognition proteins of lymphocytes (B and T cells)." },
+      { t: "2.1", front: "CDRs (Hypervariable Regions)", back: "Complementarity-determining regions: 3 on the heavy chain + 3 on the light chain (6 total) that form the unique antigen-binding site." },
+      { t: "2.1", front: "Fab vs. Fc Fragments", back: "Fab (Fragment antigen binding) binds antigen but has no effector function. Fc (Fragment crystallizable) mediates effector functions but cannot bind antigen." },
+      { t: "2.1", front: "F(ab')2", back: "Two Fab fragments still linked to one another; used with Fab in research and therapy by linking them to other compounds." },
+      { t: "2.1", front: "Linear vs. Conformational Epitope", back: "Linear epitopes are continuous sequences; conformational epitopes consist of distant protein regions brought together only in the native folded 3D protein." },
+      { t: "2.1", front: "J Chain", back: "Polypeptide that connects Fc portions to form multimers: pentameric IgM and dimeric IgA." },
+      { t: "2.1", front: "IgG", back: "Most abundant antibody (IgG1–4), found in blood and tissue, crosses the placenta, half-life up to 21 days (IgG1)." },
+      { t: "2.1", front: "IgE", back: "Involved in allergies; binds mast cells, eosinophils, and basophils to trigger histamine/granule release. Half-life 2 days; lacks hinge region." },
+      { t: "2.1", front: "Nanobodies (Camelid IgG)", back: "Antibodies from camels, llamas, alpacas, and dromedaries that lack light chains (VH-CH2-CH3), making them smaller with a functional V region." },
+      { t: "2.2", front: "MHC / HLA", back: "Major Histocompatibility Complex (encoded by HLA genes in humans); specialized host-cell glycoproteins that present peptide fragments to TCRs." },
+      { t: "2.2", front: "MHC Class I vs. Class II", back: "MHC I (α1–3 + β2-microglobulin) on all nucleated cells presents intracellular/viral peptides to CD8 T cells. MHC II (α1–2, β1–2) on APCs presents peptides to CD4 T cells." },
+      { t: "2.2", front: "IFN-α / IFN-β Effect on MHC", back: "Detection of the cytokines IFN-α or IFN-β increases MHC Class I expression on cells." },
+      { t: "2.2", front: "γδ T Cells", back: "Discovered in 1984; mostly activated in an MHC-independent manner by stress molecules, HSPs, and microbial components. Bridge innate and adaptive immunity." },
+      { t: "2.2", front: "CD3 Complex & ITAMs", back: "Associated with TCRαβ because TCRαβ alone cannot signal. Together TCR + CD3 contain 10 ITAM sequences that become phosphorylated to recruit ZAP-70." },
+      { t: "2.2", front: "PLC-γ & PIP2", back: "Phospholipase C-γ breaks down membrane lipid PIP2 into IP3 and DAG, leading to increased cytosolic Ca2+." },
+      { t: "2.2", front: "Calcineurin, NFAT & CsA/FK-506", back: "Ca2+ activates calmodulin-calcineurin (serine phosphatase) to dephosphorylate NFAT so it enters the nucleus. Cyclosporin A and tacrolimus (FK-506) inhibit calcineurin." }
+    ];
+
+    let fcIdx = 0;
+    const masteredSet = new Set();
+
+    function renderFlashcard() {
+      const c = flashcards[fcIdx];
+      const scene = document.getElementById("fc-scene");
+      scene.classList.remove("flipped");
+      const badge = document.getElementById("fc-badge");
+      badge.textContent = c.t === "2.1" ? "2.1 B Cells" : "2.2 T Cells";
+      badge.className = "badge " + (c.t === "2.1" ? "badge-teal" : "badge-indigo");
+      document.getElementById("fc-front-text").textContent = c.front;
+      document.getElementById("fc-back-text").textContent = c.back;
+      document.getElementById("fc-index").textContent = `${fcIdx + 1} / ${flashcards.length}`;
+      document.getElementById("fc-mastered").textContent = masteredSet.size;
+      document.getElementById("fc-mark").textContent = masteredSet.has(c.front) ? "Mastered ✓" : "Mark Mastered";
+    }
+
+    document.getElementById("fc-scene").addEventListener("click", function () { this.classList.toggle("flipped"); });
+    document.getElementById("fc-prev").addEventListener("click", () => { fcIdx = (fcIdx - 1 + flashcards.length) % flashcards.length; renderFlashcard(); });
+    document.getElementById("fc-next").addEventListener("click", () => { fcIdx = (fcIdx + 1) % flashcards.length; renderFlashcard(); });
+    document.getElementById("fc-mark").addEventListener("click", () => {
+      const key = flashcards[fcIdx].front;
+      if (masteredSet.has(key)) masteredSet.delete(key); else masteredSet.add(key);
+      renderFlashcard();
+    });
+    document.getElementById("fc-shuffle").addEventListener("click", () => {
+      for (let i = flashcards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [flashcards[i], flashcards[j]] = [flashcards[j], flashcards[i]];
+      }
+      fcIdx = 0; renderFlashcard();
+    });
+
+    // Toggle Quiz / Flashcards
+    document.getElementById("mode-quiz-btn").addEventListener("click", function () {
+      this.classList.add("active");
+      document.getElementById("mode-flash-btn").classList.remove("active");
+      document.getElementById("quiz-panel").style.display = "block";
+      document.getElementById("flash-panel").style.display = "none";
+    });
+    document.getElementById("mode-flash-btn").addEventListener("click", function () {
+      this.classList.add("active");
+      document.getElementById("mode-quiz-btn").classList.remove("active");
+      document.getElementById("flash-panel").style.display = "block";
+      document.getElementById("quiz-panel").style.display = "none";
+      renderFlashcard();
+    });
+  </script>
+</body>
+</html>
