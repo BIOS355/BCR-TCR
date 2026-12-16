@@ -599,7 +599,7 @@
         <span class="nav-dot" style="background: var(--teal-500);"></span>1. Structure &amp; Epitope Lab
       </button>
       <button class="nav-btn" data-module="mod2">
-        <span class="nav-dot" style="background: var(--teal-600);"></span>2. Ig Isotypes &amp; Complement
+        <span class="nav-dot" style="background: var(--teal-600);"></span>2. Ig Isotypes
       </button>
       <button class="nav-btn" data-module="mod3">
         <span class="nav-dot" style="background: var(--indigo-500);"></span>3. MHC, Co-Receptors &amp; Tissue Map
@@ -1039,7 +1039,7 @@
     <section id="mod2" class="module-section">
       <div class="module-banner">
         <div>
-          <h2>Module 2: Ig Isotypes (Classes) &amp; Complement Explorer</h2>
+          <h2>Module 2: Ig Isotypes (Classes)</h2>
           <p>Class (isotype) is defined by the heavy-chain constant (C) region. Half-life ranges from 2 days (IgE) to 21 days (IgG1).</p>
         </div>
         <span class="badge badge-teal">B Cells</span>
@@ -1073,7 +1073,7 @@
           <div class="btn-group">
             <button class="seg-btn active" data-tfilter="all">All Rows</button>
             <button class="seg-btn" data-tfilter="func">Functional Activity</button>
-            <button class="seg-btn" data-tfilter="dist">Distribution &amp; Serum</button>
+            <button class="seg-btn" data-tfilter="dist">Distribution</button>
           </div>
         </div>
         <div class="table-wrap">
@@ -1100,7 +1100,6 @@
               <tr data-cat="dist"><td>Transport across epithelium</td><td>+</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>+++ (dimer)</td><td>&ndash;</td></tr>
               <tr data-cat="dist"><td>Transport across placenta</td><td>&ndash;</td><td>&ndash;</td><td>+++</td><td>+</td><td>++</td><td>+/-</td><td>&ndash;</td><td>&ndash;</td></tr>
               <tr data-cat="dist"><td>Diffusion into extravascular sites</td><td>+/-</td><td>&ndash;</td><td>+++</td><td>+++</td><td>+++</td><td>+++</td><td>++ (monomer)</td><td>+</td></tr>
-              <tr data-cat="dist"><td>Mean serum level (mg ml<sup>&minus;1</sup>)</td><td>1.5</td><td>0.04</td><td>9</td><td>3</td><td>1</td><td>0.5</td><td>2.1</td><td>3&times;10<sup>&minus;5</sup></td></tr>
             </tbody>
           </table>
         </div>
@@ -1557,8 +1556,7 @@
             <li><strong>First to be secreted:</strong> Released early, before somatic hypermutation and affinity maturation, so it often recognizes repetitive structures like bacterial cell-wall polysaccharides.</li>
             <li><strong>Multimer:</strong> Forms pentamers by connecting Fc portions with a <strong>J chain</strong>. Lacks a hinge region (Fab and Fc fused) and has an additional heavy-chain domain.</li>
             <li><strong>Classical Complement Pathway (+++):</strong> Being first secreted, IgM interacts with the complement system; <strong>C1q</strong> (with C1r, C1s) interacts with pathogen surface or bound antibodies.</li>
-            <li><strong>Mean serum level:</strong> 1.5 mg ml<sup>&minus;1</sup>.</li>
-          </ul>`,
+           </ul>`,
         svg: `<circle cx="180" cy="120" r="32" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4 3"/>
               <rect x="172" y="106" width="16" height="28" rx="7" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
               <text x="180" y="123" text-anchor="middle" font-size="9" font-weight="800" fill="#422006">J</text>
@@ -1574,7 +1572,6 @@
         html: `<h4>IgD (Heavy chain: C&delta;)</h4>
           <ul>
             <li><strong>Primary Role:</strong> Corresponds to the <strong>B-cell receptor (BCR)</strong> on the B-cell surface.</li>
-            <li><strong>Mean serum level:</strong> 0.04 mg ml<sup>&minus;1</sup>.</li>
           </ul>`,
         svg: `<g transform="translate(180,120)">
                 <rect x="-12" y="0" width="24" height="65" rx="5" fill="#6366f1"/>
@@ -1591,7 +1588,6 @@
             <li><strong>Most abundant</strong> antibody class; found in blood and tissue (extravascular diffusion +++).</li>
             <li><strong>Crosses the placenta:</strong> IgG1 (+++), IgG3 (++), IgG2 (+), IgG4 (+/-).</li>
             <li><strong>Half-life:</strong> Up to <strong>21 days</strong> (IgG1).</li>
-            <li><strong>Mean serum levels:</strong> IgG1 (9), IgG2 (3), IgG3 (1), IgG4 (0.5 mg ml<sup>&minus;1</sup>).</li>
           </ul>`,
         svg: `<g transform="translate(180,120)">
                 <rect x="-12" y="0" width="24" height="65" rx="5" fill="#eab308"/>
@@ -1607,7 +1603,6 @@
           <ul>
             <li><strong>Location:</strong> Present on <strong>mucosal surfaces</strong>; transported across epithelium (+++ as dimer).</li>
             <li><strong>Multimer:</strong> Forms dimers by connecting Fc portions with a <strong>J chain</strong>. Monomer diffuses into extravascular sites (++).</li>
-            <li><strong>Mean serum level:</strong> 2.1 mg ml<sup>&minus;1</sup>.</li>
           </ul>`,
         svg: `<g transform="translate(180,120)">
                 <rect x="-72" y="-10" width="54" height="20" rx="5" fill="#f97316"/>
@@ -1626,7 +1621,6 @@
           <ul>
             <li><strong>Structure:</strong> Lacks a hinge region (Fab and Fc fused) and has an <strong>additional heavy-chain domain</strong>.</li>
             <li><strong>Function:</strong> Involved in <strong>allergies</strong>; binds receptors on <strong>mast cells, eosinophils, and basophils</strong>, causing release of granules and histamine (sensitization of mast cells +++).</li>
-            <li><strong>Half-life &amp; Serum:</strong> Shortest half-life (<strong>2 days</strong>); lowest mean serum level (<strong>3&times;10<sup>&minus;5</sup> mg ml<sup>&minus;1</sup></strong>).</li>
           </ul>`,
         svg: `<g transform="translate(180,125)">
                 <rect x="-13" y="-10" width="26" height="82" rx="5" fill="#10b981"/>
