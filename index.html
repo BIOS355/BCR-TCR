@@ -562,10 +562,13 @@
       border-color: var(--amber-600);
     }
 
-    .footer-note {
+    /* Footer */
+    .app-footer {
       text-align: center;
-      font-size: 0.78rem;
+      padding: 1.5rem 1rem;
+      font-size: 0.8rem;
       color: var(--slate-500);
+      border-top: 1px solid var(--border-light);
       margin-top: 2rem;
     }
   </style>
@@ -580,8 +583,7 @@
       <div class="brand">
         <div class="brand-icon">Ig</div>
         <div>
-          <h1>Adaptive Antigen Recognition Lab: B Cells (2.1) &amp; T Cells (2.2)</h1>
-          <p>Interactive College Immunology Study Tool &bull; Lectures 2.1 &amp; 2.2</p>
+          <h1>B Cell Receptor &amp; T Cell Receptor</h1>
         </div>
       </div>
       <div class="progress-box" title="Tracks modules explored and quiz/flashcard progress">
@@ -623,8 +625,8 @@
           <p>Explore Antibody (BCR/Ig) and TCR anatomy, proteolytic cleavage, and epitope folding.</p>
         </div>
         <div class="btn-group">
-          <span class="badge badge-teal">2.1 B Cells</span>
-          <span class="badge badge-indigo">2.2 T Cells</span>
+          <span class="badge badge-teal">B Cells</span>
+          <span class="badge badge-indigo">T Cells</span>
         </div>
       </div>
 
@@ -1040,7 +1042,7 @@
           <h2>Module 2: Ig Isotypes (Classes) &amp; Complement Explorer</h2>
           <p>Class (isotype) is defined by the heavy-chain constant (C) region. Half-life ranges from 2 days (IgE) to 21 days (IgG1).</p>
         </div>
-        <span class="badge badge-teal">2.1 B Cells</span>
+        <span class="badge badge-teal">B Cells</span>
       </div>
 
       <div class="card">
@@ -1114,7 +1116,7 @@
           <h2>Module 3: MHC, Co-Receptors &amp; Tissue Map</h2>
           <p>MHC (Major Histocompatibility Complex) — encoded by HLA genes (human leukocyte antigens) in humans; identified in transplant rejection.</p>
         </div>
-        <span class="badge badge-indigo">2.2 T Cells</span>
+        <span class="badge badge-indigo">T Cells</span>
       </div>
 
       <!-- 3A. Interactive MHC & Co-Receptor Builder -->
@@ -1181,7 +1183,7 @@
           <h2>Module 4: TCR Signaling Cascade &amp; Immunosuppressant Simulator</h2>
           <p>Step through intracellular T-cell activation from CD3 ITAMs to NFAT nuclear translocation, and test calcineurin inhibitors.</p>
         </div>
-        <span class="badge badge-amber">2.2 TCR Signaling</span>
+        <span class="badge badge-amber">TCR Signaling</span>
       </div>
 
       <div class="card">
@@ -1271,7 +1273,7 @@
       <div class="module-banner">
         <div>
           <h2>Module 5: Active Recall Quiz &amp; Flashcard Deck</h2>
-          <p>Test your mastery of Lectures 2.1 (B Cells &amp; Antibodies) and 2.2 (T Cells, MHC &amp; TCR Signaling).</p>
+          <p>Test your knowledge on BCR &amp; Antibodies, and T Cells, MHC &amp; TCR Signaling).</p>
         </div>
         <div class="btn-group">
           <button class="seg-btn active" id="mode-quiz-btn">Multiple-Choice Quiz (14 Qs)</button>
@@ -1284,8 +1286,8 @@
         <div class="card-header">
           <div class="btn-group">
             <button class="seg-btn active" data-qfilter="all">All Topics (14)</button>
-            <button class="seg-btn" data-qfilter="2.1">2.1 B Cells (7)</button>
-            <button class="seg-btn" data-qfilter="2.2">2.2 T Cells (7)</button>
+            <button class="seg-btn" data-qfilter="B Cells">B Cells (7)</button>
+            <button class="seg-btn" data-qfilter="T Cells">T Cells (7)</button>
           </div>
           <div style="font-size:0.88rem; font-weight:700; color:var(--navy-900);">
             Score: <span id="quiz-score">0</span> / <span id="quiz-total">14</span>
@@ -1320,7 +1322,7 @@
         <div class="flashcard-scene" id="fc-scene" title="Click to flip card">
           <div class="flashcard-inner">
             <div class="flashcard-face flashcard-front">
-              <span id="fc-badge" class="badge badge-teal" style="margin-bottom:0.75rem;">2.1 B Cells</span>
+              <span id="fc-badge" class="badge badge-teal" style="margin-bottom:0.75rem;">B Cells</span>
               <h3 id="fc-front-text" style="font-size:1.3rem; color:var(--navy-900);"></h3>
               <p style="font-size:0.78rem; color:var(--slate-500); margin-top:1.25rem;">Click card to reveal answer</p>
             </div>
@@ -1338,7 +1340,9 @@
       </div>
     </section>
 
-    <p class="footer-note">Adaptive Antigen Recognition Lab &bull; Self-contained educational tool built strictly from Lectures 2.1 &amp; 2.2.</p>
+    <footer class="app-footer">
+  &copy; William Santus, University of Illinois Chicago
+</footer>
   </main>
 
   <script>
@@ -1895,20 +1899,20 @@
        MODULE 5: ACTIVE RECALL QUIZ (14 Qs) & FLASHCARDS (16 TERMS)
        ========================================================================= */
     const allQuestions = [
-      { topic: "2.1", q: "What is the approximate molecular weight of an antibody (IgG)?", opts: ["3 kDa", "17 kDa", "100 kDa", "150 kDa"], ans: 3, exp: "Antibodies are large proteins of 150 kDa (compared to defensins 3 kDa, TNF-α 17 kDa, and TLR4 100 kDa)." },
-      { topic: "2.1", q: "What defines the class (isotype) of an antibody?", opts: ["The light-chain variable region", "The heavy-chain constant (C) region", "The number of CDRs", "The hinge disulfide bonds"], ans: 1, exp: "There are 5 variations of the heavy-chain constant region (Cμ, Cδ, Cγ, Cα, Cε), which define the 5 Ig classes." },
-      { topic: "2.1", q: "Proteolytic cleavage of an antibody at the hinge region produces:", opts: ["2 Fab fragments and 1 Fc fragment", "2 Fc fragments and 1 Fab fragment", "1 heavy chain and 1 light chain", "Pentameric IgM"], ans: 0, exp: "Proteolytic cut at the hinge yields 2 Fab (antigen binding, no effector function) and 1 Fc (effector function, no binding)." },
-      { topic: "2.1", q: "Which two antibody classes lack a hinge region and have an additional heavy-chain domain?", opts: ["IgG and IgA", "IgD and IgG", "IgM and IgE", "IgA and IgE"], ans: 2, exp: "IgM and IgE lack a hinge region (Fab and Fc are fused) and possess an extra heavy-chain domain." },
-      { topic: "2.1", q: "Which antibody is secreted first, forms pentamers with a J chain, and strongly activates the classical complement pathway?", opts: ["IgA", "IgM", "IgG4", "IgE"], ans: 1, exp: "Pentameric IgM is released early (before somatic hypermutation/affinity maturation) and activates the classical complement pathway via C1q." },
-      { topic: "2.1", q: "Why are camelid antibodies (from camels, llamas, alpacas) often used in research as nanobodies?", opts: ["They have 5 constant domains", "They lack light chains and are smaller while retaining a functional V region", "They cross the placenta at higher rates", "They bind MHC Class I directly"], ans: 1, exp: "Camelid IgG lacks light chains (VH-CH2-CH3), making them smaller while keeping a functional antigen-binding V region." },
-      { topic: "2.1", q: "If a protein antigen is misfolded, what happens to an antibody that recognizes a conformational epitope?", opts: ["It binds more tightly", "It fails to recognize the misfolded protein because the epitope regions are no longer close together", "It converts into a linear epitope", "It recruits ZAP-70"], ans: 1, exp: "Conformational epitopes require native 3D folding to bring distant protein regions into close proximity." },
-      { topic: "2.2", q: "How does a T-cell receptor (TCR) differ from a B-cell receptor (BCR) regarding antigen binding and secretion?", opts: ["TCR is secreted and binds two antigens at once", "TCR is membrane-bound, not secreted, and binds only ONE antigen at a time", "TCR binds intact 3D proteins directly without MHC", "TCR has an Fc stem"], ans: 1, exp: "TCR is strictly membrane-bound, folds like a single Fab fragment, and binds only one MHC-peptide complex at a time." },
-      { topic: "2.2", q: "In humans, MHC molecules are encoded by which genes?", opts: ["CD3 genes", "HLA genes (human leukocyte antigens)", "IgNAR genes", "NFAT genes"], ans: 1, exp: "MHC molecules are encoded by the HLA (human leukocyte antigen) gene cluster in humans." },
-      { topic: "2.2", q: "Which pairing of MHC class, co-receptor, and function is correct?", opts: ["MHC I + CD4 -> kills virus-infected cells", "MHC II + CD8 -> activates other immune cells", "MHC I + CD8 -> presents intracellular pathogen peptides to killer T cells", "MHC II + CD8 -> expressed on red blood cells"], ans: 2, exp: "CD8 binds MHC I (presents intracellular/viral peptides for killing); CD4 binds MHC II (activates other immune cells)." },
-      { topic: "2.2", q: "Which group of cells normally expresses MHC Class II and is known as 'antigen-presenting cells' (APCs)?", opts: ["Red blood cells, hepatocytes, and kidney cells", "Dendritic cells, B cells, and macrophages", "Neutrophils and brain cells", "Only CD8 T cells"], ans: 1, exp: "Dendritic cells, B cells, and macrophages are the classical APCs expressing MHC Class II." },
-      { topic: "2.2", q: "How are the majority of γδ T cells activated?", opts: ["Strictly via MHC Class II and CD4", "In an MHC-independent manner by stress molecules, HSPs, microbial components, or MHC-like molecules", "By pentameric IgM", "Only after calcineurin inhibition"], ans: 1, exp: "Most γδ-TCRs are activated independently of classical MHC, bridging innate and adaptive immunity." },
-      { topic: "2.2", q: "During TCR signaling, what does Phospholipase C-γ (PLC-γ) do?", opts: ["Phosphorylates the 10 ITAMs on CD3", "Breaks down membrane lipid PIP2 into IP3 and DAG", "Dephosphorylates NFAT directly", "Cleaves antibodies at the hinge"], ans: 1, exp: "PLC-γ cleaves PIP2 into IP3 and DAG, leading to increased cytosolic Ca2+." },
-      { topic: "2.2", q: "What is the mechanism of action of the immunosuppressants Cyclosporin A (CsA) and Tacrolimus (FK-506)?", opts: ["They block MHC Class I synthesis", "They inhibit calcineurin, preventing NFAT dephosphorylation and nuclear entry", "They activate ZAP-70", "They degrade the CD3 complex"], ans: 1, exp: "CsA and FK-506 inhibit the serine phosphatase calcineurin, keeping NFAT phosphorylated in the cytoplasm to prevent transplant rejection and T-cell overactivation." }
+      { topic: "B Cells", q: "What is the approximate molecular weight of an antibody (IgG)?", opts: ["3 kDa", "17 kDa", "100 kDa", "150 kDa"], ans: 3, exp: "Antibodies are large proteins of 150 kDa (compared to defensins 3 kDa, TNF-α 17 kDa, and TLR4 100 kDa)." },
+      { topic: "B Cells", q: "What defines the class (isotype) of an antibody?", opts: ["The light-chain variable region", "The heavy-chain constant (C) region", "The number of CDRs", "The hinge disulfide bonds"], ans: 1, exp: "There are 5 variations of the heavy-chain constant region (Cμ, Cδ, Cγ, Cα, Cε), which define the 5 Ig classes." },
+      { topic: "B Cells", q: "Proteolytic cleavage of an antibody at the hinge region produces:", opts: ["2 Fab fragments and 1 Fc fragment", "2 Fc fragments and 1 Fab fragment", "1 heavy chain and 1 light chain", "Pentameric IgM"], ans: 0, exp: "Proteolytic cut at the hinge yields 2 Fab (antigen binding, no effector function) and 1 Fc (effector function, no binding)." },
+      { topic: "B Cells", q: "Which two antibody classes lack a hinge region and have an additional heavy-chain domain?", opts: ["IgG and IgA", "IgD and IgG", "IgM and IgE", "IgA and IgE"], ans: 2, exp: "IgM and IgE lack a hinge region (Fab and Fc are fused) and possess an extra heavy-chain domain." },
+      { topic: "B Cells", q: "Which antibody is secreted first, forms pentamers with a J chain, and strongly activates the classical complement pathway?", opts: ["IgA", "IgM", "IgG4", "IgE"], ans: 1, exp: "Pentameric IgM is released early (before somatic hypermutation/affinity maturation) and activates the classical complement pathway via C1q." },
+      { topic: "B Cells", q: "Why are camelid antibodies (from camels, llamas, alpacas) often used in research as nanobodies?", opts: ["They have 5 constant domains", "They lack light chains and are smaller while retaining a functional V region", "They cross the placenta at higher rates", "They bind MHC Class I directly"], ans: 1, exp: "Camelid IgG lacks light chains (VH-CH2-CH3), making them smaller while keeping a functional antigen-binding V region." },
+      { topic: "B Cells", q: "If a protein antigen is misfolded, what happens to an antibody that recognizes a conformational epitope?", opts: ["It binds more tightly", "It fails to recognize the misfolded protein because the epitope regions are no longer close together", "It converts into a linear epitope", "It recruits ZAP-70"], ans: 1, exp: "Conformational epitopes require native 3D folding to bring distant protein regions into close proximity." },
+      { topic: "T Cells", q: "How does a T-cell receptor (TCR) differ from a B-cell receptor (BCR) regarding antigen binding and secretion?", opts: ["TCR is secreted and binds two antigens at once", "TCR is membrane-bound, not secreted, and binds only ONE antigen at a time", "TCR binds intact 3D proteins directly without MHC", "TCR has an Fc stem"], ans: 1, exp: "TCR is strictly membrane-bound, folds like a single Fab fragment, and binds only one MHC-peptide complex at a time." },
+      { topic: "T Cells", q: "In humans, MHC molecules are encoded by which genes?", opts: ["CD3 genes", "HLA genes (human leukocyte antigens)", "IgNAR genes", "NFAT genes"], ans: 1, exp: "MHC molecules are encoded by the HLA (human leukocyte antigen) gene cluster in humans." },
+      { topic: "T Cells", q: "Which pairing of MHC class, co-receptor, and function is correct?", opts: ["MHC I + CD4 -> kills virus-infected cells", "MHC II + CD8 -> activates other immune cells", "MHC I + CD8 -> presents intracellular pathogen peptides to killer T cells", "MHC II + CD8 -> expressed on red blood cells"], ans: 2, exp: "CD8 binds MHC I (presents intracellular/viral peptides for killing); CD4 binds MHC II (activates other immune cells)." },
+      { topic: "T Cells", q: "Which group of cells normally expresses MHC Class II and is known as 'antigen-presenting cells' (APCs)?", opts: ["Red blood cells, hepatocytes, and kidney cells", "Dendritic cells, B cells, and macrophages", "Neutrophils and brain cells", "Only CD8 T cells"], ans: 1, exp: "Dendritic cells, B cells, and macrophages are the classical APCs expressing MHC Class II." },
+      { topic: "T Cells", q: "How are the majority of γδ T cells activated?", opts: ["Strictly via MHC Class II and CD4", "In an MHC-independent manner by stress molecules, HSPs, microbial components, or MHC-like molecules", "By pentameric IgM", "Only after calcineurin inhibition"], ans: 1, exp: "Most γδ-TCRs are activated independently of classical MHC, bridging innate and adaptive immunity." },
+      { topic: "T Cells", q: "During TCR signaling, what does Phospholipase C-γ (PLC-γ) do?", opts: ["Phosphorylates the 10 ITAMs on CD3", "Breaks down membrane lipid PIP2 into IP3 and DAG", "Dephosphorylates NFAT directly", "Cleaves antibodies at the hinge"], ans: 1, exp: "PLC-γ cleaves PIP2 into IP3 and DAG, leading to increased cytosolic Ca2+." },
+      { topic: "T Cells", q: "What is the mechanism of action of the immunosuppressants Cyclosporin A (CsA) and Tacrolimus (FK-506)?", opts: ["They block MHC Class I synthesis", "They inhibit calcineurin, preventing NFAT dephosphorylation and nuclear entry", "They activate ZAP-70", "They degrade the CD3 complex"], ans: 1, exp: "CsA and FK-506 inhibit the serine phosphatase calcineurin, keeping NFAT phosphorylated in the cytoplasm to prevent transplant rejection and T-cell overactivation." }
     ];
 
     let filteredQs = [...allQuestions];
@@ -1921,8 +1925,8 @@
       qAnswered = false;
       document.getElementById("q-counter").textContent = `Question ${qIdx + 1} of ${filteredQs.length}`;
       const topicEl = document.getElementById("q-topic");
-      topicEl.textContent = q.topic === "2.1" ? "2.1 B Cells" : "2.2 T Cells";
-      topicEl.className = "badge " + (q.topic === "2.1" ? "badge-teal" : "badge-indigo");
+      topicEl.textContent = q.topic;
+      topicEl.className = "badge " + (q.topic === "B Cells" ? "badge-teal" : "badge-indigo");
       document.getElementById("q-text").textContent = q.q;
       document.getElementById("quiz-total").textContent = filteredQs.length;
       document.getElementById("quiz-score").textContent = qScore;
@@ -1977,22 +1981,22 @@
 
     // Flashcards (16 key terms)
     const flashcards = [
-      { t: "2.1", front: "Antigen", back: "Any molecule or part of a molecule that is specifically recognized by the highly specialized recognition proteins of lymphocytes (B and T cells)." },
-      { t: "2.1", front: "CDRs (Hypervariable Regions)", back: "Complementarity-determining regions: 3 on the heavy chain + 3 on the light chain (6 total) that form the unique antigen-binding site." },
-      { t: "2.1", front: "Fab vs. Fc Fragments", back: "Fab (Fragment antigen binding) binds antigen but has no effector function. Fc (Fragment crystallizable) mediates effector functions but cannot bind antigen." },
-      { t: "2.1", front: "F(ab')2", back: "Two Fab fragments still linked to one another; used with Fab in research and therapy by linking them to other compounds." },
-      { t: "2.1", front: "Linear vs. Conformational Epitope", back: "Linear epitopes are continuous sequences; conformational epitopes consist of distant protein regions brought together only in the native folded 3D protein." },
-      { t: "2.1", front: "J Chain", back: "Polypeptide that connects Fc portions to form multimers: pentameric IgM and dimeric IgA." },
-      { t: "2.1", front: "IgG", back: "Most abundant antibody (IgG1–4), found in blood and tissue, crosses the placenta, half-life up to 21 days (IgG1)." },
-      { t: "2.1", front: "IgE", back: "Involved in allergies; binds mast cells, eosinophils, and basophils to trigger histamine/granule release. Half-life 2 days; lacks hinge region." },
-      { t: "2.1", front: "Nanobodies (Camelid IgG)", back: "Antibodies from camels, llamas, alpacas, and dromedaries that lack light chains (VH-CH2-CH3), making them smaller with a functional V region." },
-      { t: "2.2", front: "MHC / HLA", back: "Major Histocompatibility Complex (encoded by HLA genes in humans); specialized host-cell glycoproteins that present peptide fragments to TCRs." },
-      { t: "2.2", front: "MHC Class I vs. Class II", back: "MHC I (α1–3 + β2-microglobulin) on all nucleated cells presents intracellular/viral peptides to CD8 T cells. MHC II (α1–2, β1–2) on APCs presents peptides to CD4 T cells." },
-      { t: "2.2", front: "IFN-α / IFN-β Effect on MHC", back: "Detection of the cytokines IFN-α or IFN-β increases MHC Class I expression on cells." },
-      { t: "2.2", front: "γδ T Cells", back: "Discovered in 1984; mostly activated in an MHC-independent manner by stress molecules, HSPs, and microbial components. Bridge innate and adaptive immunity." },
-      { t: "2.2", front: "CD3 Complex & ITAMs", back: "Associated with TCRαβ because TCRαβ alone cannot signal. Together TCR + CD3 contain 10 ITAM sequences that become phosphorylated to recruit ZAP-70." },
-      { t: "2.2", front: "PLC-γ & PIP2", back: "Phospholipase C-γ breaks down membrane lipid PIP2 into IP3 and DAG, leading to increased cytosolic Ca2+." },
-      { t: "2.2", front: "Calcineurin, NFAT & CsA/FK-506", back: "Ca2+ activates calmodulin-calcineurin (serine phosphatase) to dephosphorylate NFAT so it enters the nucleus. Cyclosporin A and tacrolimus (FK-506) inhibit calcineurin." }
+      { t: "B Cells", front: "Antigen", back: "Any molecule or part of a molecule that is specifically recognized by the highly specialized recognition proteins of lymphocytes (B and T cells)." },
+      { t: "B Cells", front: "CDRs (Hypervariable Regions)", back: "Complementarity-determining regions: 3 on the heavy chain + 3 on the light chain (6 total) that form the unique antigen-binding site." },
+      { t: "B Cells", front: "Fab vs. Fc Fragments", back: "Fab (Fragment antigen binding) binds antigen but has no effector function. Fc (Fragment crystallizable) mediates effector functions but cannot bind antigen." },
+      { t: "B Cells", front: "F(ab')2", back: "Two Fab fragments still linked to one another; used with Fab in research and therapy by linking them to other compounds." },
+      { t: "B Cells", front: "Linear vs. Conformational Epitope", back: "Linear epitopes are continuous sequences; conformational epitopes consist of distant protein regions brought together only in the native folded 3D protein." },
+      { t: "B Cells", front: "J Chain", back: "Polypeptide that connects Fc portions to form multimers: pentameric IgM and dimeric IgA." },
+      { t: "B Cells", front: "IgG", back: "Most abundant antibody (IgG1–4), found in blood and tissue, crosses the placenta, half-life up to 21 days (IgG1)." },
+      { t: "B Cells", front: "IgE", back: "Involved in allergies; binds mast cells, eosinophils, and basophils to trigger histamine/granule release. Half-life 2 days; lacks hinge region." },
+      { t: "B Cells", front: "Nanobodies (Camelid IgG)", back: "Antibodies from camels, llamas, alpacas, and dromedaries that lack light chains (VH-CH2-CH3), making them smaller with a functional V region." },
+      { t: "T Cells", front: "MHC / HLA", back: "Major Histocompatibility Complex (encoded by HLA genes in humans); specialized host-cell glycoproteins that present peptide fragments to TCRs." },
+      { t: "T Cells", front: "MHC Class I vs. Class II", back: "MHC I (α1–3 + β2-microglobulin) on all nucleated cells presents intracellular/viral peptides to CD8 T cells. MHC II (α1–2, β1–2) on APCs presents peptides to CD4 T cells." },
+      { t: "T Cells", front: "IFN-α / IFN-β Effect on MHC", back: "Detection of the cytokines IFN-α or IFN-β increases MHC Class I expression on cells." },
+      { t: "T Cells", front: "γδ T Cells", back: "Discovered in 1984; mostly activated in an MHC-independent manner by stress molecules, HSPs, and microbial components. Bridge innate and adaptive immunity." },
+      { t: "T Cells", front: "CD3 Complex & ITAMs", back: "Associated with TCRαβ because TCRαβ alone cannot signal. Together TCR + CD3 contain 10 ITAM sequences that become phosphorylated to recruit ZAP-70." },
+      { t: "T Cells", front: "PLC-γ & PIP2", back: "Phospholipase C-γ breaks down membrane lipid PIP2 into IP3 and DAG, leading to increased cytosolic Ca2+." },
+      { t: "T Cells", front: "Calcineurin, NFAT & CsA/FK-506", back: "Ca2+ activates calmodulin-calcineurin (serine phosphatase) to dephosphorylate NFAT so it enters the nucleus. Cyclosporin A and tacrolimus (FK-506) inhibit calcineurin." }
     ];
 
     let fcIdx = 0;
@@ -2003,8 +2007,8 @@
       const scene = document.getElementById("fc-scene");
       scene.classList.remove("flipped");
       const badge = document.getElementById("fc-badge");
-      badge.textContent = c.t === "2.1" ? "2.1 B Cells" : "2.2 T Cells";
-      badge.className = "badge " + (c.t === "2.1" ? "badge-teal" : "badge-indigo");
+      badge.textContent = c.t;
+      badge.className = "badge " + (c.t === "B Cells" ? "badge-teal" : "badge-indigo");
       document.getElementById("fc-front-text").textContent = c.front;
       document.getElementById("fc-back-text").textContent = c.back;
       document.getElementById("fc-index").textContent = `${fcIdx + 1} / ${flashcards.length}`;
