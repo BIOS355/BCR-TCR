@@ -600,7 +600,7 @@
         <span class="nav-dot" style="background: var(--teal-600);"></span>2. Ig Isotypes &amp; Complement
       </button>
       <button class="nav-btn" data-module="mod3">
-        <span class="nav-dot" style="background: var(--indigo-500);"></span>3. MHC, Co-Receptors &amp; &gamma;&delta; T Cells
+        <span class="nav-dot" style="background: var(--indigo-500);"></span>3. MHC, Co-Receptors &amp; Tissue Map
       </button>
       <button class="nav-btn" data-module="mod4">
         <span class="nav-dot" style="background: var(--amber-500);"></span>4. TCR Signaling &amp; Drugs
@@ -1001,7 +1001,7 @@
                 <path d="M268 177 L268 129 L280 129 Q291 150 302 129 L314 129 L314 177 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
                 <circle cx="291" cy="132" r="7.5" fill="#e11d48"/>
                 <text x="291" y="197" text-anchor="middle" font-size="8.5" fill="#475569">Loaded onto</text>
-                <text x="291" y="209" text-anchor="middle" font-size="8.5" fill="#475569">APC MHC groove</text>
+                <text x="291" y="209" text-anchor="middle" font-size="8.5" fill="#475569">MHC</text>
 
                 <text x="348" y="140" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">&rarr;</text>
 
@@ -1111,7 +1111,7 @@
     <section id="mod3" class="module-section">
       <div class="module-banner">
         <div>
-          <h2>Module 3: MHC, Co-Receptors, Tissue Map &amp; &gamma;&delta; T Cells</h2>
+          <h2>Module 3: MHC, Co-Receptors &amp; Tissue Map</h2>
           <p>MHC (Major Histocompatibility Complex) — encoded by HLA genes (human leukocyte antigens) in humans; identified in transplant rejection.</p>
         </div>
         <span class="badge badge-indigo">2.2 T Cells</span>
@@ -1154,7 +1154,6 @@
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">2. Interactive MHC Class I &amp; II Tissue Expression Map</h3>
-          <button class="btn btn-amber" id="btn-ifn">Cytokine Toggle: Add IFN-&alpha; / IFN-&beta; (OFF)</button>
         </div>
 
         <p style="font-size:0.86rem; color:var(--slate-600); margin-bottom:0.85rem;">
@@ -1170,27 +1169,7 @@
         </div>
       </div>
 
-      <!-- 3C. Gamma-Delta T Cells -->
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">3. &gamma;&delta; T Cells: Bridge Between Innate &amp; Adaptive Immunity</h3>
-          <span class="badge badge-indigo">Discovered 1984 (vs. conventional T cells in 1960s)</span>
-        </div>
-        <p style="font-size:0.88rem; color:var(--slate-700);">
-          Identified while searching for the gene sequence of the TCR-&alpha; chain. The majority of &gamma;&delta;-TCRs are activated in an <strong>MHC-independent manner</strong> and show characteristics in between the adaptive and innate immune systems. Depending on the stimulus received, &gamma;&delta; T cells can be of key importance in both <strong>pro-inflammatory and anti-inflammatory</strong> situations.
-        </p>
-        <p style="font-size:0.84rem; font-weight:700; margin-top:0.75rem;">Click a ligand category recognized by &gamma;&delta; T cells (self &amp; non-self):</p>
-        <div class="chip-wrap" id="gd-chips">
-          <button class="chip active" data-gd="stress">Stress Molecules (MICA/B, ULBPs)</button>
-          <button class="chip" data-gd="hsp">Heat Shock Proteins</button>
-          <button class="chip" data-gd="microbial">Microbial Components (HMBPP/IPP via BTN2A1/3A1)</button>
-          <button class="chip" data-gd="mhclike">MHC &amp; MHC-like Molecules (CD1d)</button>
-        </div>
-        <div id="gd-info" class="info-panel indigo">
-          <h4>Stress Molecules (e.g., MICA/B, ULBPs)</h4>
-          <p>Recognized via receptors such as NKG2D on &gamma;&delta; T cells, enabling rapid detection of stressed or transformed host cells without classical MHC peptide presentation.</p>
-        </div>
-      </div>
+      
     </section>
 
     <!-- =====================================================================
@@ -1216,12 +1195,11 @@
         </div>
 
         <div class="btn-group" style="margin-bottom:1rem;" id="sig-pills">
-          <button class="step-pill active" data-step="0">1. TCR/CD3 &amp; ITAMs</button>
-          <button class="step-pill" data-step="1">2. ZAP-70, LAT &amp; SLP-76</button>
-          <button class="step-pill" data-step="2">3. PLC-&gamma; &amp; PIP2</button>
-          <button class="step-pill" data-step="3">4. Ca2+ &amp; Calcineurin</button>
-          <button class="step-pill" data-step="4">5. NFAT &amp; Nucleus</button>
-        </div>
+  <button class="step-pill active" data-step="0">1. TCR/CD3 &amp; ITAMs</button>
+  <button class="step-pill" data-step="1">2. PLC-&gamma; &amp; PIP2</button>
+  <button class="step-pill" data-step="2">3. Ca2+ &amp; Calcineurin</button>
+  <button class="step-pill" data-step="3">4. NFAT &amp; Nucleus</button>
+</div>
 
         <div class="grid-2">
           <div class="svg-stage">
@@ -1252,22 +1230,16 @@
                 <text x="196" y="117" text-anchor="middle" font-size="9" font-weight="800" fill="#92400e">CD3 &bull; 10 ITAMs (P)</text>
               </g>
 
-              <!-- Node 1: ZAP-70, LAT, SLP-76 -->
-              <g class="hotspot sig-node" data-step="1">
-                <rect id="node-zap" x="262" y="108" width="128" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-                <text x="326" y="124" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">ZAP-70</text>
-                <text x="326" y="137" text-anchor="middle" font-size="9" fill="#78350f">&rarr; LAT &amp; SLP-76 (P)</text>
-              </g>
-
+             
               <!-- Node 2: PLC-gamma & PIP2 -> IP3 + DAG -->
-              <g class="hotspot sig-node" data-step="2">
+              <g class="hotspot sig-node" data-step="1">
                 <rect id="node-plc" x="34" y="108" width="104" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
                 <text x="86" y="125" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">PLC-&gamma;</text>
                 <text x="86" y="140" text-anchor="middle" font-size="9" fill="#334155">PIP2 &rarr; IP3 + DAG</text>
               </g>
 
               <!-- Node 3: Ca2+ & Calmodulin-Calcineurin -->
-              <g class="hotspot sig-node" data-step="3">
+              <g class="hotspot sig-node" data-step="2">
                 <rect id="node-calc" x="115" y="172" width="190" height="42" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
                 <text x="210" y="190" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">Cytosolic Ca2+ &uarr;</text>
                 <text x="210" y="204" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">Calmodulin-Calcineurin</text>
@@ -1280,7 +1252,7 @@
               </g>
 
               <!-- Node 4: NFAT -->
-              <g class="hotspot sig-node" data-step="4">
+              <g class="hotspot sig-node" data-step="3">
                 <rect id="nfat-box" x="150" y="232" width="120" height="30" rx="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
                 <text id="nfat-text" x="210" y="251" text-anchor="middle" font-size="10" font-weight="800" fill="#3730a3">NFAT-P (Cytoplasm)</text>
               </g>
@@ -1805,16 +1777,13 @@
     let ifnActive = false;
     let activeTissueIdx = 0;
 
-    function renderTissueDetail() {
-      const t = tissues[activeTissueIdx];
-      const mhc1Display = (ifnActive && t.mhc1 !== "–")
-        ? `${t.mhc1} <span class="badge badge-amber">&uarr; Increased by IFN-&alpha;/&beta;</span>`
-        : t.mhc1;
-      document.getElementById("tissue-detail").innerHTML = `
-        <h4>${t.name} <span class="badge badge-slate" style="margin-left:0.4rem;">${t.tag}</span></h4>
-        <p style="margin-top:0.3rem;"><strong>MHC Class I:</strong> ${mhc1Display} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>MHC Class II:</strong> ${t.mhc2}</p>
-        <p style="margin-top:0.3rem;">${t.note}</p>`;
-    }
+function renderTissueDetail() {
+  const t = tissues[activeTissueIdx];
+  document.getElementById("tissue-detail").innerHTML = `
+    <h4>${t.name} <span class="badge badge-slate" style="margin-left:0.4rem;">${t.tag}</span></h4>
+    <p style="margin-top:0.3rem;"><strong>MHC Class I:</strong> ${t.mhc1} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>MHC Class II:</strong> ${t.mhc2}</p>
+    <p style="margin-top:0.3rem;">${t.note}</p>`;
+}
 
     const tissueGrid = document.getElementById("tissue-grid");
     tissues.forEach((t, idx) => {
@@ -1837,47 +1806,27 @@
     });
     renderTissueDetail();
 
-    // Gamma-delta T cell ligands
-    const gdData = {
-      stress: { title: "Stress Molecules (MICA/B, ULBPs)", body: "Recognized via receptors such as NKG2D on γδ T cells, enabling rapid detection of stressed host cells." },
-      hsp: { title: "Heat Shock Proteins", body: "Self/stress-associated proteins that can stimulate γδ T cells in an MHC-independent manner." },
-      microbial: { title: "Microbial Components (e.g., HMBPP/IPP via BTN2A1/3A1)", body: "Phosphoantigens and microbial components activate γδ-TCRs without classical MHC presentation." },
-      mhclike: { title: "MHC & MHC-like Molecules (e.g., CD1d)", body: "γδ T cells can also recognize MHC and MHC-like molecules such as CD1d, bridging innate and adaptive immunity." }
-    };
-    document.querySelectorAll("#gd-chips .chip").forEach((c) => {
-      c.addEventListener("click", () => {
-        document.querySelectorAll("#gd-chips .chip").forEach((x) => x.classList.remove("active"));
-        c.classList.add("active");
-        const d = gdData[c.dataset.gd];
-        document.getElementById("gd-info").innerHTML = `<h4>${d.title}</h4><p>${d.body}</p>`;
-      });
-    });
-
     /* =========================================================================
        MODULE 4: TCR SIGNALING & IMMUNOSUPPRESSANT SIMULATOR
        ========================================================================= */
     const sigSteps = [
-      {
-        title: "Step 1: TCRαβ + CD3 Complex & ITAM Phosphorylation",
-        body: "TCRαβ alone cannot trigger an intracellular signal. Each TCR is associated with the <strong>CD3 complex</strong> (εδ, γε, ζζ); together TCR and CD3 have a total of <strong>10 ITAM sequences</strong>. Co-receptors (CD4/CD8) and Lck trigger phosphorylation of these ITAMs."
-      },
-      {
-        title: "Step 2: ZAP-70 Recruitment & Activation",
-        body: "Phosphorylated ITAMs recruit and activate the protein kinase <strong>ZAP-70</strong>. Activated ZAP-70 phosphorylates <strong>LAT</strong> and <strong>SLP-76</strong>, initiating downstream signaling molecules."
-      },
-      {
-        title: "Step 3: PLC-γ & Membrane Lipid Cleavage",
-        body: "TCR activation leads to activation of <strong>Phospholipase C-γ (PLC-γ)</strong>, which breaks down the membrane lipid <strong>PIP2</strong> (phosphatidylinositol 4,5-biphosphate) into <strong>IP3</strong> (inositol 1,4,5-triphosphate) and <strong>DAG</strong> (diacylglycerol)."
-      },
-      {
-        title: "Step 4: Cytosolic Ca2+ Rise & Calmodulin-Calcineurin",
-        body: "Increased cytosolic <strong>Ca2+</strong> activates the <strong>calmodulin-calcineurin</strong> complex. Calcineurin is a <strong>serine phosphatase</strong>."
-      },
-      {
-        title: "Step 5: NFAT Dephosphorylation & Nuclear Translocation",
-        body: "At steady state, <strong>NFAT</strong> (Nuclear Factor of Activated T cells) is phosphorylated on serine and threonine residues, keeping it in the cytoplasm. Calcineurin dephosphorylates NFAT, allowing it to <strong>enter the nucleus</strong> and activate gene transcription and T-cell regulation."
-      }
-    ];
+  {
+    title: "Step 1: TCRαβ + CD3 Complex & ITAM Phosphorylation",
+    body: "TCRαβ alone cannot trigger an intracellular signal. Each TCR is associated with the <strong>CD3 complex</strong> (εδ, γε, ζζ); together TCR and CD3 have a total of <strong>10 ITAM sequences</strong>. Co-receptors (CD4/CD8) and Lck trigger phosphorylation of these ITAMs."
+  },
+  {
+    title: "Step 2: PLC-γ & Membrane Lipid Cleavage",
+    body: "TCR activation leads to activation of <strong>Phospholipase C-γ (PLC-γ)</strong>, which breaks down the membrane lipid <strong>PIP2</strong> (phosphatidylinositol 4,5-biphosphate) into <strong>IP3</strong> (inositol 1,4,5-triphosphate) and <strong>DAG</strong> (diacylglycerol)."
+  },
+  {
+    title: "Step 3: Cytosolic Ca2+ Rise & Calmodulin-Calcineurin",
+    body: "Increased cytosolic <strong>Ca2+</strong> activates the <strong>calmodulin-calcineurin</strong> complex. Calcineurin is a <strong>serine phosphatase</strong>."
+  },
+  {
+    title: "Step 4: NFAT Dephosphorylation & Nuclear Translocation",
+    body: "At steady state, <strong>NFAT</strong> (Nuclear Factor of Activated T cells) is phosphorylated on serine and threonine residues, keeping it in the cytoplasm. Calcineurin dephosphorylates NFAT, allowing it to <strong>enter the nucleus</strong> and activate gene transcription and T-cell regulation."
+  }
+];
 
     let sigStep = 0;
     let drugOn = false;
@@ -1890,15 +1839,14 @@
 
       // Highlight SVG nodes
       document.getElementById("itam-glow").setAttribute("fill", sigStep >= 0 ? "#fde68a" : "#f1f5f9");
-      document.getElementById("node-zap").setAttribute("fill", sigStep >= 1 ? "#fde68a" : "#f1f5f9");
-      document.getElementById("node-plc").setAttribute("fill", sigStep >= 2 ? "#fde68a" : "#f1f5f9");
-      document.getElementById("node-calc").setAttribute("fill", sigStep >= 3 ? "#fde68a" : "#f1f5f9");
+      document.getElementById("node-plc").setAttribute("fill", sigStep >= 1 ? "#fde68a" : "#f1f5f9");
+      document.getElementById("node-calc").setAttribute("fill", sigStep >= 2 ? "#fde68a" : "#f1f5f9");
       document.getElementById("drug-block").style.display = drugOn ? "block" : "none";
 
       const nfatBox = document.getElementById("nfat-box");
       const nfatText = document.getElementById("nfat-text");
 
-      if (sigStep === 4 && !drugOn) {
+      if (sigStep === 3 && !drugOn) {
         nfatBox.setAttribute("y", "284");
         nfatBox.setAttribute("fill", "#059669");
         nfatBox.setAttribute("stroke", "#047857");
@@ -1915,7 +1863,7 @@
       }
 
       const info = document.getElementById("sig-info");
-      if (drugOn && sigStep >= 3) {
+      if (drugOn && sigStep >= 2) {
         info.className = "info-panel rose";
         info.innerHTML = `<h4>Immunosuppressant Active: Cyclosporin A (CsA) / Tacrolimus (FK-506)</h4>
           <p><strong>CsA</strong> and <strong>tacrolimus (FK-506)</strong> inhibit the activation of <strong>calcineurin</strong>. Because calcineurin cannot dephosphorylate NFAT, NFAT remains phosphorylated and trapped in the cytoplasm, preventing T-cell gene transcription. These drugs are used clinically to <strong>prevent transplant rejection and overactivation of T cells</strong>.</p>`;
@@ -1926,7 +1874,7 @@
     }
 
     document.getElementById("sig-prev").addEventListener("click", () => { sigStep = Math.max(0, sigStep - 1); renderSignaling(); });
-    document.getElementById("sig-next").addEventListener("click", () => { sigStep = Math.min(4, sigStep + 1); renderSignaling(); });
+    document.getElementById("sig-next").addEventListener("click", () => { sigStep = Math.min(3, sigStep + 1); renderSignaling(); });
     document.querySelectorAll("#sig-pills .step-pill, .sig-node").forEach((el) => {
       el.addEventListener("click", () => { sigStep = Number(el.dataset.step); renderSignaling(); });
     });
@@ -1941,7 +1889,7 @@
       } else {
         this.textContent = "⏸ Pause";
         playTimer = setInterval(() => {
-          sigStep = (sigStep + 1) % 5;
+          sigStep = (sigStep + 1) % 4;
           renderSignaling();
         }, 2200);
       }
