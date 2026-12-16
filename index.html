@@ -1060,8 +1060,7 @@
         <div class="grid-2">
           <div class="svg-stage">
             <svg id="iso-svg" viewBox="0 0 360 240" width="100%" style="max-width:360px; height:auto;"></svg>
-            <p id="iso-svg-caption" style="font-size:0.8rem; font-weight:600; color:var(--slate-600); margin-top:0.4rem;"></p>
-          </div>
+            <p id="iso-svg-caption" style="font-size:0.8rem; font-weight:600; color:var(--slate-600); margin-top:0.4rem;"></p>          </div>
           <div id="iso-details" class="info-panel"></div>
         </div>
       </div>
@@ -1607,7 +1606,6 @@
 
     const isotypeData = {
       IgM: {
-        caption: "Pentameric IgM: Five 5-domain units (VH + CH1–CH4, no hinge) linked via disulfide bonds & J chain",
         html: `<h4>IgM (Heavy chain: C&mu;)</h4>
           <ul>
             <li><strong>First to be secreted:</strong> Released early, before somatic hypermutation and affinity maturation, so it often recognizes repetitive structures like bacterial cell-wall polysaccharides.</li>
@@ -1628,7 +1626,6 @@
           <text x="180" y="112" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">J chain</text>`
       },
       IgD: {
-        caption: "Monomeric IgD: 4 heavy-chain domains (VH + CH1–CH3) + hinge region",
         html: `<h4>IgD (Heavy chain: C&delta;)</h4>
           <ul>
             <li><strong>Primary Role:</strong> Corresponds to the <strong>B-cell receptor (BCR)</strong> on the B-cell surface.</li>
@@ -1636,7 +1633,6 @@
         svg: `<g transform="translate(180,118) scale(1.35)">${unit4Domain}</g>`
       },
       IgG: {
-        caption: "Monomeric IgG: 4 heavy-chain domains (VH + CH1–CH3) + hinge region (Subclasses: IgG1–4)",
         html: `<h4>IgG (Heavy chain: C&gamma; &mdash; IgG1, IgG2, IgG3, IgG4)</h4>
           <ul>
             <li><strong>Most abundant</strong> antibody class; found in blood and tissue (extravascular diffusion +++).</li>
@@ -1646,7 +1642,6 @@
         svg: `<g transform="translate(180,118) scale(1.35)">${unit4Domain}</g>`
       },
       IgA: {
-        caption: "Dimeric IgA: Two 4-domain units (VH + CH1–CH3 + hinge) linked tail-to-tail via J chain",
         html: `<h4>IgA (Heavy chain: C&alpha; &mdash; IgA1, IgA2)</h4>
           <ul>
             <li><strong>Location:</strong> Present on <strong>mucosal surfaces</strong>; transported across epithelium (+++ as dimer).</li>
@@ -1670,7 +1665,6 @@
           <text x="209" y="109" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">J chain</text>`
       },
       IgE: {
-        caption: "Monomeric IgE: 5 heavy-chain domains (VH + CH1–CH4), lacks hinge region",
         html: `<h4>IgE (Heavy chain: C&epsilon;)</h4>
           <ul>
             <li><strong>Function:</strong> Involved in <strong>allergies</strong>; binds receptors on <strong>mast cells, eosinophils, and basophils</strong>, causing release of granules and histamine (sensitization of mast cells +++).</li>
@@ -1683,7 +1677,6 @@
     function renderIsotype(key) {
       const d = isotypeData[key];
       document.getElementById("iso-svg").innerHTML = d.svg;
-      document.getElementById("iso-svg-caption").textContent = d.caption;
       document.getElementById("iso-details").innerHTML = d.html;
     }
 
