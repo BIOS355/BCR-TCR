@@ -620,7 +620,7 @@
       <div class="module-banner">
         <div>
           <h2>Module 1: Receptor Structure &amp; Epitope Recognition Lab</h2>
-          <p>Explore Antibody (BCR/Ig) and TCR anatomy, proteolytic cleavage, epitope folding, and vertebrate evolution.</p>
+          <p>Explore Antibody (BCR/Ig) and TCR anatomy, proteolytic cleavage, and epitope folding.</p>
         </div>
         <div class="btn-group">
           <span class="badge badge-teal">2.1 B Cells</span>
@@ -1405,8 +1405,7 @@
         rightArm.setAttribute("transform", `rotate(${half} 225 180)`);
       }
     }
-    hingeSlider.addEventListener("input", updateArms);
-
+    
     // Proteolytic Cut toggles
     document.querySelectorAll("[data-cut]").forEach((btn) => {
       btn.addEventListener("click", () => {
