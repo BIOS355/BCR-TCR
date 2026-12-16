@@ -824,118 +824,147 @@
           <h3 class="card-title">2. Epitope &amp; Recognition Simulator (B Cells vs. T Cells)</h3>
           <div class="btn-group">
             <button class="seg-btn active" data-fold="native">Native Folded Protein (B Cell)</button>
-            <button class="seg-btn" data-fold="misfolded">Misfolded / Denatured Protein</button>
+            <button class="seg-btn" data-fold="misfolded">Denatured / Unfolded Protein</button>
             <button class="seg-btn" data-fold="mhc">Degraded Peptide on MHC (T Cell)</button>
           </div>
         </div>
 
         <div class="grid-2">
           <div class="svg-stage">
-            <svg id="epitope-svg" viewBox="0 0 420 230" width="100%" style="max-width:420px; height:auto;">
-              <!-- Native Folded State -->
+            <svg id="epitope-svg" viewBox="0 0 440 270" width="100%" style="max-width:440px; height:auto;">
+              <!-- STATE 1: NATIVE FOLDED PROTEIN -->
               <g id="state-native">
-                <!-- Folded protein loops -->
-                <path d="M140 120 C140 60, 280 60, 280 120 C280 175, 160 175, 175 115 C190 70, 245 145, 220 160" fill="none" stroke="#f97316" stroke-width="14" stroke-linecap="round"/>
-                <!-- Linear epitope highlight -->
-                <path d="M180 73 Q210 66 240 73" fill="none" stroke="#db2777" stroke-width="16" stroke-linecap="round"/>
-                <text x="210" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#be185d">Linear Epitope (Continuous)</text>
-                <!-- Conformational epitope (two distant spots close together) -->
-                <circle cx="176" cy="156" r="10" fill="#db2777"/>
-                <circle cx="222" cy="158" r="10" fill="#db2777"/>
-                <text x="210" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#be185d">Conformational Epitope (Close only when folded)</text>
-                <!-- Antibody binding linear -->
-                <rect x="192" y="12" width="36" height="30" rx="5" fill="#0d9488"/>
-                <text x="210" y="31" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Ab 1</text>
-                <!-- Antibody binding conformational -->
-                <rect x="172" y="170" width="54" height="30" rx="5" fill="#4f46e5"/>
-                <text x="199" y="189" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Ab 2 Bound</text>
+                <text x="220" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">3D Folded Polypeptide Chain (Native State)</text>
+
+                <!-- Continuous folded polypeptide backbone -->
+                <path d="M 85 110 C 65 55, 165 40, 220 55 C 275 40, 375 55, 355 110 C 335 165, 255 150, 240 165 C 225 180, 215 180, 200 165 C 185 150, 105 165, 85 110 Z"
+                      fill="#fff7ed" stroke="#94a3b8" stroke-width="8" stroke-linejoin="round"/>
+
+                <!-- TOP: LINEAR EPITOPE (Continuous sequence 1-2-3) -->
+                <path d="M 185 52 Q 220 45 255 52" fill="none" stroke="#0d9488" stroke-width="12" stroke-linecap="round"/>
+                <circle cx="195" cy="51" r="5" fill="#fff"/>
+                <circle cx="220" cy="49" r="5" fill="#fff"/>
+                <circle cx="245" cy="51" r="5" fill="#fff"/>
+                <text x="220" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">Linear Epitope (Adjacent residues in sequence)</text>
+
+                <!-- Anti-Linear Antibody (Bound at top-left) -->
+                <g transform="translate(115, 18)">
+                  <rect x="0" y="8" width="44" height="24" rx="5" fill="#0d9488"/>
+                  <text x="22" y="24" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">Ab 1</text>
+                  <line x1="44" y1="20" x2="72" y2="32" stroke="#0d9488" stroke-width="3" stroke-dasharray="3 2"/>
+                </g>
+
+                <!-- BOTTOM: CONFORMATIONAL EPITOPE (Distant residues brought together by 3D fold) -->
+                <circle cx="202" cy="167" r="11" fill="#e11d48" stroke="#fff" stroke-width="2"/>
+                <text x="202" y="171" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">A</text>
+                <circle cx="238" cy="167" r="11" fill="#e11d48" stroke="#fff" stroke-width="2"/>
+                <text x="238" y="171" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">B</text>
+
+                <!-- Anti-Conformational Antibody (Bound cleanly to A+B pocket) -->
+                <path d="M 192 204 L 192 182 L 204 182 L 204 192 L 236 192 L 236 182 L 248 182 L 248 204 L 228 204 L 228 232 L 212 232 L 212 204 Z"
+                      fill="#4f46e5" stroke="#3730a3" stroke-width="1.5"/>
+                <text x="220" y="220" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">Ab 2</text>
+                <text x="220" y="248" text-anchor="middle" font-size="10" font-weight="800" fill="#3730a3">Conformational Epitope: Distant regions (A &amp; B) touch ONLY when folded</text>
+                <text x="220" y="262" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">&#10003; Both Ab 1 and Ab 2 bind the native protein</text>
               </g>
 
-              <!-- Misfolded / Denatured State -->
+              <!-- STATE 2: DENATURED / UNFOLDED PROTEIN -->
               <g id="state-misfolded" style="display:none;">
-                <path d="M40 115 Q130 85, 210 115 T380 115" fill="none" stroke="#f97316" stroke-width="14" stroke-linecap="round"/>
-                <!-- Linear epitope still intact -->
-                <path d="M175 108 Q205 113 235 120" fill="none" stroke="#db2777" stroke-width="16" stroke-linecap="round"/>
-                <rect x="187" y="64" width="40" height="28" rx="5" fill="#0d9488"/>
-                <text x="207" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Ab 1</text>
-                <!-- Conformational epitope separated -->
-                <circle cx="85" cy="105" r="10" fill="#db2777"/>
-                <circle cx="335" cy="122" r="10" fill="#db2777"/>
-                <!-- Ab 2 detached -->
-                <rect x="178" y="172" width="66" height="30" rx="5" fill="#e11d48" stroke="#9f1239" stroke-dasharray="4 2"/>
-                <text x="211" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Ab 2 Detached!</text>
-                <text x="210" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">Misfolding separates conformational epitope regions</text>
+                <text x="220" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">Unfolded / Denatured Polypeptide Chain (Linearized)</text>
+
+                <!-- Straightened polypeptide chain -->
+                <line x1="35" y1="125" x2="405" y2="125" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+                <text x="32" y="110" font-size="9" font-weight="700" fill="#64748b">N-term</text>
+                <text x="408" y="110" text-anchor="end" font-size="9" font-weight="700" fill="#64748b">C-term</text>
+
+                <!-- Distant Region A (far left) -->
+                <circle cx="80" cy="125" r="11" fill="#e11d48" stroke="#fff" stroke-width="2"/>
+                <text x="80" y="129" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">A</text>
+
+                <!-- Linear Epitope (middle — STILL INTACT!) -->
+                <line x1="185" y1="125" x2="255" y2="125" stroke="#0d9488" stroke-width="13" stroke-linecap="round"/>
+                <circle cx="195" cy="125" r="4.5" fill="#fff"/>
+                <circle cx="220" cy="125" r="4.5" fill="#fff"/>
+                <circle cx="245" cy="125" r="4.5" fill="#fff"/>
+
+                <!-- Anti-Linear Antibody (STILL BOUND!) -->
+                <path d="M 192 78 L 192 114 L 204 114 L 204 102 L 236 102 L 236 114 L 248 114 L 248 78 L 228 78 L 228 48 L 212 48 L 212 78 Z"
+                      fill="#0d9488" stroke="#0f766e" stroke-width="1.5"/>
+                <text x="220" y="70" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">Ab 1</text>
+                <text x="220" y="38" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">&#10003; Linear Epitope intact: Ab 1 STILL BINDS</text>
+
+                <!-- Distant Region B (far right) -->
+                <circle cx="360" cy="125" r="11" fill="#e11d48" stroke="#fff" stroke-width="2"/>
+                <text x="360" y="129" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">B</text>
+
+                <!-- Dashed separation arrow between A and B -->
+                <line x1="96" y1="145" x2="344" y2="145" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="220" y="160" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">&larr; Regions A and B are now far apart in primary sequence &rarr;</text>
+
+                <!-- Anti-Conformational Antibody (CANNOT BIND!) -->
+                <path d="M 192 198 L 192 176 L 204 176 L 204 186 L 236 186 L 236 176 L 248 176 L 248 198 L 228 198 L 228 226 L 212 226 L 212 198 Z"
+                      fill="#ffe4e6" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 2"/>
+                <text x="220" y="214" text-anchor="middle" font-size="9" font-weight="800" fill="#be123c">Ab 2</text>
+                <text x="220" y="246" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">&#10007; Conformational Epitope destroyed: Ab 2 CANNOT BIND</text>
               </g>
 
-              <!-- T-Cell MHC Peptide State -->
+              <!-- STATE 3: T-CELL MHC PEPTIDE RECOGNITION -->
               <g id="state-mhc" style="display:none;">
-                <!-- 4-step visual -->
-                <rect x="14" y="25" width="84" height="150" rx="8" fill="#fff" stroke="#cbd5e1"/>
-                <text x="56" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">1. Buried</text>
-                <circle cx="56" cy="105" r="24" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
-                <rect x="52" y="90" width="8" height="30" rx="3" fill="#e11d48"/>
+                <text x="220" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#3730a3">T Cells Require Antigen Processing &amp; MHC Presentation</text>
 
-                <text x="108" y="108" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">&rarr;</text>
+                <rect x="14" y="34" width="90" height="165" rx="8" fill="#fff" stroke="#cbd5e1"/>
+                <text x="59" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">1. Buried</text>
+                <circle cx="59" cy="115" r="26" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+                <rect x="55" y="98" width="8" height="34" rx="3" fill="#e11d48"/>
+                <text x="59" y="165" text-anchor="middle" font-size="8.5" fill="#475569">Hidden inside</text>
+                <text x="59" y="176" text-anchor="middle" font-size="8.5" fill="#475569">folded protein</text>
 
-                <rect x="118" y="25" width="84" height="150" rx="8" fill="#fff" stroke="#cbd5e1"/>
-                <text x="160" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">2. Degraded</text>
-                <line x1="135" y1="80" x2="155" y2="95" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
-                <line x1="175" y1="85" x2="188" y2="105" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
-                <rect x="155" y="100" width="10" height="28" rx="3" fill="#e11d48"/>
-                <line x1="136" y1="138" x2="160" y2="145" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+                <text x="114" y="118" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">&rarr;</text>
 
-                <text x="212" y="108" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">&rarr;</text>
+                <rect x="124" y="34" width="90" height="165" rx="8" fill="#fff" stroke="#cbd5e1"/>
+                <text x="169" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">2. Degraded</text>
+                <line x1="142" y1="88" x2="162" y2="103" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+                <line x1="182" y1="93" x2="195" y2="113" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+                <rect x="164" y="106" width="10" height="28" rx="3" fill="#e11d48"/>
+                <line x1="144" y1="146" x2="168" y2="153" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+                <text x="169" y="176" text-anchor="middle" font-size="8.5" fill="#475569">Cleaved into</text>
+                <text x="169" y="187" text-anchor="middle" font-size="8.5" fill="#475569">linear peptides</text>
 
-                <rect x="222" y="25" width="84" height="150" rx="8" fill="#fff" stroke="#cbd5e1"/>
-                <text x="264" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">3. Self MHC</text>
-                <path d="M242 150 L242 105 L254 105 Q264 125 274 105 L286 105 L286 150 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
-                <circle cx="264" cy="108" r="7" fill="#e11d48"/>
+                <text x="224" y="118" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">&rarr;</text>
 
-                <text x="316" y="108" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">&rarr;</text>
+                <rect x="234" y="34" width="90" height="165" rx="8" fill="#fff" stroke="#cbd5e1"/>
+                <text x="279" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">3. Self MHC</text>
+                <path d="M257 155 L257 110 L269 110 Q279 130 289 110 L301 110 L301 155 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+                <circle cx="279" cy="113" r="7" fill="#e11d48"/>
+                <text x="279" y="176" text-anchor="middle" font-size="8.5" fill="#475569">Loaded onto</text>
+                <text x="279" y="187" text-anchor="middle" font-size="8.5" fill="#475569">APC MHC groove</text>
 
-                <rect x="326" y="25" width="84" height="150" rx="8" fill="#eef2ff" stroke="#6366f1"/>
-                <text x="368" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="#3730a3">4. TCR Binds</text>
-                <rect x="348" y="60" width="18" height="36" rx="4" fill="#4f46e5"/>
-                <rect x="370" y="60" width="18" height="36" rx="4" fill="#4f46e5"/>
-                <circle cx="368" cy="106" r="7" fill="#e11d48"/>
-                <path d="M346 155 L346 112 L358 112 Q368 128 378 112 L390 112 L390 155 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
-                <text x="210" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="#3730a3">TCR binds complex of MHC molecule + epitope peptide</text>
+                <text x="334" y="118" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">&rarr;</text>
+
+                <rect x="344" y="34" width="84" height="165" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+                <text x="386" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#3730a3">4. TCR Binds</text>
+                <rect x="366" y="68" width="18" height="36" rx="4" fill="#4f46e5"/>
+                <rect x="388" y="68" width="18" height="36" rx="4" fill="#4f46e5"/>
+                <circle cx="386" cy="114" r="7" fill="#e11d48"/>
+                <path d="M364 160 L364 119 L376 119 Q386 135 396 119 L408 119 L408 160 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+                <text x="386" y="181" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730a3">MHC + Peptide</text>
+
+                <text x="220" y="232" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3730a3">TCR binds ONLY the complex of self-MHC + processed linear peptide</text>
               </g>
             </svg>
           </div>
 
           <div id="epitope-info" class="info-panel">
-            <h4>Native Folded Protein: Direct B-Cell / Antibody Recognition</h4>
-            <p>B cells (and antibodies) can <strong>directly recognize intact antigens</strong>, usually 3D structures of folded proteins. An antibody recognizes a specific portion of an antigen called an <strong>epitope</strong> (antigens can have multiple epitopes).</p>
+            <h4>Native Folded Protein: Linear vs. Conformational Epitopes</h4>
+            <p>B cells (and antibodies) directly recognize intact 3D antigens. An antigen can have multiple epitopes of two types:</p>
             <ul>
-              <li><strong>Conformational epitopes</strong> are composed of different portions of a protein that, once folded, sit in close proximity.</li>
-              <li>Both B and T cells arise from the <strong>common lymphoid progenitor</strong> (differentiating into <strong>plasma cells</strong> and <strong>activated T cells</strong>) and still express <strong>PRRs</strong> in addition to antigen receptors.</li>
+              <li><strong>Linear Epitope (Teal, Ab 1):</strong> Formed by a continuous stretch of adjacent amino acids in the polypeptide sequence.</li>
+              <li><strong>Conformational Epitope (Rose A + B, Ab 2):</strong> Formed by amino acids that are far apart in the primary sequence, brought together into a single pocket <strong>only when the protein folds into its 3D shape</strong>.</li>
             </ul>
           </div>
         </div>
       </div>
-
-      <!-- 1C. Vertebrate Evolution & Nanobodies -->
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">3. Vertebrate Evolution &amp; Nanobodies</h3>
-          <span class="badge badge-slate">Adaptive immunity evolved with vertebrates</span>
-        </div>
-        <div class="grid-3">
-          <div class="info-panel">
-            <h4>Human IgG (Most Mammals)</h4>
-            <p>Standard Y-shaped structure with 2 heavy chains (<strong>V<sub>H</sub>, C<sub>H</sub>1, C<sub>H</sub>2, C<sub>H</sub>3</strong>) and 2 light chains (<strong>V<sub>L</sub>, C<sub>L</sub></strong>). Most mammals share similarly shaped antibodies.</p>
-          </div>
-          <div class="info-panel amber">
-            <h4>Camelid IgG (Nanobodies)</h4>
-            <p>Camelids (<strong>camel, dromedary, llama, alpaca</strong>) are <strong>missing the light chains</strong> (only V<sub>H</sub>, C<sub>H</sub>2, C<sub>H</sub>3). Because their V region is still functional and smaller than human/mouse antibodies, they are widely used in research as <strong>nanobodies</strong>.</p>
-          </div>
-          <div class="info-panel indigo">
-            <h4>Shark IgNAR (Cartilaginous Fish)</h4>
-            <p>Function of antibodies is similar throughout vertebrates, including cartilaginous fish. Shark IgNAR lacks light chains and features <strong>V<sub>H</sub> + C<sub>H</sub>1 through C<sub>H</sub>5</strong>.</p>
-          </div>
-        </div>
-      </div>
+      
     </section>
 
     <!-- =====================================================================
@@ -1362,16 +1391,12 @@
     });
 
     // Hinge slider (60° to 90°)
-    const hingeSlider = document.getElementById("hinge-slider");
-    const hingeVal = document.getElementById("hinge-val");
     const leftArm = document.getElementById("ab-left-arm");
     const rightArm = document.getElementById("ab-right-arm");
     let currentCut = "intact";
 
     function updateArms() {
-      const angle = Number(hingeSlider.value);
-      hingeVal.textContent = `${angle}°`;
-      const half = angle / 2;
+      const half = 37.5;
       if (currentCut === "fabfc") {
         leftArm.setAttribute("transform", `translate(-32,-18) rotate(${-half} 195 180)`);
         rightArm.setAttribute("transform", `translate(32,-18) rotate(${half} 225 180)`);
@@ -1454,12 +1479,20 @@
 
     // Epitope folding simulator
     const foldInfo = {
-      native: `<h4>Native Folded Protein: Direct B-Cell / Antibody Recognition</h4>
-        <p>Antibodies bind directly to intact antigens, usually 3D structures of folded proteins. Both <strong>linear epitopes</strong> and <strong>conformational epitopes</strong> (two distant regions brought close by folding) are recognized.</p>`,
-      misfolded: `<h4>Misfolded / Denatured Protein</h4>
-        <p>When a protein is misfolded, the two regions of a <strong>conformational epitope</strong> are no longer in close proximity, so that antibody detaches and can only recognize native folded proteins. The linear epitope remains continuous.</p>`,
+      native: `<h4>Native Folded Protein: Linear vs. Conformational Epitopes</h4>
+        <p>B cells (and antibodies) directly recognize intact 3D antigens. An antigen can have multiple epitopes of two types:</p>
+        <ul>
+          <li><strong>Linear Epitope (Teal, Ab 1):</strong> Formed by a continuous stretch of adjacent amino acids in the polypeptide sequence.</li>
+          <li><strong>Conformational Epitope (Rose A + B, Ab 2):</strong> Formed by distant regions of the polypeptide chain brought together into a single pocket <strong>only when the protein folds into its 3D shape</strong>.</li>
+        </ul>`,
+      misfolded: `<h4>Denatured / Unfolded Protein: Conformational Epitope Lost</h4>
+        <p>When a protein unfolds (denatures), its 3D shape is lost:</p>
+        <ul>
+          <li><strong>Ab 1 (Linear) STILL BINDS:</strong> Because those amino acids remain adjacent in the primary sequence.</li>
+          <li><strong>Ab 2 (Conformational) CANNOT BIND:</strong> Regions <strong>A</strong> and <strong>B</strong> are now separated at opposite ends of the chain, destroying the 3D binding pocket.</li>
+        </ul>`,
       mhc: `<h4>Partially Degraded Peptide on MHC: T-Cell Recognition</h4>
-        <p>T cells <strong>cannot</strong> recognize intact pathogens by themselves and require accessory cells (like macrophages and dendritic cells). Steps: (1) Epitopes are often buried &rarr; (2) Antigen broken down into peptide fragments &rarr; (3) Epitope peptide binds a self MHC molecule &rarr; (4) TCR binds the MHC + peptide complex.</p>`
+        <p>T cells <strong>cannot</strong> recognize intact folded pathogens by themselves and require accessory cells (macrophages, dendritic cells). Steps: (1) Buried epitopes are exposed &rarr; (2) Antigen degraded into linear peptide fragments &rarr; (3) Peptide binds a self-MHC molecule &rarr; (4) TCR binds the MHC + peptide complex.</p>`
     };
 
     document.querySelectorAll("[data-fold]").forEach((btn) => {
