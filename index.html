@@ -834,8 +834,8 @@
             <svg id="epitope-svg" viewBox="0 0 460 320" width="100%" style="max-width:460px; height:auto;">
               <defs>
                 <!-- Symmetric Y-shaped Antibody facing RIGHT:
-                     Top Fab arm is horizontal (0°), Fc trunk is at -135° (45° up-left),
-                     Bottom Fab arm is at +45° (45° down-left) — symmetric 90° V between arms! -->
+                     Top Fab arm is horizontal (0°), Bottom Fab arm is at +45°,
+                     and the Fc trunk bisects the back at -157.5° so both arms have the exact same angle to the trunk! -->
                 <g id="ab-teal-right">
                   <!-- Upper Fab Arm (horizontal, binding tip at x = 0, y = 0) -->
                   <rect x="-24" y="-11" width="22" height="9" rx="3" fill="#14b8a6" stroke="#115e59" stroke-width="1.2"/>
@@ -848,15 +848,15 @@
                   <!-- Hinge Junction at (-62, 10) -->
                   <line x1="-49" y1="0" x2="-62" y2="10" stroke="#0d9488" stroke-width="3.2" stroke-linecap="round"/>
 
-                  <!-- Trunk / Fc Stem at -135° (symmetric 45° angle) -->
-                  <g transform="translate(-62, 10) rotate(-135)">
+                  <!-- Trunk / Fc Stem at -157.5° (exact bisector: 22.5° above horizontal) -->
+                  <g transform="translate(-62, 10) rotate(-157.5)">
                     <rect x="4" y="-10" width="22" height="9" rx="3" fill="#0f766e" stroke="#115e59" stroke-width="1.2"/>
                     <rect x="4" y="1" width="22" height="9" rx="3" fill="#0f766e" stroke="#115e59" stroke-width="1.2"/>
                     <rect x="29" y="-10" width="22" height="9" rx="3" fill="#115e59" stroke="#115e59" stroke-width="1.2"/>
                     <rect x="29" y="1" width="22" height="9" rx="3" fill="#115e59" stroke="#115e59" stroke-width="1.2"/>
                   </g>
 
-                  <!-- Lower Fab Arm at +45° (symmetric 45° angle) -->
+                  <!-- Lower Fab Arm at +45° -->
                   <g transform="translate(-62, 10) rotate(45)">
                     <line x1="0" y1="0" x2="12" y2="0" stroke="#0d9488" stroke-width="3.2" stroke-linecap="round"/>
                     <rect x="12" y="-10" width="21" height="9" rx="3" fill="#0d9488" stroke="#115e59" stroke-width="1.2"/>
@@ -869,8 +869,8 @@
                 </g>
 
                 <!-- Symmetric Y-shaped Antibody facing LEFT:
-                     Top Fab arm is horizontal (180°), Fc trunk is at -45° (45° up-right),
-                     Bottom Fab arm is at +135° (45° down-right) — symmetric 90° V between arms! -->
+                     Top Fab arm is horizontal (180°), Bottom Fab arm is at +135°,
+                     and the Fc trunk bisects the back at -22.5° so both arms have the exact same angle to the trunk! -->
                 <g id="ab-indigo-left">
                   <!-- Upper Fab Arm (horizontal, binding tip at x = 0, y = 0) -->
                   <rect x="2" y="-11" width="22" height="9" rx="3" fill="#6366f1" stroke="#312e81" stroke-width="1.2"/>
@@ -883,15 +883,15 @@
                   <!-- Hinge Junction at (62, 10) -->
                   <line x1="49" y1="0" x2="62" y2="10" stroke="#4f46e5" stroke-width="3.2" stroke-linecap="round"/>
 
-                  <!-- Trunk / Fc Stem at -45° (symmetric 45° angle) -->
-                  <g transform="translate(62, 10) rotate(-45)">
+                  <!-- Trunk / Fc Stem at -22.5° (exact bisector: 22.5° above horizontal) -->
+                  <g transform="translate(62, 10) rotate(-22.5)">
                     <rect x="4" y="-10" width="22" height="9" rx="3" fill="#4338ca" stroke="#312e81" stroke-width="1.2"/>
                     <rect x="4" y="1" width="22" height="9" rx="3" fill="#4338ca" stroke="#312e81" stroke-width="1.2"/>
                     <rect x="29" y="-10" width="22" height="9" rx="3" fill="#3730a3" stroke="#312e81" stroke-width="1.2"/>
                     <rect x="29" y="1" width="22" height="9" rx="3" fill="#3730a3" stroke="#312e81" stroke-width="1.2"/>
                   </g>
 
-                  <!-- Lower Fab Arm at +135° (symmetric 45° angle) -->
+                  <!-- Lower Fab Arm at +135° -->
                   <g transform="translate(62, 10) rotate(135)">
                     <line x1="0" y1="0" x2="12" y2="0" stroke="#4f46e5" stroke-width="3.2" stroke-linecap="round"/>
                     <rect x="12" y="-10" width="21" height="9" rx="3" fill="#4f46e5" stroke="#312e81" stroke-width="1.2"/>
