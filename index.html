@@ -1777,13 +1777,13 @@
     let ifnActive = false;
     let activeTissueIdx = 0;
 
-function renderTissueDetail() {
-  const t = tissues[activeTissueIdx];
-  document.getElementById("tissue-detail").innerHTML = `
-    <h4>${t.name} <span class="badge badge-slate" style="margin-left:0.4rem;">${t.tag}</span></h4>
-    <p style="margin-top:0.3rem;"><strong>MHC Class I:</strong> ${t.mhc1} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>MHC Class II:</strong> ${t.mhc2}</p>
-    <p style="margin-top:0.3rem;">${t.note}</p>`;
-}
+    function renderTissueDetail() {
+      const t = tissues[activeTissueIdx];
+      document.getElementById("tissue-detail").innerHTML = `
+        <h4>${t.name} <span class="badge badge-slate" style="margin-left:0.4rem;">${t.tag}</span></h4>
+        <p style="margin-top:0.3rem;"><strong>MHC Class I:</strong> ${t.mhc1} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>MHC Class II:</strong> ${t.mhc2}</p>
+        <p style="margin-top:0.3rem;">${t.note}</p>`;
+    }
 
     const tissueGrid = document.getElementById("tissue-grid");
     tissues.forEach((t, idx) => {
@@ -1799,11 +1799,6 @@ function renderTissueDetail() {
       tissueGrid.appendChild(btn);
     });
 
-    document.getElementById("btn-ifn").addEventListener("click", function () {
-      ifnActive = !ifnActive;
-      this.textContent = `Cytokine Toggle: Add IFN-α / IFN-β (${ifnActive ? "ON" : "OFF"})`;
-      renderTissueDetail();
-    });
     renderTissueDetail();
 
     /* =========================================================================
