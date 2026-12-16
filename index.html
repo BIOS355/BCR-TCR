@@ -831,135 +831,135 @@
 
         <div class="grid-2">
           <div class="svg-stage">
-            <svg id="epitope-svg" viewBox="0 0 460 330" width="100%" style="max-width:460px; height:auto;">
+            <svg id="epitope-svg" viewBox="0 0 460 320" width="100%" style="max-width:460px; height:auto;">
               <defs>
-                <!-- Green Antibody: One Fab arm pointing straight DOWN (at 0,0), other Fab + Fc angled up-left (matching textbook diagram) -->
-                <g id="ab-green-down">
-                  <!-- Active Vertical Fab Arm (binding tip sits right at y = 0) -->
-                  <rect x="-11" y="-24" width="9.5" height="22" rx="3" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/>
-                  <rect x="1.5" y="-24" width="9.5" height="22" rx="3" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/>
-                  <path d="M-11 -2 Q-6.25 -7 -1.5 -2" fill="#f8fafc" stroke="#14532d" stroke-width="1"/>
-                  <path d="M1.5 -2 Q6.25 -7 11 -2" fill="#f8fafc" stroke="#14532d" stroke-width="1"/>
-                  <rect x="-11" y="-49" width="9.5" height="22" rx="3" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/>
-                  <rect x="1.5" y="-49" width="9.5" height="22" rx="3" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/>
-                  <!-- Hinge -->
-                  <line x1="-6" y1="-49" x2="0" y2="-58" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/>
-                  <line x1="6" y1="-49" x2="0" y2="-58" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/>
-                  <line x1="-4" y1="-57" x2="4" y2="-61" stroke="#0f172a" stroke-width="2"/>
-                  <!-- Fc Stem angled up-left -->
-                  <g transform="translate(0, -58) rotate(-28)">
-                    <rect x="-10" y="-25" width="9" height="22" rx="3" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/>
-                    <rect x="1" y="-25" width="9" height="22" rx="3" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/>
-                    <rect x="-10" y="-50" width="9" height="22" rx="3" fill="#15803d" stroke="#14532d" stroke-width="1.2"/>
-                    <rect x="1" y="-50" width="9" height="22" rx="3" fill="#15803d" stroke="#14532d" stroke-width="1.2"/>
+                <!-- Clean, non-overlapping Y-shaped Antibody facing RIGHT (binding tip at 0,0) -->
+                <!-- Ab 1: Teal (#0d9488) -->
+                <g id="ab-teal-right">
+                  <!-- Active Horizontal Fab Arm (pointing right, tip at x = 0) -->
+                  <rect x="-24" y="-11" width="22" height="9" rx="3" fill="#0d9488" stroke="#115e59" stroke-width="1.2"/>
+                  <rect x="-24" y="2" width="22" height="9" rx="3" fill="#0d9488" stroke="#115e59" stroke-width="1.2"/>
+                  <path d="M-2 -11 Q-7 -6.5 -2 -2" fill="#f8fafc" stroke="#115e59" stroke-width="1"/>
+                  <path d="M-2 2 Q-7 6.5 -2 11" fill="#f8fafc" stroke="#115e59" stroke-width="1"/>
+                  <rect x="-49" y="-11" width="22" height="9" rx="3" fill="#14b8a6" stroke="#115e59" stroke-width="1.2"/>
+                  <rect x="-49" y="2" width="22" height="9" rx="3" fill="#14b8a6" stroke="#115e59" stroke-width="1.2"/>
+                  <!-- Hinge Junction -->
+                  <line x1="-49" y1="-6.5" x2="-60" y2="0" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="-49" y1="6.5" x2="-60" y2="0" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/>
+                  <!-- Fc Stem angled up-left (-145 deg, well separated) -->
+                  <g transform="translate(-62, -3) rotate(-145)">
+                    <rect x="0" y="-10" width="22" height="9" rx="3" fill="#0d9488" stroke="#115e59" stroke-width="1.2"/>
+                    <rect x="0" y="1" width="22" height="9" rx="3" fill="#0d9488" stroke="#115e59" stroke-width="1.2"/>
+                    <rect x="25" y="-10" width="22" height="9" rx="3" fill="#0f766e" stroke="#115e59" stroke-width="1.2"/>
+                    <rect x="25" y="1" width="22" height="9" rx="3" fill="#0f766e" stroke="#115e59" stroke-width="1.2"/>
                   </g>
-                  <!-- Second Fab Arm angled right -->
-                  <g transform="translate(4, -56) rotate(118)">
-                    <rect x="-10" y="-24" width="9" height="21" rx="3" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/>
-                    <rect x="1" y="-24" width="9" height="21" rx="3" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/>
-                    <rect x="-10" y="-48" width="9" height="21" rx="3" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/>
-                    <rect x="1" y="-48" width="9" height="21" rx="3" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/>
-                    <path d="M-10 -48 Q-5.5 -43 -1 -48" fill="#f8fafc" stroke="#14532d" stroke-width="1"/>
-                    <path d="M1 -48 Q5.5 -43 10 -48" fill="#f8fafc" stroke="#14532d" stroke-width="1"/>
+                  <!-- Second Fab Arm angled down-left (+125 deg, well separated) -->
+                  <g transform="translate(-60, 4) rotate(125)">
+                    <rect x="0" y="-10" width="21" height="9" rx="3" fill="#14b8a6" stroke="#115e59" stroke-width="1.2"/>
+                    <rect x="0" y="1" width="21" height="9" rx="3" fill="#14b8a6" stroke="#115e59" stroke-width="1.2"/>
+                    <rect x="24" y="-10" width="21" height="9" rx="3" fill="#0d9488" stroke="#115e59" stroke-width="1.2"/>
+                    <rect x="24" y="1" width="21" height="9" rx="3" fill="#0d9488" stroke="#115e59" stroke-width="1.2"/>
+                    <path d="M45 -10 Q40 -5.5 45 -1" fill="#f8fafc" stroke="#115e59" stroke-width="1"/>
+                    <path d="M45 1 Q40 5.5 45 10" fill="#f8fafc" stroke="#115e59" stroke-width="1"/>
                   </g>
                 </g>
 
-                <!-- Blue Antibody: One Fab arm pointing straight UP (at 0,0), other Fab + Fc angled down-left -->
-                <g id="ab-blue-up">
-                  <!-- Active Vertical Fab Arm (binding tip sits right at y = 0) -->
-                  <rect x="-11" y="2" width="9.5" height="22" rx="3" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.2"/>
-                  <rect x="1.5" y="2" width="9.5" height="22" rx="3" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.2"/>
-                  <path d="M-11 2 Q-6.25 7 -1.5 2" fill="#f8fafc" stroke="#0c4a6e" stroke-width="1"/>
-                  <path d="M1.5 2 Q6.25 7 11 2" fill="#f8fafc" stroke="#0c4a6e" stroke-width="1"/>
-                  <rect x="-11" y="27" width="9.5" height="22" rx="3" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.2"/>
-                  <rect x="1.5" y="27" width="9.5" height="22" rx="3" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.2"/>
-                  <!-- Hinge -->
-                  <line x1="-6" y1="49" x2="0" y2="58" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
-                  <line x1="6" y1="49" x2="0" y2="58" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
-                  <line x1="-4" y1="57" x2="4" y2="61" stroke="#0f172a" stroke-width="2"/>
-                  <!-- Fc Stem angled down-left -->
-                  <g transform="translate(0, 58) rotate(28)">
-                    <rect x="-10" y="3" width="9" height="22" rx="3" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.2"/>
-                    <rect x="1" y="3" width="9" height="22" rx="3" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.2"/>
-                    <rect x="-10" y="28" width="9" height="22" rx="3" fill="#0369a1" stroke="#0c4a6e" stroke-width="1.2"/>
-                    <rect x="1" y="28" width="9" height="22" rx="3" fill="#0369a1" stroke="#0c4a6e" stroke-width="1.2"/>
+                <!-- Clean, non-overlapping Y-shaped Antibody facing LEFT (binding tip at 0,0) -->
+                <!-- Ab 2: Indigo (#4f46e5) -->
+                <g id="ab-indigo-left">
+                  <!-- Active Horizontal Fab Arm (pointing left, tip at x = 0) -->
+                  <rect x="2" y="-11" width="22" height="9" rx="3" fill="#4f46e5" stroke="#312e81" stroke-width="1.2"/>
+                  <rect x="2" y="2" width="22" height="9" rx="3" fill="#4f46e5" stroke="#312e81" stroke-width="1.2"/>
+                  <path d="M2 -11 Q7 -6.5 2 -2" fill="#f8fafc" stroke="#312e81" stroke-width="1"/>
+                  <path d="M2 2 Q7 6.5 2 11" fill="#f8fafc" stroke="#312e81" stroke-width="1"/>
+                  <rect x="27" y="-11" width="22" height="9" rx="3" fill="#6366f1" stroke="#312e81" stroke-width="1.2"/>
+                  <rect x="27" y="2" width="22" height="9" rx="3" fill="#6366f1" stroke="#312e81" stroke-width="1.2"/>
+                  <!-- Hinge Junction -->
+                  <line x1="49" y1="-6.5" x2="60" y2="0" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="49" y1="6.5" x2="60" y2="0" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+                  <!-- Fc Stem angled down-right (+35 deg, well separated) -->
+                  <g transform="translate(62, 3) rotate(35)">
+                    <rect x="0" y="-10" width="22" height="9" rx="3" fill="#4f46e5" stroke="#312e81" stroke-width="1.2"/>
+                    <rect x="0" y="1" width="22" height="9" rx="3" fill="#4f46e5" stroke="#312e81" stroke-width="1.2"/>
+                    <rect x="25" y="-10" width="22" height="9" rx="3" fill="#3730a3" stroke="#312e81" stroke-width="1.2"/>
+                    <rect x="25" y="1" width="22" height="9" rx="3" fill="#3730a3" stroke="#312e81" stroke-width="1.2"/>
                   </g>
-                  <!-- Second Fab Arm angled right -->
-                  <g transform="translate(4, 56) rotate(-118)">
-                    <rect x="-10" y="3" width="9" height="21" rx="3" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.2"/>
-                    <rect x="1" y="3" width="9" height="21" rx="3" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.2"/>
-                    <rect x="-10" y="27" width="9" height="21" rx="3" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.2"/>
-                    <rect x="1" y="27" width="9" height="21" rx="3" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.2"/>
-                    <path d="M-10 48 Q-5.5 43 -1 48" fill="#f8fafc" stroke="#0c4a6e" stroke-width="1"/>
-                    <path d="M1 48 Q5.5 43 10 48" fill="#f8fafc" stroke="#0c4a6e" stroke-width="1"/>
+                  <!-- Second Fab Arm angled up-right (-55 deg, well separated) -->
+                  <g transform="translate(60, -4) rotate(-55)">
+                    <rect x="0" y="-10" width="21" height="9" rx="3" fill="#6366f1" stroke="#312e81" stroke-width="1.2"/>
+                    <rect x="0" y="1" width="21" height="9" rx="3" fill="#6366f1" stroke="#312e81" stroke-width="1.2"/>
+                    <rect x="24" y="-10" width="21" height="9" rx="3" fill="#4f46e5" stroke="#312e81" stroke-width="1.2"/>
+                    <rect x="24" y="1" width="21" height="9" rx="3" fill="#4f46e5" stroke="#312e81" stroke-width="1.2"/>
+                    <path d="M45 -10 Q40 -5.5 45 -1" fill="#f8fafc" stroke="#312e81" stroke-width="1"/>
+                    <path d="M45 1 Q40 5.5 45 10" fill="#f8fafc" stroke="#312e81" stroke-width="1"/>
                   </g>
                 </g>
               </defs>
 
               <!-- ===============================================================
-                   STATE 1: NATIVE FOLDED PROTEIN
+                   STATE 1: NATIVE FOLDED PROTEIN (Rotated 90°: Horizontal layout)
                    =============================================================== -->
               <g id="state-native">
-                <text x="230" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Native Folded Protein (Both Epitopes Recognized)</text>
+                <text x="230" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Native Folded Protein (Both Epitopes Recognized)</text>
 
-                <!-- Green Ab 1 binding directly onto top Linear Epitope -->
-                <use href="#ab-green-down" transform="translate(185, 130)"/>
+                <!-- Teal Ab 1 on LEFT binding directly to Linear Epitope -->
+                <use href="#ab-teal-right" transform="translate(184, 165)"/>
 
-                <!-- Tangled Orange Polypeptide Chain -->
-                <path d="M 148 164 C 122 145, 155 128, 185 130 C 215 132, 245 148, 222 178 C 202 204, 155 198, 150 172 C 145 146, 195 142, 212 162 C 230 182, 208 202, 192 199"
+                <!-- Folded Polypeptide Chain in CENTER -->
+                <path d="M 222 125 C 200 100, 182 135, 185 165 C 188 195, 205 225, 236 202 C 264 182, 258 135, 230 130 C 202 125, 198 175, 220 192 C 242 210, 264 188, 260 172"
                       fill="none" stroke="#ea580c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M 178 199 C 152 202, 130 182, 142 158 C 154 134, 212 136, 226 164 C 236 184, 218 195, 205 186"
+                <path d="M 260 158 C 264 132, 242 110, 216 122 C 190 134, 192 192, 222 206 C 244 216, 256 198, 246 185"
                       fill="none" stroke="#f97316" stroke-width="9" stroke-linecap="round"/>
 
-                <!-- TOP: Linear Epitope (Single continuous magenta segment) -->
-                <path d="M 172 130 Q 185 127 198 130" fill="none" stroke="#db2777" stroke-width="12" stroke-linecap="round"/>
-                <line x1="204" y1="130" x2="262" y2="130" stroke="#334155" stroke-width="1.2"/>
-                <text x="268" y="128" font-size="10.5" font-weight="800" fill="#15803d">Linear epitope</text>
-                <text x="268" y="140" font-size="9" font-weight="600" fill="#475569">(Continuous sequence — Ab 1 bound &#10003;)</text>
+                <!-- LEFT: Linear Epitope (Single continuous magenta-rose segment) -->
+                <path d="M 185 152 Q 182 165 185 178" fill="none" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
+                <line x1="182" y1="150" x2="132" y2="52" stroke="#334155" stroke-width="1.2"/>
+                <text x="16" y="45" font-size="10.5" font-weight="800" fill="#0f766e">Linear epitope</text>
+                <text x="16" y="58" font-size="9" font-weight="600" fill="#475569">(Continuous — Ab 1 bound &#10003;)</text>
 
-                <!-- BOTTOM: Conformational Epitope (Two separate magenta lobes brought together by folding) -->
-                <ellipse cx="177" cy="199" rx="7.5" ry="5.5" fill="#db2777"/>
-                <ellipse cx="193" cy="199" rx="7.5" ry="5.5" fill="#db2777"/>
-                <line x1="181" y1="201" x2="262" y2="212" stroke="#334155" stroke-width="1.2"/>
-                <line x1="197" y1="201" x2="262" y2="212" stroke="#334155" stroke-width="1.2"/>
-                <text x="268" y="210" font-size="10.5" font-weight="800" fill="#0369a1">Conformational epitope</text>
-                <text x="268" y="222" font-size="9" font-weight="600" fill="#475569">(2 distant parts touch when folded — Ab 2 bound &#10003;)</text>
+                <!-- RIGHT: Conformational Epitope (Two separate lobes brought together by folding) -->
+                <ellipse cx="260" cy="157" rx="5.5" ry="7.5" fill="#e11d48"/>
+                <ellipse cx="260" cy="173" rx="5.5" ry="7.5" fill="#e11d48"/>
+                <line x1="262" y1="155" x2="295" y2="62" stroke="#334155" stroke-width="1.2"/>
+                <line x1="262" y1="171" x2="295" y2="62" stroke="#334155" stroke-width="1.2"/>
+                <text x="275" y="45" font-size="10.5" font-weight="800" fill="#3730a3">Conformational epitope</text>
+                <text x="275" y="58" font-size="9" font-weight="600" fill="#475569">(2 parts touch — Ab 2 bound &#10003;)</text>
 
-                <!-- Blue Ab 2 binding directly onto bottom Conformational Epitope -->
-                <use href="#ab-blue-up" transform="translate(185, 203)"/>
+                <!-- Indigo Ab 2 on RIGHT binding directly to Conformational Epitope -->
+                <use href="#ab-indigo-left" transform="translate(265, 165)"/>
               </g>
 
               <!-- ===============================================================
-                   STATE 2: DENATURED / UNFOLDED PROTEIN
+                   STATE 2: DENATURED / UNFOLDED PROTEIN (Rotated 90°: Vertical chain)
                    =============================================================== -->
               <g id="state-misfolded" style="display:none;">
-                <text x="230" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">Denatured / Unfolded Protein (Linearized)</text>
+                <text x="230" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">Denatured / Unfolded Protein (Linearized)</text>
 
-                <!-- Green Ab 1 STILL BOUND to intact Linear Epitope -->
-                <use href="#ab-green-down" transform="translate(160, 142)"/>
+                <!-- Teal Ab 1 on LEFT STILL BOUND to intact Linear Epitope -->
+                <use href="#ab-teal-right" transform="translate(198, 122)"/>
 
-                <!-- Unfolded wavy orange polypeptide chain -->
-                <path d="M 75 182 C 62 162, 95 152, 115 162 C 132 170, 145 142, 160 142 C 176 142, 188 175, 212 175 C 232 175, 240 155, 256 155 C 272 155, 276 132, 298 132 C 320 132, 326 158, 348 158 C 368 158, 384 148, 392 132"
+                <!-- Vertical Unfolded Polypeptide Chain down the center -->
+                <path d="M 240 42 C 218 52, 208 72, 220 90 C 230 104, 198 110, 198 122 C 198 135, 234 146, 234 166 C 234 184, 212 192, 212 206 C 212 220, 188 225, 188 244 C 188 262, 216 268, 216 286 C 216 298, 204 306, 192 310"
                       fill="none" stroke="#f97316" stroke-width="11" stroke-linecap="round"/>
 
-                <!-- Intact Linear Epitope under Green Ab 1 -->
-                <path d="M 148 143 Q 160 140 172 143" fill="none" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
-                <line x1="108" y1="115" x2="145" y2="139" stroke="#0f172a" stroke-width="1.3"/>
-                <text x="22" y="92" font-size="10.5" font-weight="800" fill="#15803d">Linear epitope</text>
-                <text x="22" y="105" font-size="10.5" font-weight="800" fill="#15803d">still recognized &#10003;</text>
+                <!-- Intact Linear Epitope under Teal Ab 1 -->
+                <path d="M 199 110 Q 196 122 199 134" fill="none" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
+                <line x1="194" y1="114" x2="128" y2="62" stroke="#0f172a" stroke-width="1.3"/>
+                <text x="16" y="48" font-size="10.5" font-weight="800" fill="#0f766e">Linear epitope</text>
+                <text x="16" y="61" font-size="10.5" font-weight="800" fill="#0f766e">still recognized &#10003;</text>
 
-                <!-- Two separated halves of Conformational Epitope -->
-                <ellipse cx="256" cy="155" rx="7.5" ry="5.5" fill="#e11d48"/>
-                <ellipse cx="332" cy="152" rx="7.5" ry="5.5" fill="#e11d48"/>
+                <!-- Two separated halves of Conformational Epitope along vertical chain -->
+                <ellipse cx="212" cy="206" rx="5.5" ry="7.5" fill="#e11d48"/>
+                <ellipse cx="211" cy="272" rx="5.5" ry="7.5" fill="#e11d48"/>
 
-                <!-- Blue Ab 2 below, cannot recognize separated parts -->
-                <use href="#ab-blue-up" transform="translate(263, 166)"/>
+                <!-- Indigo Ab 2 on RIGHT, detached / cannot recognize separated parts -->
+                <use href="#ab-indigo-left" transform="translate(226, 214)"/>
 
-                <line x1="274" y1="164" x2="345" y2="215" stroke="#0f172a" stroke-width="1.3"/>
-                <line x1="334" y1="158" x2="345" y2="215" stroke="#0f172a" stroke-width="1.3"/>
-                <text x="350" y="213" font-size="10.5" font-weight="800" fill="#be123c">Conformational</text>
-                <text x="350" y="226" font-size="10.5" font-weight="800" fill="#be123c">epitope not</text>
-                <text x="350" y="239" font-size="10.5" font-weight="800" fill="#be123c">recognized &#10007;</text>
+                <line x1="220" y1="224" x2="310" y2="275" stroke="#0f172a" stroke-width="1.3"/>
+                <line x1="218" y1="274" x2="310" y2="275" stroke="#0f172a" stroke-width="1.3"/>
+                <text x="316" y="272" font-size="10.5" font-weight="800" fill="#be123c">Conformational</text>
+                <text x="316" y="285" font-size="10.5" font-weight="800" fill="#be123c">epitope not</text>
+                <text x="316" y="298" font-size="10.5" font-weight="800" fill="#be123c">recognized &#10007;</text>
               </g>
 
               <!-- ===============================================================
@@ -1537,14 +1537,14 @@
       native: `<h4>Native Folded Protein: Linear vs. Conformational Epitopes</h4>
         <p>B cells (and antibodies) directly recognize intact 3D antigens. An antigen can have multiple epitopes of two types:</p>
         <ul>
-          <li><strong>Linear Epitope (Green Ab 1):</strong> Formed by a single continuous stretch of adjacent amino acids in the polypeptide sequence.</li>
-          <li><strong>Conformational Epitope (Blue Ab 2):</strong> Formed by two separate parts of the polypeptide chain brought together into one binding site <strong>only when the protein folds into its 3D shape</strong>.</li>
+          <li><strong>Linear Epitope (Teal Ab 1, left):</strong> Formed by a single continuous stretch of adjacent amino acids in the polypeptide sequence.</li>
+          <li><strong>Conformational Epitope (Indigo Ab 2, right):</strong> Formed by two separate parts of the polypeptide chain brought together into one binding site <strong>only when the protein folds into its 3D shape</strong>.</li>
         </ul>`,
       misfolded: `<h4>Denatured / Unfolded Protein: Conformational Epitope Lost</h4>
         <p>When a protein unfolds (denatures), its 3D folding is destroyed:</p>
         <ul>
-          <li><strong>Linear Epitope (Green Ab 1) STILL RECOGNIZED:</strong> The continuous sequence remains intact, so Green Ab 1 stays bound.</li>
-          <li><strong>Conformational Epitope (Blue Ab 2) NOT RECOGNIZED:</strong> The two regions that formed the binding site are now separated along the unfolded chain.</li>
+          <li><strong>Linear Epitope (Teal Ab 1) STILL RECOGNIZED:</strong> The continuous sequence remains intact, so Teal Ab 1 stays bound.</li>
+          <li><strong>Conformational Epitope (Indigo Ab 2) NOT RECOGNIZED:</strong> The two regions that formed the binding site are now separated along the unfolded chain.</li>
         </ul>`,
       mhc: `<h4>Partially Degraded Peptide on MHC: T-Cell Recognition</h4>
         <p>T cells <strong>cannot</strong> recognize intact folded pathogens by themselves and require accessory cells (macrophages, dendritic cells). Steps: (1) Buried epitopes are exposed &rarr; (2) Antigen degraded into linear peptide fragments &rarr; (3) Peptide binds a self-MHC molecule &rarr; (4) TCR binds the MHC + peptide complex.</p>`
