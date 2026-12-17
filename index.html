@@ -1340,7 +1340,7 @@
         </div>
         <div class="btn-group">
           <button class="seg-btn active" id="mode-quiz-btn">Multiple-Choice Quiz (12 Qs)</button>
-          <button class="seg-btn" id="mode-flash-btn">Flashcards (13 Terms)</button>
+          <button class="seg-btn" id="mode-flash-btn">Flashcards (12 Terms)</button>
         </div>
       </div>
 
@@ -1375,7 +1375,7 @@
       <!-- FLASHCARDS PANEL -->
       <div id="flash-panel" class="card" style="display:none;">
         <div class="card-header">
-          <span style="font-size:0.9rem; font-weight:700;">Mastered: <span id="fc-mastered">0</span> / <span id="fc-total">13</span></span>
+          <span style="font-size:0.9rem; font-weight:700;">Mastered: <span id="fc-mastered">0</span> / <span id="fc-total">12</span></span>
           <div class="btn-group">
             <button class="btn" id="fc-shuffle">Shuffle Deck</button>
             <button class="btn btn-teal" id="fc-mark">Mark Mastered</button>
@@ -1397,7 +1397,7 @@
 
         <div style="display:flex; justify-content:center; align-items:center; gap:1rem; margin-top:1rem;">
           <button class="btn" id="fc-prev">&larr; Previous</button>
-          <span id="fc-index" style="font-size:0.86rem; font-weight:700;">1 / 13</span>
+          <span id="fc-index" style="font-size:0.86rem; font-weight:700;">1 / 12</span>
           <button class="btn btn-primary" id="fc-next">Next &rarr;</button>
         </div>
       </div>
@@ -2085,12 +2085,11 @@
       { t: "B Cells", front: "Fab vs. Fc Fragments", back: "Fab (Fragment antigen binding) binds antigen but has no effector function. Fc (Fragment crystallizable) mediates effector functions but cannot bind antigen." },
       { t: "B Cells", front: "F(ab')2", back: "Two Fab fragments still linked to one another via hinge disulfide bonds (Fc removed); used with Fab in research and therapy by linking them to other compounds." },
       { t: "B Cells", front: "Linear vs. Conformational Epitope", back: "Linear epitopes are continuous sequences (still recognized when unfolded); conformational epitopes consist of distant protein regions brought together only in the native folded 3D protein." },
-      { t: "B Cells", front: "J Chain", back: "Polypeptide that connects Fc portions to form multimers: pentameric IgM and dimeric IgA." },
       { t: "B Cells", front: "IgG", back: "Most abundant antibody (IgG1–4), found in blood and tissue, crosses the placenta, half-life up to 21 days (IgG1)." },
       { t: "B Cells", front: "IgE", back: "Involved in allergies; binds mast cells, eosinophils, and basophils to trigger histamine/granule release. Half-life 2 days; lacks hinge region." },
       { t: "T Cells", front: "MHC / HLA", back: "Major Histocompatibility Complex (encoded by HLA genes in humans); specialized host-cell glycoproteins that present processed linear peptide fragments to TCRs." },
-      { t: "T Cells", front: "MHC Class I vs. Class II", back: "MHC I (α1–3 + β2-microglobulin) on all nucleated cells presents intracellular/viral peptides to CD8 T cells. MHC II (α1–2, β1–2) on APCs presents peptides to CD4 T cells." },
-      { t: "T Cells", front: "CD3 Complex & ITAMs", back: "Associated with TCRαβ (εδ, γε, ζζ) because TCRαβ has short cytoplasmic tails and cannot signal alone. Together TCR + CD3 contain 10 ITAM sequences phosphorylated via co-receptors/Lck." },
+      { t: "T Cells", front: "MHC Class I vs. Class II", back: "MHC I on all nucleated cells presents intracellular/viral peptides to CD8 T cells. MHC II on APCs presents peptides to CD4 T cells." },
+      { t: "T Cells", front: "CD3 Complex & ITAMs", back: "Associated with TCR. Necessary to provide intracellular ITAM domains for the TCR signaling." },
       { t: "T Cells", front: "PLC-γ & PIP2", back: "Phospholipase C-γ breaks down membrane lipid PIP2 into IP3 and DAG, leading to increased cytosolic Ca2+." },
       { t: "T Cells", front: "Calcineurin, NFAT & CsA/FK-506", back: "Ca2+ activates calmodulin-calcineurin (serine phosphatase) to dephosphorylate NFAT so it enters the nucleus. Cyclosporin A and tacrolimus (FK-506) inhibit calcineurin." }
     ];
