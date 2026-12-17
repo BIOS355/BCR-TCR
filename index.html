@@ -833,7 +833,7 @@
 
         <div class="grid-2">
           <div class="svg-stage">
-            <svg id="epitope-svg" viewBox="0 0 460 320" width="100%" style="max-width:460px; height:auto;">
+            <svg id="epitope-svg" viewBox="0 0 480 325" width="100%" style="max-width:520px; height:auto;">
               <defs>
                 <!-- Symmetric Y-shaped Antibody facing RIGHT:
                      Top Fab arm is horizontal (0°), Bottom Fab arm is at +45°,
@@ -910,113 +910,117 @@
                    STATE 1: NATIVE FOLDED PROTEIN
                    =============================================================== -->
               <g id="state-native">
-                <text x="230" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Native Folded Protein (Both Epitopes Recognized)</text>
+              <text x="240" y="20" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">Native Folded Protein (Both Epitopes Recognized)</text>
 
-                <!-- Teal Ab 1 on LEFT -->
-                <use href="#ab-teal-right" transform="translate(184, 162)"/>
+              <!-- Teal Ab 1 on LEFT -->
+              <use href="#ab-teal-right" transform="translate(194, 168)"/>
 
-                <!-- Folded Polypeptide Chain in CENTER -->
-                <path d="M 222 125 C 200 100, 182 135, 185 165 C 188 195, 205 225, 236 202 C 264 182, 258 135, 230 130 C 202 125, 198 175, 220 192 C 242 210, 264 188, 260 172"
-                      fill="none" stroke="#ea580c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M 260 158 C 264 132, 242 110, 216 122 C 190 134, 192 192, 222 206 C 244 216, 256 198, 246 185"
-                      fill="none" stroke="#f97316" stroke-width="9" stroke-linecap="round"/>
+              <!-- Folded Polypeptide Chain in CENTER (Yellow) -->
+              <path d="M 232 131 C 210 106, 192 141, 195 171 C 198 201, 215 231, 246 208 C 274 188, 268 141, 240 136 C 212 131, 208 181, 230 198 C 252 216, 274 194, 270 178"
+                    fill="none" stroke="#eab308" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 270 164 C 274 138, 252 116, 226 128 C 200 140, 202 198, 232 212 C 254 222, 266 204, 256 191"
+                    fill="none" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
 
-                <!-- LEFT: Linear Epitope -->
-                <path d="M 185 149 Q 182 162 185 175" fill="none" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
-                <line x1="184" y1="146" x2="148" y2="56" stroke="#334155" stroke-width="1.2"/>
-                <text x="16" y="42" font-size="10.5" font-weight="800" fill="#0f766e">Linear epitope</text>
-                <text x="16" y="55" font-size="9" font-weight="600" fill="#475569">(Continuous — Ab 1 bound &#10003;)</text>
+              <!-- LEFT: Linear Epitope -->
+              <path d="M 195 155 Q 192 168 195 181" fill="none" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
+              <line x1="194" y1="152" x2="148" y2="66" stroke="#334155" stroke-width="1.3"/>
+              <text x="10" y="46" font-size="13" font-weight="800" fill="#0f766e">Linear epitope</text>
+              <text x="10" y="62" font-size="11.5" font-weight="600" fill="#475569">(Continuous &mdash; Ab 1 bound &#10003;)</text>
 
-                <!-- RIGHT: Conformational Epitope -->
-                <ellipse cx="260" cy="155" rx="5.5" ry="7.5" fill="#e11d48"/>
-                <ellipse cx="260" cy="171" rx="5.5" ry="7.5" fill="#e11d48"/>
-                <line x1="262" y1="153" x2="295" y2="62" stroke="#334155" stroke-width="1.2"/>
-                <line x1="262" y1="169" x2="295" y2="62" stroke="#334155" stroke-width="1.2"/>
-                <text x="275" y="42" font-size="10.5" font-weight="800" fill="#3730a3">Conformational epitope</text>
-                <text x="275" y="55" font-size="9" font-weight="600" fill="#475569">(2 parts touch — Ab 2 bound &#10003;)</text>
+              <!-- RIGHT: Conformational Epitope -->
+              <ellipse cx="270" cy="161" rx="5.5" ry="7.5" fill="#e11d48"/>
+              <ellipse cx="270" cy="177" rx="5.5" ry="7.5" fill="#e11d48"/>
+              <line x1="272" y1="159" x2="310" y2="68" stroke="#334155" stroke-width="1.3"/>
+              <line x1="272" y1="175" x2="310" y2="68" stroke="#334155" stroke-width="1.3"/>
+              <text x="275" y="46" font-size="13" font-weight="800" fill="#3730a3">Conformational epitope</text>
+              <text x="275" y="62" font-size="11.5" font-weight="600" fill="#475569">(2 parts touch &mdash; Ab 2 bound &#10003;)</text>
 
-                <!-- Indigo Ab 2 on RIGHT -->
-                <use href="#ab-indigo-left" transform="translate(265, 163)"/>
-              </g>
+              <!-- Indigo Ab 2 on RIGHT -->
+              <use href="#ab-indigo-left" transform="translate(275, 169)"/>
+            </g>
 
               <!-- ===============================================================
                    STATE 2: DENATURED / UNFOLDED PROTEIN
                    =============================================================== -->
               <g id="state-misfolded" style="display:none;">
-                <text x="230" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">Denatured / Unfolded Protein (Linearized)</text>
+              <text x="240" y="20" text-anchor="middle" font-size="13.5" font-weight="800" fill="#be123c">Denatured / Unfolded Protein (Linearized)</text>
 
-                <!-- Teal Ab 1 on LEFT STILL BOUND -->
-                <use href="#ab-teal-right" transform="translate(198, 122)"/>
+              <!-- Teal Ab 1 on LEFT STILL BOUND -->
+              <use href="#ab-teal-right" transform="translate(202, 126)"/>
 
-                <!-- Vertical Unfolded Polypeptide Chain down the center -->
-                <path d="M 240 42 C 218 52, 208 72, 220 90 C 230 104, 198 110, 198 122 C 198 135, 234 146, 234 166 C 234 184, 212 192, 212 206 C 212 220, 188 225, 188 244 C 188 262, 216 268, 216 286 C 216 298, 204 306, 192 310"
-                      fill="none" stroke="#f97316" stroke-width="11" stroke-linecap="round"/>
+              <!-- Vertical Unfolded Polypeptide Chain down the center (Yellow) -->
+              <path d="M 244 46 C 222 56, 212 76, 224 94 C 234 108, 202 114, 202 126 C 202 139, 238 150, 238 170 C 238 188, 216 196, 216 210 C 216 224, 192 229, 192 248 C 192 266, 220 272, 220 290 C 220 302, 208 310, 196 314"
+                    fill="none" stroke="#facc15" stroke-width="11" stroke-linecap="round"/>
 
-                <!-- Intact Linear Epitope -->
-                <path d="M 199 110 Q 196 122 199 134" fill="none" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
-                <line x1="194" y1="112" x2="136" y2="56" stroke="#0f172a" stroke-width="1.3"/>
-                <text x="16" y="42" font-size="10.5" font-weight="800" fill="#0f766e">Linear epitope</text>
-                <text x="16" y="55" font-size="10.5" font-weight="800" fill="#0f766e">still recognized &#10003;</text>
+              <!-- Intact Linear Epitope -->
+              <path d="M 203 114 Q 200 126 203 138" fill="none" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
+              <line x1="198" y1="116" x2="132" y2="68" stroke="#0f172a" stroke-width="1.3"/>
+              <text x="10" y="48" font-size="13" font-weight="800" fill="#0f766e">Linear epitope</text>
+              <text x="10" y="64" font-size="12.5" font-weight="800" fill="#0f766e">still recognized &#10003;</text>
 
-                <!-- Two separated halves of Conformational Epitope -->
-                <ellipse cx="212" cy="206" rx="5.5" ry="7.5" fill="#e11d48"/>
-                <ellipse cx="211" cy="272" rx="5.5" ry="7.5" fill="#e11d48"/>
+              <!-- Two separated halves of Conformational Epitope -->
+              <ellipse cx="216" cy="210" rx="5.5" ry="7.5" fill="#e11d48"/>
+              <ellipse cx="215" cy="276" rx="5.5" ry="7.5" fill="#e11d48"/>
 
-                <!-- Indigo Ab 2 on RIGHT (detached) -->
-                <use href="#ab-indigo-left" transform="translate(226, 214)"/>
+              <!-- Indigo Ab 2 on RIGHT (detached) -->
+              <use href="#ab-indigo-left" transform="translate(230, 218)"/>
 
-                <line x1="220" y1="224" x2="310" y2="275" stroke="#0f172a" stroke-width="1.3"/>
-                <line x1="218" y1="274" x2="310" y2="275" stroke="#0f172a" stroke-width="1.3"/>
-                <text x="316" y="272" font-size="10.5" font-weight="800" fill="#be123c">Conformational</text>
-                <text x="316" y="285" font-size="10.5" font-weight="800" fill="#be123c">epitope not</text>
-                <text x="316" y="298" font-size="10.5" font-weight="800" fill="#be123c">recognized &#10007;</text>
-              </g>
+              <line x1="224" y1="228" x2="310" y2="275" stroke="#0f172a" stroke-width="1.3"/>
+              <line x1="222" y1="278" x2="310" y2="275" stroke="#0f172a" stroke-width="1.3"/>
+              <text x="316" y="268" font-size="13" font-weight="800" fill="#be123c">Conformational</text>
+              <text x="316" y="284" font-size="13" font-weight="800" fill="#be123c">epitope not</text>
+              <text x="316" y="300" font-size="13" font-weight="800" fill="#be123c">recognized &#10007;</text>
+            </g>
 
               <!-- ===============================================================
                    STATE 3: T-CELL MHC PEPTIDE RECOGNITION
                    =============================================================== -->
               <g id="state-mhc" style="display:none;">
-                <text x="230" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#3730a3">T Cells Require Antigen Processing &amp; MHC Presentation</text>
+              <text x="240" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#3730a3">T Cells Require Antigen Processing &amp; MHC Presentation</text>
 
-                <rect x="16" y="42" width="94" height="195" rx="8" fill="#fff" stroke="#cbd5e1"/>
-                <text x="63" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">1. Buried</text>
-                <circle cx="63" cy="135" r="28" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
-                <rect x="59" y="117" width="8" height="36" rx="3" fill="#e11d48"/>
-                <text x="63" y="192" text-anchor="middle" font-size="8.5" fill="#475569">Hidden inside</text>
-                <text x="63" y="204" text-anchor="middle" font-size="8.5" fill="#475569">folded protein</text>
+              <!-- Step 1 -->
+              <rect x="8" y="38" width="104" height="215" rx="8" fill="#fff" stroke="#cbd5e1"/>
+              <text x="60" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">1. Buried</text>
+              <circle cx="60" cy="128" r="28" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+              <rect x="56" y="110" width="8" height="36" rx="3" fill="#e11d48"/>
+              <text x="60" y="188" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Hidden inside</text>
+              <text x="60" y="203" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">folded protein</text>
 
-                <text x="120" y="140" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">&rarr;</text>
+              <text x="120" y="140" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">&rarr;</text>
 
-                <rect x="130" y="42" width="94" height="195" rx="8" fill="#fff" stroke="#cbd5e1"/>
-                <text x="177" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">2. Degraded</text>
-                <line x1="148" y1="105" x2="168" y2="120" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
-                <line x1="190" y1="110" x2="204" y2="130" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
-                <rect x="172" y="125" width="10" height="30" rx="3" fill="#e11d48"/>
-                <line x1="150" y1="167" x2="176" y2="174" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
-                <text x="177" y="197" text-anchor="middle" font-size="8.5" fill="#475569">Cleaved into</text>
-                <text x="177" y="209" text-anchor="middle" font-size="8.5" fill="#475569">linear peptides</text>
+              <!-- Step 2 -->
+              <rect x="128" y="38" width="104" height="215" rx="8" fill="#fff" stroke="#cbd5e1"/>
+              <text x="180" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">2. Degraded</text>
+              <line x1="150" y1="98" x2="170" y2="113" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+              <line x1="192" y1="103" x2="206" y2="123" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+              <rect x="175" y="118" width="10" height="30" rx="3" fill="#e11d48"/>
+              <line x1="152" y1="160" x2="178" y2="167" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+              <text x="180" y="188" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Cleaved into</text>
+              <text x="180" y="203" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">linear peptides</text>
 
-                <text x="234" y="140" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">&rarr;</text>
+              <text x="240" y="140" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">&rarr;</text>
 
-                <rect x="244" y="42" width="94" height="195" rx="8" fill="#fff" stroke="#cbd5e1"/>
-                <text x="291" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">3. Self MHC</text>
-                <path d="M268 177 L268 129 L280 129 Q291 150 302 129 L314 129 L314 177 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
-                <circle cx="291" cy="132" r="7.5" fill="#e11d48"/>
-                <text x="291" y="197" text-anchor="middle" font-size="8.5" fill="#475569">Loaded onto</text>
-                <text x="291" y="209" text-anchor="middle" font-size="8.5" fill="#475569">MHC</text>
+              <!-- Step 3 -->
+              <rect x="248" y="38" width="104" height="215" rx="8" fill="#fff" stroke="#cbd5e1"/>
+              <text x="300" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">3. Self MHC</text>
+              <path d="M277 168 L277 120 L289 120 Q300 141 311 120 L323 120 L323 168 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+              <circle cx="300" cy="123" r="7.5" fill="#e11d48"/>
+              <text x="300" y="188" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Loaded onto</text>
+              <text x="300" y="203" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">MHC</text>
 
-                <text x="348" y="140" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">&rarr;</text>
+              <text x="360" y="140" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">&rarr;</text>
 
-                <rect x="358" y="42" width="88" height="195" rx="8" fill="#eef2ff" stroke="#6366f1"/>
-                <text x="402" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#3730a3">4. TCR Binds</text>
-                <rect x="382" y="83" width="18" height="38" rx="4" fill="#4f46e5"/>
-                <rect x="404" y="83" width="18" height="38" rx="4" fill="#4f46e5"/>
-                <circle cx="402" cy="133" r="7.5" fill="#e11d48"/>
-                <path d="M380 181 L380 138 L392 138 Q402 155 412 138 L424 138 L424 181 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
-                <text x="402" y="207" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730a3">MHC + Peptide</text>
+              <!-- Step 4 -->
+              <rect x="368" y="38" width="104" height="215" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+              <text x="420" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#3730a3">4. TCR Binds</text>
+              <rect x="400" y="76" width="18" height="36" rx="4" fill="#4f46e5"/>
+              <rect x="422" y="76" width="18" height="36" rx="4" fill="#4f46e5"/>
+              <circle cx="420" cy="124" r="7.5" fill="#e11d48"/>
+              <path d="M398 172 L398 129 L410 129 Q420 146 430 129 L442 129 L442 172 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+              <text x="420" y="196" text-anchor="middle" font-size="11" font-weight="800" fill="#3730a3">MHC + Peptide</text>
 
-                <text x="230" y="278" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3730a3">TCR binds ONLY the complex of self-MHC + processed linear peptide</text>
-              </g>
+              <text x="240" y="286" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">TCR binds ONLY the complex of self-MHC + processed linear peptide</text>
+            </g>
             </svg>
           </div>
 
