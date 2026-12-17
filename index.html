@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adaptive Antigen Recognition Lab: B Cells (2.1) &amp; T Cells (2.2)</title>
+  <title>Adaptive Antigen Recognition Lab: B Cells &amp; T Cells</title>
   <style>
     /* =========================================================================
        DESIGN TOKENS & RESET (Zero External Dependencies — Offline & GitHub Ready)
@@ -1060,7 +1060,7 @@
         <div class="grid-2">
           <div class="svg-stage">
             <svg id="iso-svg" viewBox="0 0 360 240" width="100%" style="max-width:360px; height:auto;"></svg>
-            <p id="iso-svg-caption" style="font-size:0.8rem; font-weight:600; color:var(--slate-600); margin-top:0.4rem;"></p>          </div>
+          </div>
           <div id="iso-details" class="info-panel"></div>
         </div>
       </div>
@@ -1202,64 +1202,129 @@
 </div>
 
         <div class="grid-2">
+          <!-- LEFT COLUMN: Enlarged & Enriched TCR Signaling SVG -->
           <div class="svg-stage">
-            <svg id="sig-svg" viewBox="0 0 420 340" width="100%" style="max-width:420px; height:auto;">
-              <!-- Membrane -->
-              <rect x="10" y="68" width="400" height="22" rx="6" fill="#cbd5e1" stroke="#94a3b8"/>
-              <text x="398" y="83" text-anchor="end" font-size="9" font-weight="700" fill="#334155">Plasma Membrane</text>
+            <svg id="sig-svg" viewBox="0 0 460 395" width="100%" style="max-width:480px; height:auto;">
+              <defs>
+                <marker id="sig-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569"/>
+                </marker>
+                <marker id="sig-arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+                </marker>
+              </defs>
+
+              <!-- Plasma Membrane -->
+              <rect x="12" y="66" width="436" height="24" rx="6" fill="#cbd5e1" stroke="#94a3b8"/>
+              <text x="440" y="82" text-anchor="end" font-size="9" font-weight="700" fill="#334155">Plasma Membrane</text>
 
               <!-- Nucleus -->
-              <ellipse cx="210" cy="308" rx="165" ry="34" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
-              <text x="210" y="330" text-anchor="middle" font-size="11" font-weight="700" fill="#3730a3">Nucleus (Gene Transcription &amp; T-Cell Regulation)</text>
+              <ellipse cx="230" cy="355" rx="185" ry="36" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+              <text x="230" y="378" text-anchor="middle" font-size="11" font-weight="700" fill="#3730a3">Nucleus (Gene Transcription &amp; T-Cell Regulation)</text>
 
-              <!-- Node 0: TCR + CD3 + 10 ITAMs -->
+              <!-- Node 0: TCR + CD3 Complex + Co-receptor/Lck + 10 ITAMs -->
               <g class="hotspot sig-node" data-step="0">
-                <rect x="178" y="14" width="16" height="54" rx="4" fill="#4f46e5"/>
-                <rect x="198" y="14" width="16" height="54" rx="4" fill="#4f46e5"/>
-                <text x="196" y="45" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">TCR</text>
-                <!-- CD3 chains -->
-                <rect x="150" y="34" width="10" height="72" rx="3" fill="#0d9488"/>
-                <rect x="163" y="34" width="10" height="72" rx="3" fill="#0d9488"/>
-                <rect x="219" y="34" width="10" height="72" rx="3" fill="#0d9488"/>
-                <rect x="232" y="34" width="10" height="72" rx="3" fill="#0d9488"/>
-                <!-- Zeta chains -->
-                <rect x="184" y="68" width="7" height="62" rx="2" fill="#0f766e"/>
-                <rect x="201" y="68" width="7" height="62" rx="2" fill="#0f766e"/>
-                <!-- ITAMs -->
-                <rect id="itam-glow" x="148" y="95" width="96" height="36" rx="5" fill="#fef3c7" fill-opacity="0.7" stroke="#f59e0b" stroke-width="1.5"/>
-                <text x="196" y="117" text-anchor="middle" font-size="9" font-weight="800" fill="#92400e">CD3 &bull; 10 ITAMs (P)</text>
+                <!-- Co-receptor + Lck -->
+                <rect x="132" y="22" width="11" height="68" rx="4" fill="#6366f1"/>
+                <rect x="122" y="92" width="30" height="18" rx="5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2"/>
+                <text x="137" y="104" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3730a3">Lck</text>
+
+                <!-- CD3 epsilon-delta & gamma-epsilon -->
+                <rect x="164" y="32" width="10" height="74" rx="3" fill="#0d9488"/>
+                <rect x="177" y="32" width="10" height="74" rx="3" fill="#0d9488"/>
+                <!-- TCR alpha-beta -->
+                <rect x="193" y="12" width="17" height="54" rx="4" fill="#4f46e5"/>
+                <rect x="214" y="12" width="17" height="54" rx="4" fill="#4f46e5"/>
+                <text x="212" y="43" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">TCR</text>
+                <!-- CD3 gamma-epsilon -->
+                <rect x="237" y="32" width="10" height="74" rx="3" fill="#0d9488"/>
+                <rect x="250" y="32" width="10" height="74" rx="3" fill="#0d9488"/>
+                <!-- Zeta-zeta chains -->
+                <rect x="200" y="66" width="7" height="66" rx="2" fill="#0f766e"/>
+                <rect x="217" y="66" width="7" height="66" rx="2" fill="#0f766e"/>
+
+                <!-- 10 ITAMs Box -->
+                <rect id="itam-glow" x="158" y="98" width="108" height="38" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+                <text x="212" y="114" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">CD3 (&epsilon;&delta;, &gamma;&epsilon;, &zeta;&zeta;)</text>
+                <text x="212" y="128" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">10 ITAMs (P)</text>
               </g>
 
-             
-              <!-- Node 2: PLC-gamma & PIP2 -> IP3 + DAG -->
+              <!-- Arrow: Step 1 -> Step 2 -->
+              <path d="M 158 124 L 112 142" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#sig-arrow)"/>
+
+              <!-- Node 1: PLC-gamma & Membrane PIP2 -> IP3 + DAG -->
               <g class="hotspot sig-node" data-step="1">
-                <rect id="node-plc" x="34" y="108" width="104" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-                <text x="86" y="125" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">PLC-&gamma;</text>
-                <text x="86" y="140" text-anchor="middle" font-size="9" fill="#334155">PIP2 &rarr; IP3 + DAG</text>
+                <!-- Membrane PIP2 -> DAG -->
+                <rect x="22" y="69" width="84" height="18" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+                <text x="64" y="81" text-anchor="middle" font-size="8.5" font-weight="800" fill="#92400e">PIP2 &rarr; DAG</text>
+
+                <!-- PLC-gamma Box -->
+                <rect id="node-plc" x="20" y="144" width="132" height="48" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+                <text x="86" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">PLC-&gamma; Activated</text>
+                <text x="86" y="180" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">PIP2 &rarr; IP3 + DAG</text>
+                <line x1="64" y1="88" x2="64" y2="142" stroke="#d97706" stroke-width="1.4" stroke-dasharray="3 2"/>
               </g>
 
-              <!-- Node 3: Ca2+ & Calmodulin-Calcineurin -->
+              <!-- Arrow: Step 2 -> Step 3 -->
+              <path d="M 154 176 L 182 192" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#sig-arrow)"/>
+
+              <!-- Node 2: Ca2+ & Calmodulin-Calcineurin -->
               <g class="hotspot sig-node" data-step="2">
-                <rect id="node-calc" x="115" y="172" width="190" height="42" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-                <text x="210" y="190" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">Cytosolic Ca2+ &uarr;</text>
-                <text x="210" y="204" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">Calmodulin-Calcineurin</text>
-                <!-- Drug block X overlay -->
+                <rect id="node-calc" x="172" y="194" width="216" height="48" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+                <text x="280" y="214" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Cytosolic Ca2+ &uarr;</text>
+                <text x="280" y="230" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Calmodulin-Calcineurin (Phosphatase)</text>
+
+                <!-- Drug block overlay -->
                 <g id="drug-block" style="display:none;">
-                  <rect x="115" y="172" width="190" height="42" rx="10" fill="#ffe4e6" fill-opacity="0.92" stroke="#e11d48" stroke-width="2.5"/>
-                  <text x="210" y="190" text-anchor="middle" font-size="10" font-weight="800" fill="#9f1239">BLOCKED BY CsA / FK-506</text>
-                  <text x="210" y="204" text-anchor="middle" font-size="9" font-weight="700" fill="#be123c">Calcineurin Inhibited</text>
+                  <rect x="172" y="194" width="216" height="48" rx="10" fill="#ffe4e6" fill-opacity="0.95" stroke="#e11d48" stroke-width="2.5"/>
+                  <text x="280" y="214" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">BLOCKED BY CsA / FK-506</text>
+                  <text x="280" y="230" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">Calcineurin Inhibited</text>
                 </g>
               </g>
 
-              <!-- Node 4: NFAT -->
+              <!-- Arrow: Step 3 -> Step 4 (Dephosphorylation) -->
+              <line id="calc-nfat-arrow" x1="255" y1="244" x2="255" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#sig-arrow)"/>
+              <text id="dephos-label" x="322" y="261" text-anchor="middle" font-size="8.5" font-weight="700" fill="#059669">&minus;P (Ser/Thr)</text>
+
+              <!-- Node 3: NFAT -->
               <g class="hotspot sig-node" data-step="3">
-                <rect id="nfat-box" x="150" y="232" width="120" height="30" rx="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
-                <text id="nfat-text" x="210" y="251" text-anchor="middle" font-size="10" font-weight="800" fill="#3730a3">NFAT-P (Cytoplasm)</text>
+                <rect id="nfat-box" x="165" y="274" width="130" height="32" rx="16" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+                <text id="nfat-text" x="230" y="294" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3730a3">NFAT-P (Cytoplasm)</text>
               </g>
             </svg>
+            <p style="font-size:0.78rem; color:var(--slate-500); margin-top:0.4rem;">Click any step pill or node on the diagram to inspect that stage.</p>
           </div>
 
-          <div id="sig-info" class="info-panel amber"></div>
+          <!-- RIGHT COLUMN: Active Step Info + Cascade & Drug Reference Card -->
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div id="sig-info" class="info-panel amber"></div>
+
+            <!-- Cascade Summary & Clinical Pharmacology Reference -->
+            <div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:var(--radius-md); padding:1rem;">
+              <h4 style="font-size:0.9rem; font-weight:700; color:var(--navy-900); margin-bottom:0.65rem;">Signaling Sequence &amp; Drug Target Summary</h4>
+              
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem; font-size:0.78rem; font-weight:700; margin-bottom:0.85rem;">
+                <span class="badge badge-indigo">1. CD3 (10 ITAMs)</span>
+                <span style="color:var(--slate-500);">&rarr;</span>
+                <span class="badge badge-amber">2. PLC-&gamma; (PIP2 &rarr; IP3 + DAG)</span>
+                <span style="color:var(--slate-500);">&rarr;</span>
+                <span class="badge badge-rose">3. Ca2+ / Calcineurin</span>
+                <span style="color:var(--slate-500);">&rarr;</span>
+                <span class="badge badge-teal">4. NFAT &rarr; Nucleus</span>
+              </div>
+
+              <div class="grid-2" style="gap:0.75rem;">
+                <div style="background:var(--white); border:1px solid var(--slate-200); border-left:3px solid var(--emerald-600); border-radius:var(--radius-sm); padding:0.65rem 0.75rem;">
+                  <div style="font-size:0.8rem; font-weight:700; color:#065f46; margin-bottom:0.2rem;">Normal T-Cell Activation</div>
+                  <p style="font-size:0.78rem; color:var(--slate-600); line-height:1.45;">Calcineurin (serine phosphatase) removes Ser/Thr phosphates from <strong>NFAT</strong>, allowing nuclear entry and gene transcription.</p>
+                </div>
+                <div style="background:var(--white); border:1px solid var(--slate-200); border-left:3px solid var(--rose-600); border-radius:var(--radius-sm); padding:0.65rem 0.75rem;">
+                  <div style="font-size:0.8rem; font-weight:700; color:#9f1239; margin-bottom:0.2rem;">CsA &amp; Tacrolimus (FK-506)</div>
+                  <p style="font-size:0.78rem; color:var(--slate-600); line-height:1.45;">Inhibit <strong>calcineurin</strong> so NFAT stays phosphorylated in the cytoplasm &mdash; used to prevent <strong>transplant rejection</strong> and T-cell overactivation.</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1295,7 +1360,7 @@
         <div id="quiz-body">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
             <span id="q-counter" class="badge badge-slate">Question 1 of 12</span>
-            <span id="q-topic" class="badge badge-teal">2.1 B Cells</span>
+            <span id="q-topic" class="badge badge-teal">B Cells</span>
           </div>
           <h3 id="q-text" style="font-size:1.05rem; margin-bottom:1rem; color:var(--navy-900);"></h3>
           <div id="q-options"></div>
@@ -1876,22 +1941,23 @@
       document.getElementById("node-plc").setAttribute("fill", sigStep >= 1 ? "#fde68a" : "#f1f5f9");
       document.getElementById("node-calc").setAttribute("fill", sigStep >= 2 ? "#fde68a" : "#f1f5f9");
       document.getElementById("drug-block").style.display = drugOn ? "block" : "none";
+      document.getElementById("dephos-label").setAttribute("opacity", drugOn ? "0.25" : "1");
 
       const nfatBox = document.getElementById("nfat-box");
       const nfatText = document.getElementById("nfat-text");
 
       if (sigStep === 3 && !drugOn) {
-        nfatBox.setAttribute("y", "284");
+        nfatBox.setAttribute("y", "326");
         nfatBox.setAttribute("fill", "#059669");
         nfatBox.setAttribute("stroke", "#047857");
-        nfatText.setAttribute("y", "303");
+        nfatText.setAttribute("y", "346");
         nfatText.setAttribute("fill", "#ffffff");
         nfatText.textContent = "NFAT (In Nucleus!)";
       } else {
-        nfatBox.setAttribute("y", "232");
+        nfatBox.setAttribute("y", "274");
         nfatBox.setAttribute("fill", drugOn ? "#ffe4e6" : "#e0e7ff");
         nfatBox.setAttribute("stroke", drugOn ? "#e11d48" : "#4f46e5");
-        nfatText.setAttribute("y", "251");
+        nfatText.setAttribute("y", "294");
         nfatText.setAttribute("fill", drugOn ? "#9f1239" : "#3730a3");
         nfatText.textContent = drugOn ? "NFAT-P (Trapped!)" : "NFAT-P (Cytoplasm)";
       }
