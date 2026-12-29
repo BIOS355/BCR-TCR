@@ -436,7 +436,6 @@
     .tissue-btn:hover { border-color: var(--indigo-500); background: var(--indigo-50); }
     .tissue-btn.active { border-color: var(--indigo-600); background: var(--indigo-100); box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2); }
     .tissue-name { font-weight: 700; font-size: 0.84rem; color: var(--navy-900); display: block; }
-    .tissue-tag { font-size: 0.72rem; color: var(--slate-600); }
 
     /* Ligand chips */
     .chip-wrap { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.75rem 0; }
@@ -1753,34 +1752,34 @@
 
     // Tissue Expression Explorer
     const tissues = [
-      { name: "Dendritic cells", tag: "Lymphoid • APC", mhc1: "+++", mhc2: "+++", note: "Professional antigen-presenting cell (APC) expressing high levels of both MHC I and MHC II." },
-      { name: "B cells", tag: "Lymphoid • APC", mhc1: "+++", mhc2: "+++", note: "Professional APC expressing high levels of both MHC I and MHC II." },
-      { name: "Macrophages", tag: "Lymphoid • APC", mhc1: "+++", mhc2: "++", note: "Professional APC expressing high MHC I and moderate/high MHC II." },
-      { name: "T cells", tag: "Lymphoid", mhc1: "+++", mhc2: "+*", note: "Express high MHC I; MHC II is +* (low/inducible)." },
-      { name: "Epithelial cells of thymus", tag: "Lymphoid", mhc1: "+", mhc2: "+++", note: "Express low MHC I (+) and high MHC II (+++)." },
-      { name: "Neutrophils", tag: "Other nucleated", mhc1: "+++", mhc2: "–", note: "Nucleated immune cell expressing high MHC I (+++) and no MHC II." },
-      { name: "Hepatocytes", tag: "Other nucleated", mhc1: "+", mhc2: "–", note: "Nucleated liver cells expressing MHC I (+) and no MHC II." },
-      { name: "Kidney", tag: "Other nucleated", mhc1: "+", mhc2: "–", note: "Nucleated kidney cells expressing MHC I (+) and no MHC II." },
-      { name: "Brain", tag: "Other nucleated", mhc1: "+", mhc2: "–", note: "Nucleated brain cells expressing MHC I (+) and no MHC II." },
-      { name: "Red blood cells", tag: "Nonnucleated", mhc1: "–", mhc2: "–", note: "Nonnucleated cells express neither MHC Class I nor MHC Class II." }
-    ];
+  { name: "Dendritic cells", mhc1: "+++", mhc2: "+++", note: "Professional antigen-presenting cell (APC) expressing high levels of both MHC I and MHC II." },
+  { name: "B cells", mhc1: "+++", mhc2: "+++", note: "Professional APC expressing high levels of both MHC I and MHC II." },
+  { name: "Macrophages", mhc1: "+++", mhc2: "++", note: "Professional APC expressing high MHC I and moderate/high MHC II." },
+  { name: "T cells", mhc1: "+++", mhc2: "+*", note: "Express high MHC I; MHC II is +* (low/inducible)." },
+  { name: "Epithelial cells of thymus", mhc1: "+", mhc2: "+++", note: "Express low MHC I (+) and high MHC II (+++)." },
+  { name: "Neutrophils", mhc1: "+++", mhc2: "–", note: "Nucleated immune cell expressing high MHC I (+++) and no MHC II." },
+  { name: "Hepatocytes", mhc1: "+", mhc2: "–", note: "Nucleated liver cells expressing MHC I (+) and no MHC II." },
+  { name: "Kidney", mhc1: "+", mhc2: "–", note: "Nucleated kidney cells expressing MHC I (+) and no MHC II." },
+  { name: "Brain", mhc1: "+", mhc2: "–", note: "Nucleated brain cells expressing MHC I (+) and no MHC II." },
+  { name: "Red blood cells", mhc1: "–", mhc2: "–", note: "Nonnucleated cells express neither MHC Class I nor MHC Class II." }
+];
 
     let ifnActive = false;
     let activeTissueIdx = 0;
 
     function renderTissueDetail() {
-      const t = tissues[activeTissueIdx];
-      document.getElementById("tissue-detail").innerHTML = `
-        <h4>${t.name} <span class="badge badge-slate" style="margin-left:0.4rem;">${t.tag}</span></h4>
-        <p style="margin-top:0.3rem;"><strong>MHC Class I:</strong> ${t.mhc1} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>MHC Class II:</strong> ${t.mhc2}</p>
-        <p style="margin-top:0.3rem;">${t.note}</p>`;
-    }
+  const t = tissues[activeTissueIdx];
+  document.getElementById("tissue-detail").innerHTML = `
+    <h4>${t.name}</h4>
+    <p style="margin-top:0.3rem;"><strong>MHC Class I:</strong> ${t.mhc1} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>MHC Class II:</strong> ${t.mhc2}</p>
+    <p style="margin-top:0.3rem;">${t.note}</p>`;
+}
 
     const tissueGrid = document.getElementById("tissue-grid");
     tissues.forEach((t, idx) => {
       const btn = document.createElement("button");
       btn.className = "tissue-btn" + (idx === 0 ? " active" : "");
-      btn.innerHTML = `<span class="tissue-name">${t.name}</span><span class="tissue-tag">${t.tag}</span>`;
+      btn.innerHTML = `<span class="tissue-name">${t.name}</span>`;
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tissue-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
