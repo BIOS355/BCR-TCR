@@ -499,47 +499,6 @@
     .quiz-option.correct { border-color: var(--emerald-600); background: var(--emerald-100); color: #065f46; font-weight: 600; }
     .quiz-option.wrong { border-color: var(--rose-600); background: var(--rose-100); color: #9f1239; }
 
-    /* Flashcard 3D flip */
-    .flashcard-scene {
-      perspective: 1000px;
-      max-width: 640px;
-      margin: 1rem auto;
-      height: 260px;
-      cursor: pointer;
-    }
-    .flashcard-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.55s;
-      transform-style: preserve-3d;
-    }
-    .flashcard-scene.flipped .flashcard-inner {
-      transform: rotateY(180deg);
-    }
-    .flashcard-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--slate-200);
-      box-shadow: var(--shadow-md);
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-    }
-    .flashcard-front {
-      background: linear-gradient(135deg, var(--white) 0%, var(--slate-50) 100%);
-    }
-    .flashcard-back {
-      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
-      color: var(--white);
-      transform: rotateY(180deg);
-    }
-
     /* Slider */
     input[type="range"] {
       accent-color: var(--teal-600);
@@ -586,7 +545,7 @@
           <h1>B Cell Receptor &amp; T Cell Receptor</h1>
         </div>
       </div>
-      <div class="progress-box" title="Tracks modules explored and quiz/flashcard progress">
+      <div class="progress-box" title="Tracks modules explored and quiz progress">
         <span id="progress-label">Progress: 1/5 Modules</span>
         <div class="progress-track">
           <div id="progress-fill" class="progress-fill"></div>
@@ -608,7 +567,7 @@
         <span class="nav-dot" style="background: var(--amber-500);"></span>4. TCR Signaling &amp; Drugs
       </button>
       <button class="nav-btn" data-module="mod5">
-        <span class="nav-dot" style="background: var(--emerald-600);"></span>5. Active Recall Quiz &amp; Flashcards
+        <span class="nav-dot" style="background: var(--emerald-600);"></span>5. Active Recall Quiz
       </button>
     </nav>
   </header>
@@ -1334,19 +1293,15 @@
     </section>
 
     <!-- =====================================================================
-         MODULE 5: ACTIVE RECALL QUIZ & FLASHCARDS (2.1 & 2.2)
+         MODULE 5: ACTIVE RECALL QUIZ (2.1 & 2.2)
          ===================================================================== -->
     <section id="mod5" class="module-section">
       <div class="module-banner">
-        <div>
-          <h2>Module 5: Active Recall Quiz &amp; Flashcard Deck</h2>
-          <p>Test your knowledge on BCR &amp; Antibodies, and T Cells, MHC &amp; TCR Signaling).</p>
-        </div>
-        <div class="btn-group">
-          <button class="seg-btn active" id="mode-quiz-btn">Multiple-Choice Quiz (12 Qs)</button>
-          <button class="seg-btn" id="mode-flash-btn">Flashcards (12 Terms)</button>
-        </div>
-      </div>
+  <div>
+    <h2>Module 5: Active Recall Quiz</h2>
+    <p>Test your knowledge on BCR &amp; Antibodies, and T Cells, MHC &amp; TCR Signaling).</p>
+  </div>
+</div>
 
       <!-- QUIZ PANEL -->
       <div id="quiz-panel" class="card">
@@ -1373,36 +1328,6 @@
             <button class="btn" id="q-reset">Restart Quiz</button>
             <button class="btn btn-primary" id="q-next" disabled>Next Question &rarr;</button>
           </div>
-        </div>
-      </div>
-
-      <!-- FLASHCARDS PANEL -->
-      <div id="flash-panel" class="card" style="display:none;">
-        <div class="card-header">
-          <span style="font-size:0.9rem; font-weight:700;">Mastered: <span id="fc-mastered">0</span> / <span id="fc-total">12</span></span>
-          <div class="btn-group">
-            <button class="btn" id="fc-shuffle">Shuffle Deck</button>
-            <button class="btn btn-teal" id="fc-mark">Mark Mastered</button>
-          </div>
-        </div>
-
-        <div class="flashcard-scene" id="fc-scene" title="Click to flip card">
-          <div class="flashcard-inner">
-            <div class="flashcard-face flashcard-front">
-              <span id="fc-badge" class="badge badge-teal" style="margin-bottom:0.75rem;">B Cells</span>
-              <h3 id="fc-front-text" style="font-size:1.3rem; color:var(--navy-900);"></h3>
-              <p style="font-size:0.78rem; color:var(--slate-500); margin-top:1.25rem;">Click card to reveal answer</p>
-            </div>
-            <div class="flashcard-face flashcard-back">
-              <p id="fc-back-text" style="font-size:0.98rem; line-height:1.6;"></p>
-            </div>
-          </div>
-        </div>
-
-        <div style="display:flex; justify-content:center; align-items:center; gap:1rem; margin-top:1rem;">
-          <button class="btn" id="fc-prev">&larr; Previous</button>
-          <span id="fc-index" style="font-size:0.86rem; font-weight:700;">1 / 12</span>
-          <button class="btn btn-primary" id="fc-next">Next &rarr;</button>
         </div>
       </div>
     </section>
@@ -2082,69 +2007,7 @@
     });
     renderQuestion();
 
-    // Flashcards (13 key terms matching Modules 1–4)
-    const flashcards = [
-      { t: "B Cells", front: "Antibody (Ig / Secreted BCR)", back: "Roughly Y-shaped 150 kDa protein (2 identical heavy + 2 identical light chains held by disulfide bonds). Both arms recognize the exact same specific antigen." },
-      { t: "B Cells", front: "CDRs (Hypervariable Regions)", back: "Complementarity-determining regions: 3 on the heavy chain + 3 on the light chain (6 total, separated by FR1–4) that form the unique antigen-binding site." },
-      { t: "B Cells", front: "Fab vs. Fc Fragments", back: "Fab (Fragment antigen binding) binds antigen but has no effector function. Fc (Fragment crystallizable) mediates effector functions but cannot bind antigen." },
-      { t: "B Cells", front: "F(ab')2", back: "Two Fab fragments still linked to one another via hinge disulfide bonds (Fc removed); used with Fab in research and therapy by linking them to other compounds." },
-      { t: "B Cells", front: "Linear vs. Conformational Epitope", back: "Linear epitopes are continuous sequences (still recognized when unfolded); conformational epitopes consist of distant protein regions brought together only in the native folded 3D protein." },
-      { t: "B Cells", front: "IgG", back: "Most abundant antibody (IgG1–4), found in blood and tissue, crosses the placenta, half-life up to 21 days (IgG1)." },
-      { t: "B Cells", front: "IgE", back: "Involved in allergies; binds mast cells, eosinophils, and basophils to trigger histamine/granule release. Half-life 2 days; lacks hinge region." },
-      { t: "T Cells", front: "MHC / HLA", back: "Major Histocompatibility Complex (encoded by HLA genes in humans); specialized host-cell glycoproteins that present processed linear peptide fragments to TCRs." },
-      { t: "T Cells", front: "MHC Class I vs. Class II", back: "MHC I on all nucleated cells presents intracellular/viral peptides to CD8 T cells. MHC II on APCs presents peptides to CD4 T cells." },
-      { t: "T Cells", front: "CD3 Complex & ITAMs", back: "Associated with TCR. Necessary to provide intracellular ITAM domains for the TCR signaling." },
-      { t: "T Cells", front: "PLC-γ & PIP2", back: "Phospholipase C-γ breaks down membrane lipid PIP2 into IP3 and DAG, leading to increased cytosolic Ca2+." },
-      { t: "T Cells", front: "Calcineurin, NFAT & CsA/FK-506", back: "Ca2+ activates calmodulin-calcineurin (serine phosphatase) to dephosphorylate NFAT so it enters the nucleus. Cyclosporin A and tacrolimus (FK-506) inhibit calcineurin." }
-    ];
-
-    let fcIdx = 0;
-    const masteredSet = new Set();
-
-    function renderFlashcard() {
-      const c = flashcards[fcIdx];
-      const scene = document.getElementById("fc-scene");
-      scene.classList.remove("flipped");
-      const badge = document.getElementById("fc-badge");
-      badge.textContent = c.t;
-      badge.className = "badge " + (c.t === "B Cells" ? "badge-teal" : "badge-indigo");
-      document.getElementById("fc-front-text").textContent = c.front;
-      document.getElementById("fc-back-text").textContent = c.back;
-      document.getElementById("fc-index").textContent = `${fcIdx + 1} / ${flashcards.length}`;
-      document.getElementById("fc-mastered").textContent = masteredSet.size;
-      document.getElementById("fc-mark").textContent = masteredSet.has(c.front) ? "Mastered ✓" : "Mark Mastered";
-    }
-
-    document.getElementById("fc-scene").addEventListener("click", function () { this.classList.toggle("flipped"); });
-    document.getElementById("fc-prev").addEventListener("click", () => { fcIdx = (fcIdx - 1 + flashcards.length) % flashcards.length; renderFlashcard(); });
-    document.getElementById("fc-next").addEventListener("click", () => { fcIdx = (fcIdx + 1) % flashcards.length; renderFlashcard(); });
-    document.getElementById("fc-mark").addEventListener("click", () => {
-      const key = flashcards[fcIdx].front;
-      if (masteredSet.has(key)) masteredSet.delete(key); else masteredSet.add(key);
-      renderFlashcard();
-    });
-    document.getElementById("fc-shuffle").addEventListener("click", () => {
-      for (let i = flashcards.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [flashcards[i], flashcards[j]] = [flashcards[j], flashcards[i]];
-      }
-      fcIdx = 0; renderFlashcard();
-    });
-
-    // Toggle Quiz / Flashcards
-    document.getElementById("mode-quiz-btn").addEventListener("click", function () {
-      this.classList.add("active");
-      document.getElementById("mode-flash-btn").classList.remove("active");
-      document.getElementById("quiz-panel").style.display = "block";
-      document.getElementById("flash-panel").style.display = "none";
-    });
-    document.getElementById("mode-flash-btn").addEventListener("click", function () {
-      this.classList.add("active");
-      document.getElementById("mode-quiz-btn").classList.remove("active");
-      document.getElementById("flash-panel").style.display = "block";
-      document.getElementById("quiz-panel").style.display = "none";
-      renderFlashcard();
-    });
+    
   </script>
 </body>
 </html>
