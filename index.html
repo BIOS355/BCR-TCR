@@ -727,10 +727,10 @@
           <div style="display:flex; flex-direction:column; gap:1rem;">
             <div id="ab-info" class="info-panel">
               <h4>Antibody (Immunoglobulin / Secreted BCR)</h4>
-              <p>Roughly Y-shaped large proteins (<strong>150 kDa</strong>). Antibodies are the secreted form of the B-cell receptor (BCR). Each antibody can <strong>ONLY recognize a specific antigen</strong>, and <strong>both arms recognize the same antigen</strong>.</p>
+              <p>Roughly Y-shaped large proteins (150 kDa). Antibodies are the secreted form of the B-cell receptor (BCR). Each antibody can <strong>ONLY recognize a specific antigen</strong>, and <strong>both arms recognize the same antigen</strong>.</p>
               <ul>
                 <li>Click <strong>VH/VL</strong>, <strong>CH/CL</strong>, <strong>Light/Heavy chains</strong>, <strong>Disulfide bonds</strong>, or <strong>Hinge</strong> to explore details.</li>
-                <li>Use the <strong>Proteolytic Cut</strong> buttons to see Fab, Fc, and F(ab')<sub>2</sub> fragments.</li>
+                <li>Use the Proteolytic Cut buttons to see <strong>Fab</strong>, <strong>Fc</strong>, and <strong>F(ab')</strong><sub>2</sub> fragments.</li>
               </ul>
             </div>
 
@@ -1543,8 +1543,8 @@
             <h4>Proteolytic Cut at Hinge: 2 Fab + 1 Fc</h4>
             <p>Enzymes can cleave antibodies at the hinge region into 3 fragments:</p>
             <ul>
-              <li><strong>2 Fab (Fragment antigen binding):</strong> Retains antigen binding, but <strong>does not have effector functions</strong>.</li>
-              <li><strong>1 Fc (Fragment crystallizable):</strong> May have effector functions, but <strong>does not have binding capabilities</strong>.</li>
+              <li><strong>2 Fab (Fragment antigen binding):</strong> Retains antigen binding, but does not have effector functions.</li>
+              <li><strong>1 Fc (Fragment crystallizable):</strong> May have effector functions, but does not have binding capabilities.</li>
             </ul>`;
         } else if (currentCut === "fab2") {
           fcStem.style.display = "none";
@@ -1598,7 +1598,7 @@
           <li><strong>Conformational Epitope (Indigo Ab 2) NOT RECOGNIZED:</strong> The two regions that formed the binding site are now separated along the unfolded chain.</li>
         </ul>`,
       mhc: `<h4>Partially Degraded Peptide on MHC: T-Cell Recognition</h4>
-        <p>T cells <strong>cannot</strong> recognize intact folded pathogens by themselves and require accessory cells (macrophages, dendritic cells). Steps: (1) Buried epitopes are exposed &rarr; (2) Antigen degraded into linear peptide fragments &rarr; (3) Peptide binds a self-MHC molecule &rarr; (4) TCR binds the MHC + peptide complex.</p>`
+        <p>T cells <strong>cannot</strong> recognize intact folded proteins by themselves and require them to be processed and presented on specific proteins known as MHC. Steps: (1) Buried epitopes are exposed &rarr; (2) Antigen degraded into linear peptide fragments &rarr; (3) Peptide binds a self-MHC molecule &rarr; (4) TCR binds the MHC + peptide complex.</p>`
     };
 
     document.querySelectorAll("[data-fold]").forEach((btn) => {
@@ -1678,7 +1678,7 @@
         html: `<h4>IgM (Heavy chain: C&mu;)</h4>
           <ul>
             <li><strong>First to be secreted:</strong> Released early, before somatic hypermutation and affinity maturation, so it often recognizes repetitive structures like bacterial cell-wall polysaccharides.</li>
-            <li><strong>Multimer:</strong> Forms <strong>pentamers</strong> by connecting Fc portions with disulfide bonds and a <strong>J chain</strong>.</li>
+            <li><strong>Multimer:</strong> Forms <strong>pentamers</strong> by connecting Fc portions with disulfide bonds and a J chain.</li>
             <li><strong>Classical Complement Pathway (+++):</strong> Being first secreted, IgM interacts with the complement system; <strong>C1q</strong> (with C1r, C1s) interacts with pathogen surface or bound antibodies.</li>
           </ul>`,
         svg: `
@@ -1706,7 +1706,7 @@
           <ul>
             <li><strong>Most abundant</strong> antibody class; found in blood and tissue (extravascular diffusion +++).</li>
             <li><strong>Crosses the placenta:</strong> IgG1 (+++), IgG3 (++), IgG2 (+), IgG4 (+/-).</li>
-            <li><strong>Half-life:</strong> Up to <strong>21 days</strong> (IgG1).</li>
+            <li><strong>Half-life:</strong> Up to 21 days (IgG1).</li>
           </ul>`,
         svg: `<g transform="translate(180,118) scale(1.35)">${unit4Domain}</g>`
       },
@@ -1714,7 +1714,7 @@
         html: `<h4>IgA (Heavy chain: C&alpha; &mdash; IgA1, IgA2)</h4>
           <ul>
             <li><strong>Location:</strong> Present on <strong>mucosal surfaces</strong>; transported across epithelium (+++ as dimer).</li>
-            <li><strong>Multimer:</strong> Forms <strong>dimers</strong> by connecting Fc portions tail-to-tail with a <strong>J chain</strong>. Monomer diffuses into extravascular sites (++).</li>
+            <li><strong>Multimer:</strong> Forms <strong>dimers</strong> by connecting Fc portions tail-to-tail with a J chain. Monomer diffuses into extravascular sites (++).</li>
           </ul>`,
         svg: `
           <!-- Top IgA Monomer (4-domain unit) -->
@@ -1737,7 +1737,7 @@
         html: `<h4>IgE (Heavy chain: C&epsilon;)</h4>
           <ul>
             <li><strong>Function:</strong> Involved in <strong>allergies</strong>; binds receptors on <strong>mast cells, eosinophils, and basophils</strong>, causing release of granules and histamine (sensitization of mast cells +++).</li>
-            <li><strong>Half-life:</strong> Shortest half-life (<strong>2 days</strong>).</li>
+            <li><strong>Half-life:</strong> Shortest half-life (2 days).</li>
           </ul>`,
         svg: `<g transform="translate(180,108) scale(1.25)">${unit5Domain}</g>`
       }
@@ -1830,7 +1830,7 @@
       if (selectedMhc === "I" && selectedCorec === "CD8") {
         fb.className = "info-panel";
         fb.innerHTML = `<h4>Correct Match: MHC Class I + CD8 T Cell</h4>
-          <p><strong>CD8</strong> binds the side of <strong>MHC Class I</strong> to stabilize TCR-MHC binding. MHC I presents peptides from <strong>intracellular pathogens (commonly viruses)</strong> to CD8 T cells, which specialize in <strong>killing any cell they recognize</strong>.</p>`;
+          <p><strong>CD8</strong> binds the side of <strong>MHC Class I</strong> to stabilize TCR-MHC binding. MHC I presents peptides from <strong>intracellular pathogens (commonly viruses)</strong> to CD8 T cells, which specialize in <strong>killing the cell they recognize</strong>.</p>`;
       } else if (selectedMhc === "II" && selectedCorec === "CD4") {
         fb.className = "info-panel";
         fb.innerHTML = `<h4>Correct Match: MHC Class II + CD4 T Cell</h4>
@@ -1923,7 +1923,7 @@
   },
   {
     title: "Step 3: Cytosolic Ca2+ Rise & Calmodulin-Calcineurin",
-    body: "Increased cytosolic <strong>Ca2+</strong> activates the <strong>calmodulin-calcineurin</strong> complex. Calcineurin is a <strong>serine phosphatase</strong>."
+    body: "Increased cytosolic <strong>Ca2+</strong> activates the <strong>calmodulin-calcineurin</strong> complex. Calcineurin is a serine phosphatase."
   },
   {
     title: "Step 4: NFAT Dephosphorylation & Nuclear Translocation",
